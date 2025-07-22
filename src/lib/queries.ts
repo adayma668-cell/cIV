@@ -228,6 +228,10 @@ export const authorsQuery = groq`
 export const splashScreenQuery = groq`
   *[_type == "splashScreen"][0] {
     _id,
+    _type,
+    _createdAt,
+    _updatedAt,
+    _rev,
     title,
     isActive,
     logo {
