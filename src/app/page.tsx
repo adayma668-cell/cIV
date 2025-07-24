@@ -112,7 +112,7 @@ function LandingPageContent({ data }: { data: LandingPage }) {
   console.log('Landing page data:', data);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100">
       <AnnouncementBar isScrolled={isScrolled} />
       <Header announcementBarHeight={announcementBarHeight} />
       <HeroSection />

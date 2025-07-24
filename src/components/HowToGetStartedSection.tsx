@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 interface StartedStep {
   id: number;
@@ -46,6 +47,7 @@ const startedSteps: StartedStep[] = [
 ];
 
 export function HowToGetStartedSection() {
+  const parallaxRef = useSectionParallax('started');
   const [activeTab, setActiveTab] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -69,7 +71,10 @@ export function HowToGetStartedSection() {
   };
 
   return (
-    <section className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden"
+    >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
@@ -119,7 +124,7 @@ export function HowToGetStartedSection() {
           <div className="relative order-2 lg:order-1">
             {/* Simple Image Container */}
             <div
-              className={`relative w-full transition-all duration-700 ease-in-out rounded-2xl overflow-hidden shadow-2xl border border-gray-200`}
+              className={`relative w-full transition-all duration-700 ease-in-out rounded-2xl overflow-hidden shadow-lg`}
             >
               {/* Dynamic Images */}
               <div className="relative" style={{ height: '480px' }}>
@@ -334,12 +339,12 @@ export function HowToGetStartedSection() {
           >
             <div className="space-y-0">
               {startedSteps.map((step, index) => (
-                <div key={step.id} className="relative">
+                <div key={step.id} className="step-item relative">
                   {/* Step Card */}
                   <div
                     className={`cursor-pointer transition-all duration-500 relative ${
                       activeTab === index
-                        ? 'bg-white/95 shadow-2xl scale-105 z-10'
+                        ? 'bg-white/95 shadow-xl scale-105 z-10'
                         : 'bg-white/70 hover:bg-white/85 hover:shadow-lg z-0'
                     }`}
                     style={{

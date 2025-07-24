@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 // Component for the rectangle with corner squares (outlined)
 function RectangleText({ children }: { children: React.ReactNode }) {
@@ -107,7 +108,7 @@ function LogoCarousel() {
 
         {/* Scrolling container */}
         <div
-          className="flex space-x-12 logo-scroll"
+          className="flex space-x-12 logo-scroll logo-carousel"
           style={{ width: 'max-content' }}
         >
           {duplicatedLogos.map((logo, index) => (
@@ -132,6 +133,7 @@ function LogoCarousel() {
 
 export function HeroSection() {
   const [email, setEmail] = useState('');
+  const parallaxRef = useSectionParallax('hero');
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -140,13 +142,22 @@ export function HeroSection() {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden"
+    >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+        <div
+          className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"
+          data-parallax-bg
+          data-parallax-speed="0.3"
+        ></div>
         <div
           className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"
           style={{ animationDelay: '2s' }}
+          data-parallax-bg
+          data-parallax-speed="0.2"
         ></div>
       </div>
 
@@ -173,7 +184,7 @@ export function HeroSection() {
 
       {/* Increased top padding to account for floating header + announcement bar */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-48 sm:pt-52 lg:pt-56 pb-16">
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-4xl mx-auto hero-content">
           {/* Client Trust Badge */}
           <ClientTrustBadge />
 
@@ -220,7 +231,7 @@ export function HeroSection() {
 
           {/* Dashboard Mockup Placeholder */}
           <div className="relative max-w-5xl mx-auto z-10">
-            <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl border border-gray-200 p-6 md:p-8">
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg p-6 md:p-8">
               {/* Mock Dashboard */}
               <div className="bg-gray-50 rounded-xl p-6 min-h-[400px] flex items-center justify-center">
                 <div className="text-center space-y-4">

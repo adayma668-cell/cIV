@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 interface Service {
   id: number;
@@ -98,7 +99,7 @@ const services: Service[] = [
 
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-xl p-6 hover:bg-white/90 transition-all duration-300 group cursor-pointer border border-gray-200">
+    <div className="service-card bg-white/80 backdrop-blur-sm rounded-xl p-6 hover:bg-white/90 transition-all duration-300 group cursor-pointer border border-gray-200">
       {/* Icon */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-8 h-8 flex items-center justify-center">
@@ -170,6 +171,7 @@ function PaginationDots({
 }
 
 export function ServicesSection() {
+  const parallaxRef = useSectionParallax('services');
   const [currentPage, setCurrentPage] = useState(0);
   const servicesPerPage = 6;
   const totalPages = Math.ceil(services.length / servicesPerPage);
@@ -191,7 +193,10 @@ export function ServicesSection() {
   const currentServices = getCurrentServices();
 
   return (
-    <section className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden"
+    >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>

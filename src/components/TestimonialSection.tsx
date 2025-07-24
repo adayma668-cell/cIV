@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 interface Company {
   id: number;
@@ -20,6 +21,7 @@ interface Company {
 }
 
 const TestimonialSection: React.FC = () => {
+  const parallaxRef = useSectionParallax('testimonials');
   const [activeCompany, setActiveCompany] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
@@ -115,7 +117,10 @@ const TestimonialSection: React.FC = () => {
   const currentCompany = companies[activeCompany];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden"
+    >
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -134,7 +139,7 @@ const TestimonialSection: React.FC = () => {
             <button
               key={company.id}
               onClick={() => handleCompanyClick(index)}
-              className={`transition-all duration-500 ${
+              className={`company-logo transition-all duration-500 ${
                 index === activeCompany
                   ? 'scale-110 opacity-100'
                   : 'scale-75 opacity-40 hover:opacity-70'
@@ -244,7 +249,7 @@ const TestimonialSection: React.FC = () => {
                 </div>
 
                 {/* Divider Line */}
-                <div className="border-t border-gray-200 my-6 mx-4"></div>
+                <div className="my-6 mx-4"></div>
 
                 {/* Operational Efficiency Stat */}
                 <div className="text-center">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 interface ProcessStep {
   id: number;
@@ -133,6 +134,7 @@ function ProcessStep({ step }: { step: ProcessStep }) {
 }
 
 export function ProcessComparisonSection() {
+  const parallaxRef = useSectionParallax('process');
   const [isSliderLocked, setIsSliderLocked] = useState(false);
   const sliderRef = useRef<HTMLDivElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
@@ -217,7 +219,10 @@ export function ProcessComparisonSection() {
   }, [isSliderLocked, sliderMouseMove]);
 
   return (
-    <section className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden"
+    >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
@@ -267,7 +272,7 @@ export function ProcessComparisonSection() {
         {/* Process Comparison Slider */}
         <div
           ref={sliderRef}
-          className="relative h-96 rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-white/80 backdrop-blur-sm cursor-col-resize select-none mx-auto"
+          className="comparison-slider relative h-96 rounded-2xl overflow-hidden shadow-lg bg-white/80 backdrop-blur-sm cursor-col-resize select-none mx-auto"
           style={{ width: 'min(90vw, 900px)' }}
           onMouseDown={sliderMouseDown}
           onMouseUp={sliderMouseUp}

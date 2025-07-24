@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 interface FAQItem {
   id: number;
@@ -9,6 +10,7 @@ interface FAQItem {
 }
 
 const FAQSection: React.FC = () => {
+  const parallaxRef = useSectionParallax('faq');
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
 
   const faqData: FAQItem[] = [
@@ -45,7 +47,10 @@ const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="relative py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 overflow-hidden"
+    >
       {/* Decorative Elements */}
       {/* Turquoise/Cyan decorative element - Left */}
       <div className="absolute left-0 top-1/4 w-20 h-20 opacity-20">
@@ -94,7 +99,7 @@ const FAQSection: React.FC = () => {
               {faqData.map(faq => (
                 <div
                   key={faq.id}
-                  className="bg-white rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-lg"
+                  className="faq-item bg-white rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-lg"
                   onMouseEnter={() => setHoveredItem(faq.id)}
                   onMouseLeave={() => setHoveredItem(null)}
                 >

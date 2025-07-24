@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 const Footer: React.FC = () => {
+  const parallaxRef = useSectionParallax('footer');
   const [formData, setFormData] = useState({
     firstName: '',
     email: '',
@@ -85,15 +87,18 @@ const Footer: React.FC = () => {
   return (
     <>
       {/* Unified Footer Section with consistent theme */}
-      <footer className="bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden">
+      <footer
+        ref={parallaxRef}
+        className="bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden"
+      >
         {/* Decorative background elements */}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-100/20 via-transparent to-blue-100/20"></div>
         <div className="absolute top-0 left-0 w-96 h-96 bg-purple-200/10 rounded-full blur-3xl -translate-x-48 -translate-y-48"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-200/10 rounded-full blur-3xl translate-x-48 translate-y-48"></div>
 
         {/* CTA Section - now integrated */}
-        <div className="relative z-10 border-b border-purple-200/30">
-          <div className="max-w-4xl mx-auto text-center px-4 py-16">
+        <div className="relative z-10">
+          <div className="max-w-4xl mx-auto text-center px-4 py-20">
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-8">
               Start Building Your Website!
             </h2>
@@ -106,9 +111,9 @@ const Footer: React.FC = () => {
         {/* Main Footer Content */}
         <div className="relative z-10">
           {/* Top Section */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
             {/* Header with Logo and Social */}
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-12 pb-8 border-b border-purple-200/30">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-12 pb-8">
               <div className="mb-6 lg:mb-0">
                 <div className="flex items-center mb-4">
                   <Image
@@ -218,7 +223,7 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Newsletter Section */}
-          <div className="border-t border-purple-200/30 bg-white/30 backdrop-b-sm">
+          <div className="bg-white/30 backdrop-blur-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <form
                 onSubmit={handleSubscribe}
@@ -252,7 +257,7 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Bottom Section */}
-          <div className="border-t border-purple-200/30 bg-white/20 backdrop-blur-sm">
+          <div className="bg-white/20 backdrop-blur-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
               <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
                 <p className="text-gray-600 text-sm">

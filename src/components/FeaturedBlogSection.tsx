@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { useSectionParallax } from '@/hooks/useParallax';
 
 interface BlogPost {
   id: number;
@@ -19,6 +20,7 @@ interface BlogPost {
 }
 
 const FeaturedBlogSection: React.FC = () => {
+  const parallaxRef = useSectionParallax('blog');
   const blogPosts: BlogPost[] = [
     {
       id: 1,
@@ -74,7 +76,10 @@ const FeaturedBlogSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden">
+    <section
+      ref={parallaxRef}
+      className="py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden"
+    >
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -99,7 +104,7 @@ const FeaturedBlogSection: React.FC = () => {
           {blogPosts.map(post => (
             <article
               key={post.id}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 group cursor-pointer"
+              className="blog-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 group cursor-pointer"
             >
               {/* Card Image */}
               <div className="relative overflow-hidden">
@@ -251,7 +256,7 @@ const FeaturedBlogSection: React.FC = () => {
                 </div>
 
                 {/* Dotted Line Separator */}
-                <div className="border-t border-dotted border-gray-300 mb-4"></div>
+                <div className="mb-4"></div>
 
                 {/* Read Article Link */}
                 <div className="flex items-center justify-between">
