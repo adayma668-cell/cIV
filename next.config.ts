@@ -4,6 +4,13 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    domains: [
+      'via.placeholder.com',
+      'images.unsplash.com', // For Unsplash images
+      'cdn.sanity.io', // For Sanity CMS images
+    ],
+  },
 };
 
 const bundleAnalyzer = withBundleAnalyzer({

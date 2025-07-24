@@ -2,12 +2,22 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { splashScreenQuery } from '@/lib/queries';
-import type { SplashScreen as SplashScreenType, LandingPage } from '@/types/sanity';
+import type {
+  SplashScreen as SplashScreenType,
+  LandingPage,
+} from '@/types/sanity';
 import { client } from '@/lib/sanity';
 import { landingPageQuery } from '@/lib/queries';
 import SplashScreen from '@/components/SplashScreen';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
+import { ServicesSection } from '@/components/ServicesSection';
+import { ProcessComparisonSection } from '@/components/ProcessComparisonSection';
+import { HowToGetStartedSection } from '@/components/HowToGetStartedSection';
+import TestimonialSection from '@/components/TestimonialSection';
+import FeaturedBlogSection from '@/components/FeaturedBlogSection';
+import FAQSection from '@/components/FAQSection';
+import Footer from '@/components/Footer';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 
 async function getLandingPageData(): Promise<LandingPage | null> {
@@ -36,7 +46,9 @@ function LandingPageContent({ data }: { data: LandingPage }) {
   }, [isScrolled]);
 
   const updateAnnouncementBarHeight = useCallback(() => {
-    const announcementEl = document.querySelector('[data-announcement-bar]') as HTMLElement;
+    const announcementEl = document.querySelector(
+      '[data-announcement-bar]'
+    ) as HTMLElement;
     if (announcementEl) {
       const rect = announcementEl.getBoundingClientRect();
       const height = Math.max(rect.height, 48); // Ensure minimum height
@@ -54,7 +66,7 @@ function LandingPageContent({ data }: { data: LandingPage }) {
     // Use ResizeObserver for better performance when observing element size changes
     const announcementEl = document.querySelector('[data-announcement-bar]');
     if (announcementEl && 'ResizeObserver' in window) {
-      resizeObserverRef.current = new ResizeObserver((entries) => {
+      resizeObserverRef.current = new ResizeObserver(entries => {
         for (const entry of entries) {
           const height = Math.max(entry.contentRect.height, 48);
           if (height !== announcementBarHeight) {
@@ -78,13 +90,17 @@ function LandingPageContent({ data }: { data: LandingPage }) {
     };
 
     // Add event listeners
-    window.addEventListener('scroll', throttledScrollHandler, { passive: true });
-    window.addEventListener('resize', updateAnnouncementBarHeight, { passive: true });
+    window.addEventListener('scroll', throttledScrollHandler, {
+      passive: true,
+    });
+    window.addEventListener('resize', updateAnnouncementBarHeight, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener('scroll', throttledScrollHandler);
       window.removeEventListener('resize', updateAnnouncementBarHeight);
-      
+
       // Cleanup ResizeObserver
       if (resizeObserverRef.current) {
         resizeObserverRef.current.disconnect();
@@ -94,12 +110,19 @@ function LandingPageContent({ data }: { data: LandingPage }) {
 
   // TODO: Integrate with Sanity CMS data later
   console.log('Landing page data:', data);
-  
+
   return (
     <div className="min-h-screen">
       <AnnouncementBar isScrolled={isScrolled} />
       <Header announcementBarHeight={announcementBarHeight} />
       <HeroSection />
+      <ServicesSection />
+      <ProcessComparisonSection />
+      <HowToGetStartedSection />
+      <TestimonialSection />
+      <FeaturedBlogSection />
+      <FAQSection />
+      <Footer />
       {/* Additional sections will be added here later */}
     </div>
   );
@@ -147,7 +170,7 @@ export default function HomePage() {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
         <div className="flex space-x-1">
-          {[0, 1, 2].map((i) => (
+          {[0, 1, 2].map(i => (
             <div
               key={i}
               className="w-3 h-3 bg-white rounded-full animate-pulse"
@@ -162,17 +185,17 @@ export default function HomePage() {
   // Show landing page content if no splash or splash disabled
   if (!showSplash) {
     if (!landingData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Content Loading...</h1>
-          <p className="text-gray-600">
-            Please check back later or contact support if this persists.
-          </p>
+      return (
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold mb-4">Content Loading...</h1>
+            <p className="text-gray-600">
+              Please check back later or contact support if this persists.
+            </p>
+          </div>
         </div>
-      </div>
-    );
-  }
+      );
+    }
 
     return <LandingPageContent data={landingData} />;
   }
@@ -181,16 +204,11 @@ export default function HomePage() {
     <>
       {/* Splash Screen */}
       {showSplash && splashData && (
-        <SplashScreen
-          data={splashData}
-          onComplete={handleSplashComplete}
-        />
+        <SplashScreen data={splashData} onComplete={handleSplashComplete} />
       )}
 
       {/* Landing content */}
-      {!showSplash && landingData && (
-        <LandingPageContent data={landingData} />
-      )}
+      {!showSplash && landingData && <LandingPageContent data={landingData} />}
     </>
   );
 }

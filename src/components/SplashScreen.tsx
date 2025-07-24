@@ -21,9 +21,12 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
     const skipTimer = setTimeout(() => setShowSkip(true), 1000);
 
     // Start exit animation before completion
-    const exitTimer = setTimeout(() => {
-      setIsExiting(true);
-    }, (duration - 0.5) * 1000);
+    const exitTimer = setTimeout(
+      () => {
+        setIsExiting(true);
+      },
+      (duration - 0.5) * 1000
+    );
 
     // Auto-complete splash screen after duration
     const completeTimer = setTimeout(() => {
@@ -69,7 +72,8 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
         }
 
         @keyframes logoGlow {
-          0%, 100% {
+          0%,
+          100% {
             filter: brightness(1);
           }
           50% {
@@ -123,11 +127,15 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
           <button
             onClick={handleSkip}
             className={`absolute text-sm px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-all duration-300 ${
-              data.skipButton.position === 'top-left' ? 'top-4 left-4' :
-              data.skipButton.position === 'top-right' ? 'top-4 right-4' :
-              data.skipButton.position === 'bottom-left' ? 'bottom-4 left-4' :
-              data.skipButton.position === 'bottom-right' ? 'bottom-4 right-4' :
-              'top-4 right-4' // default
+              data.skipButton.position === 'top-left'
+                ? 'top-4 left-4'
+                : data.skipButton.position === 'top-right'
+                  ? 'top-4 right-4'
+                  : data.skipButton.position === 'bottom-left'
+                    ? 'bottom-4 left-4'
+                    : data.skipButton.position === 'bottom-right'
+                      ? 'bottom-4 right-4'
+                      : 'top-4 right-4' // default
             }`}
           >
             {data.skipButton.text || 'Skip'}
@@ -167,7 +175,7 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
 
         {/* Loading Indicator */}
         <div className="absolute bottom-8 flex space-x-2">
-          {[0, 1, 2].map((i) => (
+          {[0, 1, 2].map(i => (
             <div
               key={i}
               className="w-2 h-2 rounded-full bg-current opacity-50 animate-pulse"
@@ -178,4 +186,4 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
       </div>
     </>
   );
-} 
+}
