@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
     domains: [
       'via.placeholder.com',
       'images.unsplash.com', // For Unsplash images
-      'cdn.sanity.io', // For Sanity CMS images
     ],
   },
 };

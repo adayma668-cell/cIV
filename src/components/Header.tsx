@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useGSAPHeader } from '@/hooks/useGSAPHeader';
 
@@ -89,16 +88,46 @@ export function Header({ announcementBarHeight }: HeaderProps) {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
               <a
-                href="#"
+                href="https://www.continuousintelligence.ai/about"
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`font-medium transition-all duration-200 ease-out relative group ${
                   isStickyState || isTransitioningState
                     ? 'text-gray-800 hover:text-gray-900'
                     : 'text-gray-800 hover:text-gray-900'
                 }`}
               >
-                Services
+                About
                 <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
               </a>
+              <a
+                href="https://www.continuousintelligence.ai/services"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`font-medium transition-all duration-200 ease-out relative group ${
+                  isStickyState || isTransitioningState
+                    ? 'text-gray-800 hover:text-gray-900'
+                    : 'text-gray-800 hover:text-gray-900'
+                }`}
+              >
+                AI Apps
+                <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+              </a>
+              <a
+                href="https://www.continuousintelligence.ai/partners"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`font-medium transition-all duration-200 ease-out relative group ${
+                  isStickyState || isTransitioningState
+                    ? 'text-gray-800 hover:text-gray-900'
+                    : 'text-gray-800 hover:text-gray-900'
+                }`}
+              >
+                Partners
+                <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+              </a>
+
+              {/* Resources Dropdown */}
               <div className="relative group">
                 <button
                   className={`flex items-center font-medium transition-all duration-200 ease-out ${
@@ -107,19 +136,21 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                       : 'text-gray-800 hover:text-gray-900'
                   }`}
                 >
-                  Projects
+                  Resources
                   <ChevronDown className="ml-1 w-4 h-4 transition-transform duration-200 ease-out group-hover:rotate-180" />
                 </button>
 
-                {/* Modern Dropdown Menu */}
-                <div className="absolute top-full left-0 mt-3 w-100 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out transform group-hover:translate-y-0 translate-y-2 z-[60]">
+                {/* Resources Dropdown Menu */}
+                <div className="absolute top-full left-0 mt-3 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out transform group-hover:translate-y-0 translate-y-2 z-[60]">
                   <div className="p-6">
-                    {/* FOR STARTUPS Section */}
+                    {/* Event */}
                     <a
-                      href="#startups"
-                      className="block mb-6 p-3 -m-3 rounded-xl hover:bg-purple-50 transition-colors duration-200 ease-out group/item"
+                      href="https://www.continuousintelligence.ai/event"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-purple-50 transition-colors duration-200 ease-out group/item"
                     >
-                      <div className="flex items-center mb-3">
+                      <div className="flex items-center">
                         <div className="w-8 h-8 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-purple-200 group-hover/item:to-purple-300 transition-colors duration-200">
                           <svg
                             className="w-4 h-4 text-purple-600"
@@ -131,26 +162,29 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               strokeWidth={2}
-                              d="M13 10V3L4 14h7v7l9-11h-7z"
+                              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                             />
                           </svg>
                         </div>
-                        <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wide group-hover/item:text-purple-700 transition-colors duration-200">
-                          FOR STARTUPS
-                        </h3>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-purple-700 transition-colors duration-200">
+                            Events
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Upcoming webinars and events
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-sm text-gray-600 leading-relaxed group-hover/item:text-gray-700 transition-colors duration-200">
-                        Scalable workspace solutions designed for growing teams
-                        and innovative companies.
-                      </p>
                     </a>
 
-                    {/* FOR ENTERPRISES Section */}
+                    {/* Blogs */}
                     <a
-                      href="#enterprises"
-                      className="block mb-6 p-3 -m-3 rounded-xl hover:bg-blue-50 transition-colors duration-200 ease-out group/item"
+                      href="https://www.continuousintelligence.ai/blog"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-blue-50 transition-colors duration-200 ease-out group/item"
                     >
-                      <div className="flex items-center mb-3">
+                      <div className="flex items-center">
                         <div className="w-8 h-8 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-blue-200 group-hover/item:to-blue-300 transition-colors duration-200">
                           <svg
                             className="w-4 h-4 text-blue-600"
@@ -162,26 +196,29 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               strokeWidth={2}
-                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                              d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15"
                             />
                           </svg>
                         </div>
-                        <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wide group-hover/item:text-blue-700 transition-colors duration-200">
-                          FOR ENTERPRISES
-                        </h3>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-blue-700 transition-colors duration-200">
+                            Blogs
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Latest insights and articles
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-sm text-gray-600 leading-relaxed group-hover/item:text-gray-700 transition-colors duration-200">
-                        Enterprise-grade solutions for large organizations with
-                        complex workspace needs.
-                      </p>
                     </a>
 
-                    {/* FOR CO-WORKING SPACES Section */}
+                    {/* Press Releases */}
                     <a
-                      href="#coworking"
-                      className="block mb-6 p-3 -m-3 rounded-xl hover:bg-green-50 transition-colors duration-200 ease-out group/item"
+                      href="https://www.continuousintelligence.ai/press-release"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-green-50 transition-colors duration-200 ease-out group/item"
                     >
-                      <div className="flex items-center mb-3">
+                      <div className="flex items-center">
                         <div className="w-8 h-8 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-green-200 group-hover/item:to-green-300 transition-colors duration-200">
                           <svg
                             className="w-4 h-4 text-green-600"
@@ -193,62 +230,233 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               strokeWidth={2}
-                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
                             />
                           </svg>
                         </div>
-                        <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wide group-hover/item:text-green-700 transition-colors duration-200">
-                          FOR CO-WORKING SPACES
-                        </h3>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-green-700 transition-colors duration-200">
+                            Press Releases
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Company news and announcements
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-sm text-gray-600 leading-relaxed group-hover/item:text-gray-700 transition-colors duration-200">
-                        Comprehensive management tools for co-working space
-                        operators and community builders.
-                      </p>
                     </a>
 
-                    {/* CTA Button */}
-                    <div className="pt-4 border-t border-gray-100">
-                      <button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ease-out transform hover:scale-[1.02] hover:shadow-lg">
-                        View All Projects →
-                      </button>
-                    </div>
+                    {/* ContinuousTV */}
+                    <a
+                      href="https://www.continuousintelligence.ai/continuoustv"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-orange-50 transition-colors duration-200 ease-out group/item"
+                    >
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-orange-200 group-hover/item:to-orange-300 transition-colors duration-200">
+                          <svg
+                            className="w-4 h-4 text-orange-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293H15M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-orange-700 transition-colors duration-200">
+                            ContinuousTV
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Watch product demos and videos
+                          </p>
+                        </div>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </div>
-              <a
-                href="#"
-                className={`font-medium transition-all duration-200 ease-out relative group ${
-                  isStickyState || isTransitioningState
-                    ? 'text-gray-800 hover:text-gray-900'
-                    : 'text-gray-800 hover:text-gray-900'
-                }`}
-              >
-                About
-                <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
-              </a>
-              <a
-                href="#"
-                className={`font-medium transition-all duration-200 ease-out relative group ${
-                  isStickyState || isTransitioningState
-                    ? 'text-gray-800 hover:text-gray-900'
-                    : 'text-gray-800 hover:text-gray-900'
-                }`}
-              >
-                Contact
-                <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
-              </a>
+
+              {/* More Dropdown */}
+              <div className="relative group">
+                <button
+                  className={`flex items-center font-medium transition-all duration-200 ease-out ${
+                    isStickyState || isTransitioningState
+                      ? 'text-gray-800 hover:text-gray-900'
+                      : 'text-gray-800 hover:text-gray-900'
+                  }`}
+                >
+                  More
+                  <ChevronDown className="ml-1 w-4 h-4 transition-transform duration-200 ease-out group-hover:rotate-180" />
+                </button>
+
+                {/* More Dropdown Menu */}
+                <div className="absolute top-full left-0 mt-3 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out transform group-hover:translate-y-0 translate-y-2 z-[60]">
+                  <div className="p-6">
+                    {/* Success Stories */}
+                    <a
+                      href="https://www.continuousintelligence.ai/success-stories"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-purple-50 transition-colors duration-200 ease-out group/item"
+                    >
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-purple-200 group-hover/item:to-purple-300 transition-colors duration-200">
+                          <svg
+                            className="w-4 h-4 text-purple-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-purple-700 transition-colors duration-200">
+                            Success Stories
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            See how customers succeed
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+
+                    {/* Trust Center */}
+                    <a
+                      href="https://www.continuousintelligence.ai/trust-center"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-blue-50 transition-colors duration-200 ease-out group/item"
+                    >
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-blue-200 group-hover/item:to-blue-300 transition-colors duration-200">
+                          <svg
+                            className="w-4 h-4 text-blue-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-blue-700 transition-colors duration-200">
+                            Trust Center
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Security and compliance info
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+
+                    {/* Careers */}
+                    <a
+                      href="https://www.continuousintelligence.ai/careers"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-green-50 transition-colors duration-200 ease-out group/item"
+                    >
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-green-200 group-hover/item:to-green-300 transition-colors duration-200">
+                          <svg
+                            className="w-4 h-4 text-green-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0H8m8 0v2a2 2 0 01-2 2H10a2 2 0 01-2-2V6m8 0h2a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h2"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-green-700 transition-colors duration-200">
+                            Careers
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Browse job openings
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+
+                    {/* FAQs */}
+                    <a
+                      href="https://www.continuousintelligence.ai/faqs"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 p-3 -m-3 rounded-xl hover:bg-orange-50 transition-colors duration-200 ease-out group/item"
+                    >
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center mr-3 group-hover/item:from-orange-200 group-hover/item:to-orange-300 transition-colors duration-200">
+                          <svg
+                            className="w-4 h-4 text-orange-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-gray-900 group-hover/item:text-orange-700 transition-colors duration-200">
+                            FAQs
+                          </h3>
+                          <p className="text-xs text-gray-600 group-hover/item:text-gray-700">
+                            Quick answers to questions
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </nav>
 
             {/* Desktop CTA Buttons */}
             <div className="hidden md:flex items-center space-x-3 lg:space-x-4 xl:space-x-5">
-              <Button className="bg-white/90 backdrop-blur-sm border border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95">
+              <a
+                href="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center bg-white/90 backdrop-blur-sm border border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 font-medium"
+              >
                 Download E-book
-              </Button>
-              <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 relative overflow-hidden group">
+              </a>
+              <a
+                href="https://www.continuousintelligence.ai/contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 relative overflow-hidden group font-medium"
+              >
                 <span className="relative z-10">Contact Us</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"></div>
-              </Button>
+              </a>
             </div>
 
             {/* Mobile menu button */}
@@ -281,36 +489,121 @@ export function Header({ announcementBarHeight }: HeaderProps) {
             <div className="md:hidden border-t border-gray-200 animate-in slide-in-from-top-2 duration-200 ease-out">
               <div className="py-4 sm:py-6 space-y-3 sm:space-y-4">
                 <a
-                  href="#"
-                  className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
-                >
-                  Services
-                </a>
-                <a
-                  href="#"
-                  className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
-                >
-                  Projects
-                </a>
-                <a
-                  href="#"
+                  href="https://www.continuousintelligence.ai/about"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
                 >
                   About
                 </a>
                 <a
-                  href="#"
+                  href="https://www.continuousintelligence.ai/services"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
                 >
-                  Contact
+                  AI Apps
                 </a>
+                <a
+                  href="https://www.continuousintelligence.ai/partners"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
+                >
+                  Partners
+                </a>
+                
+                {/* Resources Mobile Section */}
+                <div className="space-y-2">
+                  <p className="text-gray-500 font-medium text-sm uppercase tracking-wide">Resources</p>
+                  <a
+                    href="https://www.continuousintelligence.ai/event"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    Events
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/blog"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    Blogs
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/press-release"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    Press Releases
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/continuoustv"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    ContinuousTV
+                  </a>
+                </div>
+
+                {/* More Mobile Section */}
+                <div className="space-y-2">
+                  <p className="text-gray-500 font-medium text-sm uppercase tracking-wide">More</p>
+                  <a
+                    href="https://www.continuousintelligence.ai/success-stories"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    Success Stories
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/trust-center"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    Trust Center
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/careers"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    Careers
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/faqs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  >
+                    FAQs
+                  </a>
+                </div>
+
                 <div className="pt-4 sm:pt-6 border-t border-gray-200 space-y-3 sm:space-y-4">
-                  <Button className="w-full bg-white border border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 ease-out">
+                  <a
+                    href="https://cdn.prod.website-files.com/6772727ca500299a8b9f1021/67d81afa8a267cb298423481_cIV%20e-book.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center bg-white border border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 ease-out font-medium"
+                  >
                     Download E-book
-                  </Button>
-                  <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 ease-out">
+                  </a>
+                  <a
+                    href="https://www.continuousintelligence.ai/contact"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 ease-out font-medium"
+                  >
                     Contact Us
-                  </Button>
+                  </a>
                 </div>
               </div>
             </div>

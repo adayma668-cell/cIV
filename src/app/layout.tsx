@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { client } from '@/lib/sanity';
 import './globals.css';
 
 const geistSans = Geist({
@@ -13,65 +12,31 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-// Fetch settings from Sanity for metadata
-async function getSettings() {
-  try {
-    const settings = await client.fetch(`
-      *[_type == "settings"][0]{
-        title,
-        description,
-        seo,
-        contact
-      }
-    `);
-    return settings;
-  } catch (error) {
-    console.error('Error fetching settings:', error);
-    return null;
-  }
-}
-
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSettings();
-
-  if (!settings) {
-    return {
+export const metadata: Metadata = {
       title: 'cIV - Continuous Intelligence Validation',
       description:
         'A modern platform for continuous intelligence validation and analytics',
-      manifest: '/site.webmanifest',
-    };
-  }
-
-  return {
-    title: settings.seo?.metaTitle || settings.title || 'cIV Platform',
-    description:
-      settings.seo?.metaDescription ||
-      settings.description ||
-      'Continuous Intelligence Validation Platform',
-    keywords: settings.seo?.keywords || [
+  keywords: [
       'continuous intelligence',
       'validation',
       'analytics',
       'data',
+    'AI',
+    'machine learning',
     ],
     authors: [{ name: 'cIV Team' }],
     openGraph: {
-      title: settings.seo?.metaTitle || settings.title || 'cIV Platform',
+    title: 'cIV - Continuous Intelligence Validation',
       description:
-        settings.seo?.metaDescription ||
-        settings.description ||
-        'Continuous Intelligence Validation Platform',
+      'A modern platform for continuous intelligence validation and analytics',
       type: 'website',
       locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
-      title: settings.seo?.metaTitle || settings.title || 'cIV Platform',
+    title: 'cIV - Continuous Intelligence Validation',
       description:
-        settings.seo?.metaDescription ||
-        settings.description ||
-        'Continuous Intelligence Validation Platform',
+      'A modern platform for continuous intelligence validation and analytics',
     },
     robots: {
       index: true,
@@ -86,7 +51,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     manifest: '/site.webmanifest',
   };
-}
 
 export default function RootLayout({
   children,

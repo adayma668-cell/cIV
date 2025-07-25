@@ -6,6 +6,7 @@ import { useSectionParallax } from '@/hooks/useParallax';
 interface Service {
   id: number;
   icon: string;
+  metric: string;
   title: string;
   description: string;
 }
@@ -13,95 +14,95 @@ interface Service {
 const services: Service[] = [
   {
     id: 1,
-    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
-    title: 'Space Management',
-    description:
-      'Optimize your workspace layout, track occupancy, and manage room bookings efficiently.',
+    icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z',
+    metric: '30+ Years',
+    title: 'GxP Validation Excellence',
+    description: 'Three decades of regulatory expertise built into every AI decision. Your validation runs on proven knowledge, not experiments.',
   },
   {
     id: 2,
-    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z',
-    title: 'Member Management',
-    description:
-      'Handle member registrations, subscriptions, and community engagement seamlessly.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+    metric: '100%',
+    title: 'Client Retention Rate',
+    description: 'Every client stays because cIV delivers. Join the companies who\'ve found their permanent validation solution.',
   },
   {
     id: 3,
-    icon: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z',
-    title: 'Billing & Payments',
-    description:
-      'Automate invoicing, process payments, and manage financial transactions effortlessly.',
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+    metric: '100+',
+    title: 'Enterprise Deployments',
+    description: 'From startups to Fortune 500, life sciences leaders trust cIV for mission-critical validation.',
   },
   {
     id: 4,
-    icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
-    title: 'Mobile Access Control',
-    description:
-      'Enable keyless entry with mobile apps and smart access management systems.',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    metric: '80-90%',
+    title: 'Faster Validation Cycles',
+    description: 'What took weeks now takes hours. Your products reach market faster while maintaining full compliance.',
   },
   {
     id: 5,
     icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-    title: 'Analytics & Reporting',
-    description:
-      'Get insights into space utilization, member behavior, and business performance metrics.',
+    metric: '75%',
+    title: 'Timeline Compression',
+    description: 'Shrink 4-week validation projects into single-week sprints. Speed without sacrificing quality.',
   },
   {
     id: 6,
-    icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
-    title: 'Community Platform',
-    description:
-      'Foster collaboration with integrated messaging, events, and networking features.',
+    icon: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
+    metric: '2-8 Hours',
+    title: 'Complete Validation Time',
+    description: 'From system assessment to validated state in less than a workday. Traditional methods take 4-8 weeks.',
   },
   {
     id: 7,
-    icon: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4',
-    title: 'Resource Management',
-    description:
-      'Track and manage shared resources like printers, meeting rooms, and equipment.',
+    icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+    metric: '85%',
+    title: 'Lower Validation Spend',
+    description: 'Slash validation budgets while improving quality. Redirect savings to innovation and growth.',
   },
   {
     id: 8,
-    icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
-    title: 'Visitor Management',
-    description:
-      'Streamline guest registration, visitor tracking, and security protocols.',
+    icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+    metric: '<3 Months',
+    title: 'Payback Period',
+    description: 'cIV pays for itself in under 90 days through efficiency gains and resource optimization.',
   },
   {
     id: 9,
-    icon: 'M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z',
-    title: 'Event Management',
-    description:
-      'Plan, schedule, and manage community events, workshops, and networking sessions.',
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z',
+    metric: '95%',
+    title: 'Less Manual Effort',
+    description: 'One person manages what previously required entire teams. Your experts focus on strategy, not paperwork.',
   },
   {
     id: 10,
-    icon: 'M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z',
-    title: 'Maintenance Tracking',
-    description:
-      'Schedule maintenance, track repairs, and ensure optimal facility conditions.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+    metric: '95%',
+    title: 'Fewer Human Errors',
+    description: 'AI consistency eliminates manual mistakes. Every validation follows best practices perfectly.',
   },
   {
     id: 11,
-    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-    title: 'Security & Compliance',
-    description:
-      'Ensure data security, privacy compliance, and maintain audit trails.',
+    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+    metric: '100%',
+    title: 'AI-Powered Testing',
+    description: 'Every regression test runs automatically with each system change. Never miss a validation requirement.',
   },
   {
     id: 12,
-    icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
-    title: 'Customer Support',
-    description:
-      'Provide 24/7 support with integrated helpdesk and ticket management system.',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    metric: 'Zero',
+    title: 'Audit Findings',
+    description: 'Pre-built compliance with FDA 21 CFR Part 11, EU Annex 11, and GAMP 5. Walk into audits with confidence.',
   },
 ];
 
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <div className="service-card bg-white/80 backdrop-blur-sm rounded-xl p-6 hover:bg-white/90 transition-all duration-300 group cursor-pointer border border-gray-200">
-      {/* Icon */}
-      <div className="flex items-center justify-between mb-4">
+    <div className="service-card bg-white/80 backdrop-blur-sm rounded-xl p-6 hover:bg-white/90 transition-all duration-300 group cursor-pointer border border-gray-200 h-60 flex flex-col">
+      {/* Icon and Metric */}
+      <div className="flex items-center justify-between mb-4 flex-shrink-0">
         <div className="w-8 h-8 flex items-center justify-center">
           <svg
             className="w-6 h-6 text-purple-600 group-hover:text-purple-700 transition-colors duration-300"
@@ -134,12 +135,19 @@ function ServiceCard({ service }: { service: Service }) {
         </div>
       </div>
 
-      {/* Content */}
-      <div>
-        <h3 className="text-gray-900 font-semibold text-lg mb-2 group-hover:text-purple-700 transition-colors duration-300">
+      {/* Metric */}
+      <div className="mb-4 flex-shrink-0">
+        <span className="text-3xl font-bold text-purple-600 group-hover:text-purple-700 transition-colors duration-300">
+          {service.metric}
+        </span>
+      </div>
+
+      {/* Content - This will take up remaining space */}
+      <div className="flex-1 flex flex-col">
+        <h3 className="text-gray-900 font-semibold text-lg mb-3 group-hover:text-purple-700 transition-colors duration-300 leading-tight">
           {service.title}
         </h3>
-        <p className="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300">
+        <p className="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300 flex-1">
           {service.description}
         </p>
       </div>
@@ -229,12 +237,11 @@ export function ServicesSection() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Efficient and Integrated
-            <span className="block text-purple-600">Co-Working Solutions</span>
+            Why Leading Life Sciences
+            <span className="block text-purple-600">Companies Choose cIV</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Simplify operations with our efficient, quality-focused services
-            designed for modern co-working spaces.
+            Built for life sciences teams who refuse to choose between speed and compliance
           </p>
         </div>
 

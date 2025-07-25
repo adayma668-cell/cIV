@@ -80,23 +80,34 @@ function ClientTrustBadge() {
 // Component for logo carousel
 function LogoCarousel() {
   const logos = [
-    { name: 'WeWork', logo: '/civ-logo.svg' },
-    { name: 'Regus', logo: '/civ-logo.svg' },
-    { name: 'Spaces', logo: '/civ-logo.svg' },
-    { name: 'The Office Group', logo: '/civ-logo.svg' },
-    { name: 'Knotel', logo: '/civ-logo.svg' },
-    { name: 'Industrious', logo: '/civ-logo.svg' },
-    { name: 'Convene', logo: '/civ-logo.svg' },
-    { name: 'CloudKitchens', logo: '/civ-logo.svg' },
+    { name: 'AstraZeneca', logo: '/client logos/Astrzeneca.png' },
+    { name: 'AODOcs', logo: '/client logos/AODOcs.png' },
+    { name: 'Battelle', logo: '/client logos/Battelle.png' },
+    { name: 'Veeva', logo: '/client logos/veeva.png' },
+    { name: 'Veloxis', logo: '/client logos/veloxis.png' },
+    { name: 'Allovir', logo: '/client logos/allovir.webp' },
+    { name: 'Bio-Rad', logo: '/client logos/bio rad.webp' },
+    { name: 'BioSB', logo: '/client logos/biosb.webp' },
+    { name: 'Cardiolos', logo: '/client logos/Cardiolos.webp' },
+    { name: 'Dental Monitoring', logo: '/client logos/DentalMonitoring.webp' },
+    { name: 'Flatiron Health', logo: '/client logos/flatrion.webp' },
+    { name: 'Galvani Bioelectronics', logo: '/client logos/Galvani.webp' },
+    { name: 'Google Health', logo: '/client logos/google health.webp' },
+    { name: 'GRAIL', logo: '/client logos/grail.webp' },
+    { name: 'OrganaBio', logo: '/client logos/Organabio.webp' },
+    { name: 'Rhythm Pharmaceuticals', logo: '/client logos/Rhythm.webp' },
+    { name: 'Romark', logo: '/client logos/Romark.webp' },
+    { name: 'SCA Pharmaceuticals', logo: '/client logos/sca pharma.webp' },
+    { name: 'TrialSpark', logo: '/client logos/Trialspark.webp' },
   ];
 
   // Duplicate logos for seamless infinite scroll
   const duplicatedLogos = [...logos, ...logos];
 
   return (
-    <div className="mt-16 overflow-hidden">
+    <div className="mt-16 mb-16 overflow-hidden">
       <h3 className="text-center text-lg font-semibold text-gray-600 mb-8">
-        Trusted by Leading Co-working Spaces
+        Trusted by Leading Life Sciences Companies
       </h3>
 
       <div className="relative">
@@ -114,7 +125,7 @@ function LogoCarousel() {
           {duplicatedLogos.map((logo, index) => (
             <div
               key={index}
-              className="flex-shrink-0 w-32 h-16 flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 bg-white/80 backdrop-blur-sm rounded-xl border border-gray-200/50 shadow-sm hover:shadow-md"
+              className="flex-shrink-0 w-32 h-16 mt-4 mb-4 flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 bg-white/80 backdrop-blur-sm rounded-xl border border-gray-200/50 shadow-sm hover:shadow-md"
             >
               <Image
                 src={logo.logo}
@@ -190,17 +201,16 @@ export function HeroSection() {
 
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6 relative z-10">
-            Smart Solutions for Modern
-            <span className="block mt-4">
-              <RectangleText>Co-Working Spaces</RectangleText>
+          Smart Solutions for Modern
+          <span className="block mt-4">
+              <RectangleText>GxP Validation</RectangleText>
             </span>
           </h1>
 
           {/* Subheading */}
           <p className="text-xl sm:text-2xl text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto relative z-10">
-            Run Your Space Like Clockwork with the Software That Understands the
-            Needs of Simplify Daily Operations, Delight Your Members Co-Working
-            Operators.
+          Transform weeks of manual validation into hours of AI-powered automation. 
+          Meet cIV - the intelligent engine that delivers 90% faster validation for life sciences companies.
           </p>
 
           {/* Email Signup */}

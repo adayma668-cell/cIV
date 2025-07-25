@@ -15,41 +15,41 @@ interface ProcessStep {
 const oldProcess: ProcessStep[] = [
   {
     id: 1,
-    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-    title: 'MANUAL BOOKING',
-    description: 'Paper forms and phone calls',
+    icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+    title: '4-8 WEEKS',
+    description: 'Sequential manual processes causing bottlenecks',
     color: 'text-red-600',
     bgColor: 'bg-red-100',
   },
   {
     id: 2,
-    icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-    title: 'CASH PAYMENTS',
-    description: 'Manual invoices and receipts',
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z',
+    title: '5-10 FTES',
+    description: 'Teams drowning in documentation tasks',
     color: 'text-orange-600',
     bgColor: 'bg-orange-100',
   },
   {
     id: 3,
-    icon: 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z',
-    title: 'PHYSICAL KEYS',
-    description: 'Lost keys and security risks',
+    icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+    title: '$50K-$200K',
+    description: 'Hidden costs from rework and delays',
     color: 'text-yellow-600',
     bgColor: 'bg-yellow-100',
   },
   {
     id: 4,
-    icon: 'M9 5H7a2 2 0 00-2 2v6a2 2 0 002 2h2m4 0h2a2 2 0 002-2V7a2 2 0 00-2-2h-2m-4 0V3a2 2 0 012-2h2a2 2 0 012 2v2m-4 0h4',
-    title: 'SPREADSHEETS',
-    description: 'Manual data entry errors',
+    icon: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
+    title: '12-24% ERRORS',
+    description: 'Manual audit preparation taking weeks',
     color: 'text-purple-600',
     bgColor: 'bg-purple-100',
   },
   {
     id: 5,
-    icon: 'M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z',
-    title: 'REACTIVE SUPPORT',
-    description: 'Problems after they occur',
+    icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+    title: 'COMPLETE RE-VALIDATION',
+    description: 'Linear scaling and knowledge loss',
     color: 'text-gray-600',
     bgColor: 'bg-gray-100',
   },
@@ -58,41 +58,41 @@ const oldProcess: ProcessStep[] = [
 const newProcess: ProcessStep[] = [
   {
     id: 1,
-    icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
-    title: 'SMART BOOKING',
-    description: 'AI-powered instant reservations',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    title: '2-8 HOURS',
+    description: 'Parallel AI execution across all test cases',
     color: 'text-blue-600',
     bgColor: 'bg-blue-100',
   },
   {
     id: 2,
-    icon: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z',
-    title: 'AUTO BILLING',
-    description: 'Seamless digital transactions',
+    icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
+    title: '1 PERSON',
+    description: '95% reduction in manual effort',
     color: 'text-green-600',
     bgColor: 'bg-green-100',
   },
   {
     id: 3,
-    icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
-    title: 'KEYLESS ACCESS',
-    description: 'Mobile-based secure entry',
+    icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+    title: '90%+ SAVINGS',
+    description: 'ROI in less than 3 months',
     color: 'text-indigo-600',
     bgColor: 'bg-indigo-100',
   },
   {
     id: 4,
-    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-    title: 'REAL-TIME ANALYTICS',
-    description: 'Data-driven insights',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+    title: '99.8% ACCURACY',
+    description: 'Zero audit findings reported by clients',
     color: 'text-cyan-600',
     bgColor: 'bg-cyan-100',
   },
   {
     id: 5,
-    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
-    title: 'PROACTIVE AI',
-    description: 'Prevents issues before they happen',
+    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+    title: 'SMART RE-VALIDATION',
+    description: 'Unlimited scalability with cloud architecture',
     color: 'text-emerald-600',
     bgColor: 'bg-emerald-100',
   },
@@ -257,15 +257,13 @@ export function ProcessComparisonSection() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-            Transform Your Workflow
+            Before & After cIV
             <span className="block text-purple-600 mt-2">
-              From Chaos to Clarity
+              Transformation
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            See the dramatic difference between traditional co-working
-            management and our streamlined solution. Drag to compare before and
-            after.
+            See how cIV transforms traditional validation bottlenecks into lightning-fast, AI-powered processes that deliver <strong>83% average time savings</strong>
           </p>
         </div>
 
@@ -316,11 +314,11 @@ export function ProcessComparisonSection() {
           </div>
 
           {/* Labels */}
-          <span className="absolute top-4 left-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-before">
-            Before
+          <span className="absolute top-4 left-4 bg-red-600/80 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-before">
+            Traditional Process
           </span>
           <span className="absolute top-4 right-4 bg-green-600/80 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-after">
-            After
+            cIV AI Process
           </span>
 
           {/* Slider Handle */}
@@ -385,8 +383,22 @@ export function ProcessComparisonSection() {
         {/* Bottom Instructions */}
         <div className="text-center mt-8">
           <p className="text-gray-500 text-sm">
-            ← Drag to compare before and after →
+            ← Drag to see the validation transformation →
           </p>
+          <div className="mt-4 text-center">
+            <p className="text-purple-600 font-semibold text-lg flex items-center justify-center gap-2">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+              Bottom Line: <span className="text-gray-700">83% average time savings translates to faster drug development and more lives saved</span>
+            </p>
+            <p className="text-green-600 font-medium text-sm mt-2 flex items-center justify-center gap-2">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <strong>100% of cIV clients</strong> continue using the platform year after year
+            </p>
+          </div>
         </div>
       </div>
     </section>

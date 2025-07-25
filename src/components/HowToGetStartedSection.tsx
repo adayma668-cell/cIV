@@ -113,8 +113,7 @@ export function HowToGetStartedSection() {
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            Get up and running in minutes with our simple three-step process
-            designed for modern co-working spaces.
+          Join the life sciences leaders who&apos;ve already transformed their validation process
           </p>
         </div>
 

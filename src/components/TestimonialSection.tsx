@@ -28,70 +28,66 @@ const TestimonialSection: React.FC = () => {
   const companies: Company[] = [
     {
       id: 1,
-      name: 'Capsule',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=CAPSULE',
+      name: 'meshMD',
+      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=meshMD',
       testimonial:
-        'Aimate has revolutionized our operations. The AI-driven support exceeds expectations, enhancing efficiency and satisfaction. A true game-changer, highly recommended for businesses.',
+        'We have had the pleasure of working with XLM\'s continuous validation which has significantly enhanced our company\'s operational efficiency and validation compliance. The platform\'s automated validation processes and real-time compliance monitoring has been instrumental in streamlining our workflows and ensuring stringent adherence to industry standards. XLM\'s profound GxP knowledge and IT expertise have been pivotal in bolstering our technology\'s data integrity and compliance, providing us with the confidence that our systems are both robust and reliable. The team\'s professionalism and ease of collaboration have made our journey towards GxP compliance not only successful but also highly rewarding. To other companies seeking to navigate the complex landscape of continuous validation and GxP compliance, partnering with XLM offers not just a solution but a transformative experience, ensuring that compliance is seamlessly integrated into the fabric of your operations.',
       author: {
-        name: 'John Doe',
-        title: 'Managing Director, Capsule',
-        image:
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+        name: 'Gabriel Tick',
+        title: 'CEO, meshMD',
+        image: '/testimonial authors/Gabriel Tick,CEO, meshMD.png',
       },
       stats: {
-        customerSatisfaction: 87,
-        operationalEfficiency: 38,
+        customerSatisfaction: 95,
+        operationalEfficiency: 68,
       },
     },
     {
       id: 2,
-      name: 'Spherule',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=SPHERULE',
+      name: 'Omniscient',
+      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=OMNISCIENT',
       testimonial:
-        'Aimate has revolutionized our operations. The AI-driven support exceeds expectations, enhancing efficiency and satisfaction. A true game-changer, highly recommended for businesses.',
+        'Omniscient was developing its first software medical device to be submitted to the U.S. Food and Drug Administration. The Quicktome device is a brain mapping platform that backs clinical decisions with detailed, patient-specific knowledge of the brain\'s neural networks. We needed a partner who understood the qualification requirements of an AWS infrastructure and validation of a SaMD (Software As a Medical Device). XLM helped by augmenting our testing resources to qualify the cloud and to help with validation of our SaMD, delivering the project on-time and on-budget, which allowed us to seek clearance from the FDA and start commercializing the product.',
       author: {
-        name: 'John Doe',
-        title: 'Managing Director, Spherule',
-        image:
-          'https://images.unsplash.com/photo-1494790108755-2616b9fcff8a?w=150&h=150&fit=crop&crop=face',
+        name: 'Arie Henkin',
+        title: 'VP of Quality and Regulatory, Omniscient',
+        image: '/testimonial authors/ARIE HENKIN, VP of Quality and Regulatory, Omniscient.png',
       },
       stats: {
         customerSatisfaction: 92,
-        operationalEfficiency: 45,
+        operationalEfficiency: 75,
       },
     },
     {
       id: 3,
-      name: 'Galileo',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=GALILEO',
+      name: 'SCA Pharmaceuticals',
+      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=SCA+PHARMA',
       testimonial:
-        'Outstanding platform that transformed our workflow completely. The intelligent automation and seamless integration have boosted our productivity beyond expectations.',
+        'XLM teams\' depth of expertise in IT xP Compliance and their unique toolsets that automates and accelerates manually labor intensive GxP Validation procedures have proved to be extremely valuable for SCA\'s GxP Compliance needs. Glad to have a partner in xLM for our GxP Systems support and validation requirements.',
       author: {
-        name: 'Sarah Wilson',
-        title: 'Operations Manager, Galileo',
-        image:
-          'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+        name: 'Thena Alagappan',
+        title: 'Head of IT, SCA Pharmaceuticals',
+        image: '/testimonial authors/Thena Alagappan, Head of IT, SCA Pharmaceuticals.png',
       },
       stats: {
-        customerSatisfaction: 89,
-        operationalEfficiency: 52,
+        customerSatisfaction: 88,
+        operationalEfficiency: 62,
       },
     },
     {
       id: 4,
-      name: 'Segment',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=SEGMENT',
+      name: 'OrganaBio',
+      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=ORGANABIO',
       testimonial:
-        "Incredible results since implementation. The system's reliability and user-friendly interface have significantly improved our team's efficiency and client satisfaction rates.",
+        'Mansi Joshi, Project Manager - Solution Delivery, worked in the validation of IQVIA SmartSolve Document, Training, Change, Deviation, and CAPA modules. The time frame of this work was from June 2022 through May 2023. Mansi\'s work was extraordinary and greatly exceeds expectations. During the validation runs, she worked tireless hours as OrganaBio is located in Miami Florida and Mansi is in India. There was no delay from xLM at any time. All deliverables were completed in time, as committed to do so. The technology and methodology to run validation is efficient and fast. I personally thanks Mansi for her dedication and commitment to this project. I strongly recommend xLM for all type of validation projects.',
       author: {
-        name: 'Mike Johnson',
-        title: 'CEO, Segment',
-        image:
-          'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+        name: 'Oscar Robles',
+        title: 'Director, Quality Systems',
+        image: '/testimonial authors/Oscar Robles, Director, Quality Systems.png',
       },
       stats: {
-        customerSatisfaction: 94,
-        operationalEfficiency: 41,
+        customerSatisfaction: 97,
+        operationalEfficiency: 85,
       },
     },
   ];

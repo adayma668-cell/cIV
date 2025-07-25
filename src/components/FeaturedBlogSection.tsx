@@ -12,6 +12,7 @@ interface BlogPost {
   date: string;
   image: string;
   slug: string;
+  url: string;
   author: {
     name: string;
     image: string;
@@ -24,53 +25,50 @@ const FeaturedBlogSection: React.FC = () => {
   const blogPosts: BlogPost[] = [
     {
       id: 1,
-      title: 'How to collaborate with non-designers in Abstract',
+      title: 'Transform Validation with Continuous Intelligent Validation',
       description:
-        "Feedback is key to making better products, when it's given in the right place, at the right time.",
-      category: 'GUIDES',
-      date: '28 Dec, 2024',
-      image:
-        'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=240&fit=crop',
-      slug: 'collaborate-with-non-designers',
+        'Transform GxP software validation with Continuous Intelligent Validation by xLM—automate documentation, testing, traceability, and ensure audit readiness.',
+      category: 'AI & AUTOMATION',
+      date: '15 Jan, 2025',
+      image: '/blog images/Transform Validation with Continuous Intelligent Validation.png',
+      slug: 'transform-validation-with-continuous-intelligent-validation',
+      url: 'https://www.continuousintelligence.ai/blog-post/transform-validation-with-continuous-intelligent-validation',
       author: {
-        name: 'John Doe',
-        image:
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
-        title: 'Design Lead',
+        name: 'Nagesh Nama',
+        image: '/blog authors/Nagesh Nama.jpg',
+        title: 'Chief Executive Officer',
       },
     },
     {
       id: 2,
-      title: '10 Essential Co-working Space Management Tips',
+      title: 'Continuous Intelligent Validation (cIV) for Software Testing',
       description:
-        'Discover proven strategies to optimize your co-working space operations and enhance member satisfaction.',
-      category: 'TIPS',
-      date: '25 Dec, 2024',
-      image:
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=240&fit=crop',
-      slug: 'coworking-management-tips',
+        'Discover how Continuous Intelligent Validation (cIV) uses AI to automate software testing, improve efficiency, and guarantee GxP-compliant validation results.',
+      category: 'TESTING & QA',
+      date: '12 Jan, 2025',
+      image: '/blog images/Continuous Intelligent Validation (cIV) for Software Testing.png',
+      slug: 'continuous-intelligent-validation-civ-software-testing',
+      url: 'https://www.continuousintelligence.ai/blog-post/continuous-intelligent-validation-civ-software-testing',
       author: {
-        name: 'Sarah Wilson',
-        image:
-          'https://images.unsplash.com/photo-1494790108755-2616b9fcff8a?w=80&h=80&fit=crop&crop=face',
-        title: 'Operations Manager',
+        name: 'Nagesh Nama',
+        image: '/blog authors/Nagesh Nama.jpg',
+        title: 'Chief Executive Officer',
       },
     },
     {
       id: 3,
-      title: 'The Future of Hybrid Work Environments',
+      title: 'Project Manava: AI-Driven GxP Validation & Test Automation',
       description:
-        'Explore how co-working spaces are adapting to meet the evolving needs of remote and hybrid workers.',
-      category: 'TRENDS',
-      date: '22 Dec, 2024',
-      image:
-        'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&h=240&fit=crop',
-      slug: 'future-hybrid-work',
+        'Discover how Project Manava leverages AI to transform GxP test automation, providing AI-driven solutions with minimal human intervention for software validation.',
+      category: 'INNOVATION',
+      date: '08 Jan, 2025',
+      image: '/blog images/project manava.png',
+      slug: 'project-manava-ai-driven-gxp-validation-test-automation',
+      url: 'https://www.continuousintelligence.ai/blog-post/project-manava-ai-driven-gxp-validation-test-automation',
       author: {
-        name: 'Mike Johnson',
-        image:
-          'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face',
-        title: 'Workspace Consultant',
+        name: 'Shyam Patadia',
+        image: '/blog authors/shayam patadia.jpg',
+        title: 'Technical Lead',
       },
     },
   ];
@@ -84,18 +82,23 @@ const FeaturedBlogSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Featured Blogs
+            AI-Driven Insights
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas
-            dignissim orci venenatis lectus convallis tempor blandit.
-            Praesentaccumsan porttitor justo.
+            Discover how Continuous Intelligent Validation and AI-powered automation 
+            are transforming GxP compliance, software testing, and validation processes 
+            in life sciences.
           </p>
 
           <div className="flex justify-center">
-            <button className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+            <a 
+              href="https://www.continuousintelligence.ai/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
+            >
               Read all blogs
-            </button>
+            </a>
           </div>
         </div>
 
@@ -108,110 +111,12 @@ const FeaturedBlogSection: React.FC = () => {
             >
               {/* Card Image */}
               <div className="relative overflow-hidden">
-                <div className="h-48 bg-gradient-to-br from-pink-100 to-pink-200 relative">
-                  {/* Abstract Illustration Overlay */}
-                  <div className="absolute inset-0 opacity-60">
-                    <svg viewBox="0 0 400 240" className="w-full h-full">
-                      {/* Tech/Abstract Design Elements */}
-                      <rect
-                        x="60"
-                        y="80"
-                        width="80"
-                        height="50"
-                        rx="8"
-                        fill="#3B82F6"
-                        opacity="0.8"
-                      />
-                      <circle
-                        cx="200"
-                        cy="120"
-                        r="30"
-                        stroke="#EC4899"
-                        strokeWidth="3"
-                        fill="none"
-                      />
-                      <rect
-                        x="280"
-                        y="60"
-                        width="60"
-                        height="80"
-                        rx="8"
-                        fill="#F3F4F6"
-                        stroke="#6B7280"
-                        strokeWidth="2"
-                      />
-                      <path
-                        d="M80 160 Q120 140 160 160 T240 160"
-                        stroke="#10B981"
-                        strokeWidth="3"
-                        fill="none"
-                      />
-                      <circle cx="320" cy="180" r="8" fill="#EF4444" />
-                      <circle
-                        cx="340"
-                        cy="170"
-                        r="6"
-                        fill="#EF4444"
-                        opacity="0.6"
-                      />
-                      <circle
-                        cx="350"
-                        cy="190"
-                        r="5"
-                        fill="#EF4444"
-                        opacity="0.4"
-                      />
-                      {/* Connection Lines */}
-                      <line
-                        x1="140"
-                        y1="105"
-                        x2="170"
-                        y2="120"
-                        stroke="#6B7280"
-                        strokeWidth="2"
-                      />
-                      <line
-                        x1="230"
-                        y1="120"
-                        x2="280"
-                        y2="100"
-                        stroke="#6B7280"
-                        strokeWidth="2"
-                      />
-                      {/* Small UI Elements */}
-                      <rect
-                        x="70"
-                        y="90"
-                        width="12"
-                        height="8"
-                        rx="2"
-                        fill="white"
-                      />
-                      <rect
-                        x="85"
-                        y="90"
-                        width="12"
-                        height="8"
-                        rx="2"
-                        fill="white"
-                      />
-                      <rect
-                        x="100"
-                        y="90"
-                        width="12"
-                        height="8"
-                        rx="2"
-                        fill="white"
-                      />
-                    </svg>
-                  </div>
-
-                  {/* Optional: Real image overlay */}
+                <div className="aspect-square bg-gradient-to-br from-pink-100 to-pink-200 relative">
                   <Image
                     src={post.image}
                     alt={post.title}
                     fill
-                    className="object-cover mix-blend-overlay opacity-30"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -260,7 +165,12 @@ const FeaturedBlogSection: React.FC = () => {
 
                 {/* Read Article Link */}
                 <div className="flex items-center justify-between">
-                  <button className="text-gray-900 font-medium text-sm hover:text-blue-600 transition-colors duration-300 flex items-center gap-2 group">
+                  <a 
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-900 font-medium text-sm hover:text-blue-600 transition-colors duration-300 flex items-center gap-2 group"
+                  >
                     READ ARTICLE
                     <svg
                       className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
@@ -275,7 +185,7 @@ const FeaturedBlogSection: React.FC = () => {
                         d="M17 8l4 4m0 0l-4 4m4-4H3"
                       />
                     </svg>
-                  </button>
+                  </a>
 
                   <span className="text-gray-500 text-xs">{post.date}</span>
                 </div>
