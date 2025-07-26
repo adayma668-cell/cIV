@@ -15,8 +15,7 @@ interface Company {
     image: string;
   };
   stats: {
-    customerSatisfaction: number;
-    operationalEfficiency: number;
+    achievements: string[];
   };
 }
 
@@ -29,7 +28,7 @@ const TestimonialSection: React.FC = () => {
     {
       id: 1,
       name: 'meshMD',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=meshMD',
+      logo: '/client logos/meshMD.webp',
       testimonial:
         'We have had the pleasure of working with XLM\'s continuous validation which has significantly enhanced our company\'s operational efficiency and validation compliance. The platform\'s automated validation processes and real-time compliance monitoring has been instrumental in streamlining our workflows and ensuring stringent adherence to industry standards. XLM\'s profound GxP knowledge and IT expertise have been pivotal in bolstering our technology\'s data integrity and compliance, providing us with the confidence that our systems are both robust and reliable. The team\'s professionalism and ease of collaboration have made our journey towards GxP compliance not only successful but also highly rewarding. To other companies seeking to navigate the complex landscape of continuous validation and GxP compliance, partnering with XLM offers not just a solution but a transformative experience, ensuring that compliance is seamlessly integrated into the fabric of your operations.',
       author: {
@@ -38,14 +37,18 @@ const TestimonialSection: React.FC = () => {
         image: '/testimonial authors/Gabriel Tick,CEO, meshMD.png',
       },
       stats: {
-        customerSatisfaction: 95,
-        operationalEfficiency: 68,
+        achievements: [
+          "Completed AWS migration and validation within a 4-week deadline",
+          "Successfully transitioned GxP-regulated assets to AWS while maintaining compliance",
+          "Serves over 20 of the largest pharmaceutical companies in Canada",
+          "Achieved full GxP, HIPAA, and privacy compliance"
+        ]
       },
     },
     {
       id: 2,
       name: 'Omniscient',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=OMNISCIENT',
+      logo: '/client logos/omniscient-logo.jpg',
       testimonial:
         'Omniscient was developing its first software medical device to be submitted to the U.S. Food and Drug Administration. The Quicktome device is a brain mapping platform that backs clinical decisions with detailed, patient-specific knowledge of the brain\'s neural networks. We needed a partner who understood the qualification requirements of an AWS infrastructure and validation of a SaMD (Software As a Medical Device). XLM helped by augmenting our testing resources to qualify the cloud and to help with validation of our SaMD, delivering the project on-time and on-budget, which allowed us to seek clearance from the FDA and start commercializing the product.',
       author: {
@@ -54,14 +57,18 @@ const TestimonialSection: React.FC = () => {
         image: '/testimonial authors/ARIE HENKIN, VP of Quality and Regulatory, Omniscient.png',
       },
       stats: {
-        customerSatisfaction: 92,
-        operationalEfficiency: 75,
+        achievements: [
+          "Successfully achieved FDA 510(k) clearance for their Quicktome brain mapping device",
+          "Got their first 510(k) approval in record time for a complex application",
+          "AWS Infrastructure was qualified using xLM's Continuous Qualification for Cloud Services",
+          "Quicktome SaMD validated on time"
+        ]
       },
     },
     {
       id: 3,
       name: 'SCA Pharmaceuticals',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=SCA+PHARMA',
+      logo: '/client logos/sca pharma.webp',
       testimonial:
         'XLM teams\' depth of expertise in IT xP Compliance and their unique toolsets that automates and accelerates manually labor intensive GxP Validation procedures have proved to be extremely valuable for SCA\'s GxP Compliance needs. Glad to have a partner in xLM for our GxP Systems support and validation requirements.',
       author: {
@@ -70,14 +77,18 @@ const TestimonialSection: React.FC = () => {
         image: '/testimonial authors/Thena Alagappan, Head of IT, SCA Pharmaceuticals.png',
       },
       stats: {
-        customerSatisfaction: 88,
-        operationalEfficiency: 62,
+        achievements: [
+          "Validated 79 ERP modules with 100% coverage",
+          "Operates across multiple facilities (Windsor, CT, and Little Rock, AR)",
+          "Achieved full cGMP compliance with inspection-ready documentation",
+          "End-to-end traceability established for ongoing validation"
+        ]
       },
     },
     {
       id: 4,
       name: 'OrganaBio',
-      logo: 'https://via.placeholder.com/100x30/374151/ffffff?text=ORGANABIO',
+      logo: '/client logos/Organabio.webp',
       testimonial:
         'Mansi Joshi, Project Manager - Solution Delivery, worked in the validation of IQVIA SmartSolve Document, Training, Change, Deviation, and CAPA modules. The time frame of this work was from June 2022 through May 2023. Mansi\'s work was extraordinary and greatly exceeds expectations. During the validation runs, she worked tireless hours as OrganaBio is located in Miami Florida and Mansi is in India. There was no delay from xLM at any time. All deliverables were completed in time, as committed to do so. The technology and methodology to run validation is efficient and fast. I personally thanks Mansi for her dedication and commitment to this project. I strongly recommend xLM for all type of validation projects.',
       author: {
@@ -86,8 +97,12 @@ const TestimonialSection: React.FC = () => {
         image: '/testimonial authors/Oscar Robles, Director, Quality Systems.png',
       },
       stats: {
-        customerSatisfaction: 97,
-        operationalEfficiency: 85,
+        achievements: [
+          "75% reduction in validation timelines",
+          "50% reduction in validation costs compared to traditional manual validation",
+          "100% regression testing for ongoing releases",
+          "5% overall validation effort (for Veloxis Pharmaceuticals)"
+        ]
       },
     },
   ];
@@ -115,30 +130,30 @@ const TestimonialSection: React.FC = () => {
   return (
     <section
       ref={parallaxRef}
-      className="py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden"
+      className="py-16 sm:py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 relative overflow-hidden"
     >
       <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        {/* Section Header - Improved mobile responsiveness */}
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6 px-4 sm:px-0">
             Endorsed by industry leaders
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <p className="text-lg sm:text-lg text-gray-600 max-w-2xl mx-auto px-4 sm:px-0">
             Industry leaders trust our commitment to excellence, validating our
             innovative solutions and fostering partnerships.
           </p>
         </div>
 
-        {/* Company Logos Carousel */}
-        <div className="flex justify-center items-center gap-8 mb-16 flex-wrap">
+        {/* Company Logos Carousel - Improved mobile touch targets */}
+        <div className="flex justify-center items-center gap-4 sm:gap-6 lg:gap-8 mb-12 sm:mb-16 flex-wrap px-4 sm:px-0">
           {companies.map((company, index) => (
             <button
               key={company.id}
               onClick={() => handleCompanyClick(index)}
-              className={`company-logo transition-all duration-500 ${
+              className={`company-logo transition-all duration-500 p-2 rounded-lg min-w-[48px] min-h-[48px] flex items-center justify-center ${
                 index === activeCompany
                   ? 'scale-110 opacity-100'
-                  : 'scale-75 opacity-40 hover:opacity-70'
+                  : 'scale-75 opacity-40 hover:opacity-70 active:opacity-90'
               }`}
             >
               {index === activeCompany ? (
@@ -148,22 +163,22 @@ const TestimonialSection: React.FC = () => {
                   alt={company.name}
                   width={120}
                   height={32}
-                  className="h-8 object-contain shadow-lg"
+                  className="h-6 sm:h-8 object-contain shadow-lg"
                 />
               ) : (
-                // Inactive - just a dot
-                <div className="w-4 h-4 bg-gray-400 rounded-full hover:bg-gray-600 transition-colors duration-300"></div>
+                // Inactive - larger touch target with dot
+                <div className="w-5 h-5 sm:w-4 sm:h-4 bg-gray-400 rounded-full hover:bg-gray-600 transition-colors duration-300"></div>
               )}
             </button>
           ))}
         </div>
 
-        {/* Main Content - Gray Container */}
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 border border-purple-100/50">
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-6 h-full">
-              {/* Left Side - Testimonial Card (3/5 width) */}
-              <div className="col-span-1 md:col-span-3 bg-white rounded-3xl shadow-lg p-8 relative flex flex-col justify-between md:min-h-[400px]">
+        {/* Main Content - Improved mobile layout */}
+        <div className="max-w-5xl mx-auto px-4 sm:px-0">
+          <div className="bg-white/60 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-purple-100/50">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6 h-full">
+              {/* Left Side - Testimonial Card */}
+              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between min-h-[350px] sm:min-h-[400px]">
                 {/* 5 Stars */}
                 <div className="flex gap-1 mb-6">
                   {[1, 2, 3, 4, 5].map(star => (
@@ -177,9 +192,9 @@ const TestimonialSection: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Testimonial Text */}
+                {/* Testimonial Text - Improved mobile readability */}
                 <div className="flex-1">
-                  <p className="text-gray-700 text-lg leading-relaxed mb-8">
+                  <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 max-h-48 sm:max-h-64 overflow-y-auto">
                     {currentCompany.testimonial}
                   </p>
                 </div>
@@ -215,63 +230,20 @@ const TestimonialSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Side - Combined Statistics Card (2/5 width) */}
-              <div className="col-span-1 md:col-span-2 bg-white rounded-3xl shadow-lg p-6 flex flex-col justify-center md:min-h-[400px]">
-                {/* Customer Satisfaction Stat */}
-                <div className="text-center mb-6">
-                  <div className="flex items-center justify-center gap-2 mb-3">
-                    <span className="text-4xl font-bold text-gray-900">
-                      {currentCompany.stats.customerSatisfaction}%
-                    </span>
-                    <svg
-                      className="w-6 h-6 text-green-500"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={3}
-                        d="M7 17l9.2-9.2M17 17V7H7"
-                      />
-                    </svg>
-                  </div>
-                  <p className="text-gray-600 text-sm leading-tight">
-                    Increase in customer
-                    <br />
-                    satisfaction
-                  </p>
-                </div>
-
-                {/* Divider Line */}
-                <div className="my-6 mx-4"></div>
-
-                {/* Operational Efficiency Stat */}
-                <div className="text-center">
-                  <div className="flex items-center justify-center gap-2 mb-3">
-                    <span className="text-4xl font-bold text-gray-900">
-                      {currentCompany.stats.operationalEfficiency}%
-                    </span>
-                    <svg
-                      className="w-6 h-6 text-green-500"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={3}
-                        d="M7 17l9.2-9.2M17 17V7H7"
-                      />
-                    </svg>
-                  </div>
-                  <p className="text-gray-600 text-sm leading-tight">
-                    Increase in operational
-                    <br />
-                    efficiency
-                  </p>
+              {/* Right Side - Achievements Card */}
+              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center min-h-[280px] sm:min-h-[350px] lg:min-h-[400px] mt-4 lg:mt-0">
+                <div className="space-y-3 sm:space-y-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 text-center">
+                    Key Achievements
+                  </h3>
+                  {currentCompany.stats.achievements.map((achievement, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                      <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                        {achievement}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

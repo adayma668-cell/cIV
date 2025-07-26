@@ -31,7 +31,7 @@ const services: Service[] = [
     icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
     metric: '100+',
     title: 'Enterprise Deployments',
-    description: 'From startups to Fortune 500, life sciences leaders trust cIV for mission-critical validation.',
+    description: 'From startups to Fortune 500 life sciences leaders trust cIV for mission-critical validation.',
   },
   {
     id: 4,
@@ -45,7 +45,7 @@ const services: Service[] = [
     icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
     metric: '75%',
     title: 'Timeline Compression',
-    description: 'Shrink 4-week validation projects into single-week sprints. Speed without sacrificing quality.',
+    description: 'Shrink 4-week validation projects into single-week sprint. Speed without sacrificing quality.',
   },
   {
     id: 6,
@@ -100,12 +100,12 @@ const services: Service[] = [
 
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <div className="service-card bg-white/80 backdrop-blur-sm rounded-xl p-6 hover:bg-white/90 transition-all duration-300 group cursor-pointer border border-gray-200 h-60 flex flex-col">
-      {/* Icon and Metric */}
+    <div className="service-card bg-white/80 backdrop-blur-sm rounded-xl p-4 sm:p-6 hover:bg-white/90 transition-all duration-300 group cursor-pointer border border-gray-200 min-h-[280px] sm:min-h-[240px] md:h-60 flex flex-col hover:shadow-lg active:shadow-sm">
+      {/* Icon and Metric - Improved mobile sizing */}
       <div className="flex items-center justify-between mb-4 flex-shrink-0">
-        <div className="w-8 h-8 flex items-center justify-center">
+        <div className="w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center">
           <svg
-            className="w-6 h-6 text-purple-600 group-hover:text-purple-700 transition-colors duration-300"
+            className="w-7 h-7 sm:w-6 sm:h-6 text-purple-600 group-hover:text-purple-700 transition-colors duration-300"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -118,9 +118,9 @@ function ServiceCard({ service }: { service: Service }) {
             />
           </svg>
         </div>
-        <div className="w-4 h-4 flex items-center justify-center">
+        <div className="w-6 h-6 sm:w-4 sm:h-4 flex items-center justify-center">
           <svg
-            className="w-3 h-3 text-gray-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all duration-300"
+            className="w-4 h-4 sm:w-3 sm:h-3 text-gray-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all duration-300"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -135,19 +135,19 @@ function ServiceCard({ service }: { service: Service }) {
         </div>
       </div>
 
-      {/* Metric */}
+      {/* Metric - Responsive sizing */}
       <div className="mb-4 flex-shrink-0">
-        <span className="text-3xl font-bold text-purple-600 group-hover:text-purple-700 transition-colors duration-300">
+        <span className="text-2xl sm:text-3xl font-bold text-purple-600 group-hover:text-purple-700 transition-colors duration-300">
           {service.metric}
         </span>
       </div>
 
-      {/* Content - This will take up remaining space */}
+      {/* Content - Better mobile spacing */}
       <div className="flex-1 flex flex-col">
-        <h3 className="text-gray-900 font-semibold text-lg mb-3 group-hover:text-purple-700 transition-colors duration-300 leading-tight">
+        <h3 className="text-gray-900 font-semibold text-lg sm:text-lg mb-3 group-hover:text-purple-700 transition-colors duration-300 leading-tight">
           {service.title}
         </h3>
-        <p className="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300 flex-1">
+        <p className="text-gray-600 text-sm sm:text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300 flex-1">
           {service.description}
         </p>
       </div>
@@ -163,14 +163,14 @@ function PaginationDots({
   currentPage: number;
 }) {
   return (
-    <div className="flex justify-center space-x-2 mt-8">
+    <div className="flex justify-center space-x-3 sm:space-x-2 mt-8">
       {Array.from({ length: totalPages }).map((_, index) => (
         <div
           key={index}
-          className={`w-2 h-2 rounded-full transition-all duration-300 ${
+          className={`rounded-full transition-all duration-300 ${
             index === currentPage
-              ? 'bg-purple-600 w-8'
-              : 'bg-gray-300 hover:bg-purple-400'
+              ? 'bg-purple-600 w-8 h-3 sm:w-8 sm:h-2'
+              : 'bg-gray-300 hover:bg-purple-400 w-3 h-3 sm:w-2 sm:h-2'
           }`}
         />
       ))}
@@ -181,17 +181,20 @@ function PaginationDots({
 export function ServicesSection() {
   const parallaxRef = useSectionParallax('services');
   const [currentPage, setCurrentPage] = useState(0);
+  const [isUserInteracting, setIsUserInteracting] = useState(false);
   const servicesPerPage = 6;
   const totalPages = Math.ceil(services.length / servicesPerPage);
 
-  // Auto-slide effect
+  // Auto-slide effect - Pause on mobile interaction
   useEffect(() => {
+    if (isUserInteracting) return;
+    
     const interval = setInterval(() => {
       setCurrentPage(prev => (prev + 1) % totalPages);
-    }, 5000); // Change slide every 5 seconds
+    }, 6000); // Slower on mobile for better UX
 
     return () => clearInterval(interval);
-  }, [totalPages]);
+  }, [totalPages, isUserInteracting]);
 
   // Get current page services
   const getCurrentServices = () => {
@@ -203,7 +206,7 @@ export function ServicesSection() {
   return (
     <section
       ref={parallaxRef}
-      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden"
+      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-16 sm:py-20 relative overflow-hidden"
     >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
@@ -234,19 +237,25 @@ export function ServicesSection() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+        {/* Header - Improved mobile responsiveness */}
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6 px-4 sm:px-0">
             Why Leading Life Sciences
             <span className="block text-purple-600">Companies Choose cIV</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Built for life sciences teams who refuse to choose between speed and compliance
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0">
+            Built for GxP teams who refuse to choose between speed and compliance
           </p>
         </div>
 
-        {/* Services Grid Container */}
-        <div className="relative overflow-hidden">
+        {/* Services Grid Container - Improved mobile interaction */}
+        <div 
+          className="relative overflow-hidden"
+          onTouchStart={() => setIsUserInteracting(true)}
+          onTouchEnd={() => setTimeout(() => setIsUserInteracting(false), 3000)}
+          onMouseEnter={() => setIsUserInteracting(true)}
+          onMouseLeave={() => setIsUserInteracting(false)}
+        >
           <div
             className="flex transition-transform duration-700 ease-in-out"
             style={{
@@ -255,11 +264,11 @@ export function ServicesSection() {
           >
             {Array.from({ length: totalPages }).map((_, pageIndex) => (
               <div key={pageIndex} className="w-full flex-shrink-0">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {currentServices.map(service => (
                     <div
                       key={service.id}
-                      className="transform transition-all duration-300 hover:scale-105"
+                      className="transform transition-all duration-300 hover:scale-[1.02] sm:hover:scale-105 active:scale-[0.98]"
                     >
                       <ServiceCard service={service} />
                     </div>

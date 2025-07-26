@@ -15,7 +15,7 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
   return (
     <div
       data-announcement-bar
-      className="fixed z-50 bg-gradient-to-r from-purple-600 to-blue-600 text-white"
+      className="fixed z-50 bg-[#06C285] text-white"
       style={{
         // Remove conflicting positioning - let GSAP handle it completely
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -28,23 +28,24 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
             : 'max-w-none px-4 sm:px-6 lg:px-8 xl:px-10'
         }`}
       >
-        <div className="flex items-center justify-center py-2.5 sm:py-3">
+        <div className="flex flex-col sm:flex-row items-center justify-center py-2.5 sm:py-3 gap-2 sm:gap-3">
           {/* Announcement Content */}
-          <div className="flex items-center justify-center space-x-2 sm:space-x-3 min-w-0">
+          <div className="flex items-center justify-center space-x-2 sm:space-x-3 text-center">
             <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-300 animate-pulse flex-shrink-0" />
-            <span className="text-xs sm:text-sm font-medium truncate text-white">
-              🎉 <strong>New Feature Alert!</strong> Try our AI-powered
-              workspace optimization
-              <span className="hidden sm:inline">
-                {' '}
-                - Get 30% off for early adopters
-              </span>
+            <span className="text-xs sm:text-sm font-medium text-white leading-tight">
+              ⚡ Transform GxP validation with AI! Vibe Validation: 80% faster, 100% compliant.
             </span>
-            <button className="hidden sm:flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white">
-              <span>Learn More</span>
-              <ArrowRight className="w-3 h-3" />
-            </button>
           </div>
+          {/* Learn More Button */}
+          <a 
+            href="https://www.continuousintelligence.ai/blog-post/vibe-validation-future-ai-native-gxp-compliance"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white"
+          >
+            <span>Learn More</span>
+            <ArrowRight className="w-3 h-3" />
+          </a>
         </div>
       </div>
     </div>

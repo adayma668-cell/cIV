@@ -16,31 +16,31 @@ interface StartedStep {
 const startedSteps: StartedStep[] = [
   {
     id: 1,
-    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-    title: 'Compare & Save',
+    icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
+    title: 'Assess',
     description:
-      'With access to 100+ carriers and exclusive volume savings, get the best rates through eShipper.',
-    image: '/api/placeholder/400/300',
+      'We assess your processes to upgrade them with AI enabled automation.',
+    image: '/section images/Assess.png',
     color: 'text-blue-600',
     bgColor: 'bg-blue-100',
   },
   {
     id: 2,
-    icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 011-1h1m-1 1v1m0 0h1m-1 0l3 3m0 0V5a2 2 0 011-1h1m-1 1v1m0 0h1',
-    title: 'Omnichannel Order Management',
+    icon: 'M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12',
+    title: 'Deploy',
     description:
-      'Sync, manage, and control inventory across all sales channels from one dashboard.',
-    image: '/api/placeholder/400/300',
+      'We deploy our AI Enables Services with best practices baked in. All services are Continuous Validation enabled.',
+    image: '/section images/Deploy.png',
     color: 'text-purple-600',
     bgColor: 'bg-purple-100',
   },
   {
     id: 3,
-    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
-    title: 'Powerful Automations',
+    icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
+    title: 'Manage',
     description:
-      'Set preferences for free shipping and returns, enable insurance, automatic label generation and more.',
-    image: '/api/placeholder/400/300',
+      'We ensure your apps are running with continuous governance enabled.',
+    image: '/section images/Manage.png',
     color: 'text-green-600',
     bgColor: 'bg-green-100',
   },
@@ -73,7 +73,7 @@ export function HowToGetStartedSection() {
   return (
     <section
       ref={parallaxRef}
-      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden"
+      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-16 sm:py-20 relative overflow-hidden"
     >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
@@ -105,20 +105,20 @@ export function HowToGetStartedSection() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
             How to Get Started?
             <span className="block text-purple-600 mt-2">
               An Intuitive Platform Built to Streamline
             </span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
           Join the life sciences leaders who&apos;ve already transformed their validation process
           </p>
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start">
           {/* Left Side - Simple Dynamic Image */}
           <div className="relative order-2 lg:order-1">
             {/* Simple Image Container */}
@@ -126,7 +126,7 @@ export function HowToGetStartedSection() {
               className={`relative w-full transition-all duration-700 ease-in-out rounded-2xl overflow-hidden shadow-lg`}
             >
               {/* Dynamic Images */}
-              <div className="relative" style={{ height: '480px' }}>
+              <div className="relative h-80 sm:h-96 lg:h-[28rem]" style={{ minHeight: '400px' }}>
                 {/* Compare & Save Image */}
                 <div
                   className={`absolute inset-0 transition-all duration-700 ease-in-out ${
@@ -136,61 +136,14 @@ export function HowToGetStartedSection() {
                   }`}
                 >
                   <div
-                    className="w-full h-full bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 flex items-center justify-center"
+                    className="w-full h-full bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100"
                     style={{
-                      backgroundImage: 'url(/api/placeholder/600/480)',
-                      backgroundSize: 'cover',
+                      backgroundImage: 'url(/section%20images/Assess.png)',
+                      backgroundSize: 'contain',
+                      backgroundRepeat: 'no-repeat',
                       backgroundPosition: 'center',
                     }}
                   >
-                    <div className="bg-white/90 backdrop-blur-sm rounded-xl p-8 shadow-lg max-w-md">
-                      <div className="flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                          <svg
-                            className="w-6 h-8 text-blue-600"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                            />
-                          </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-gray-900">
-                          Rate Comparison
-                        </h3>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                          <span className="text-sm text-gray-600">
-                            Carrier A
-                          </span>
-                          <span className="font-semibold text-gray-900">
-                            $12.50
-                          </span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                          <span className="text-sm text-gray-600">
-                            Carrier B
-                          </span>
-                          <span className="font-semibold text-gray-900">
-                            $10.80
-                          </span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
-                          <span className="text-sm text-green-700 font-medium">
-                            Best Rate
-                          </span>
-                          <span className="font-bold text-green-700">
-                            $9.95
-                          </span>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -203,61 +156,14 @@ export function HowToGetStartedSection() {
                   }`}
                 >
                   <div
-                    className="w-full h-full bg-gradient-to-br from-purple-100 via-purple-50 to-blue-100 flex items-center justify-center"
+                    className="w-full h-full bg-gradient-to-br from-purple-100 via-purple-50 to-blue-100"
                     style={{
-                      backgroundImage: 'url(/api/placeholder/600/480)',
-                      backgroundSize: 'cover',
+                      backgroundImage: 'url(/section%20images/Deploy.png)',
+                      backgroundSize: 'contain',
+                      backgroundRepeat: 'no-repeat',
                       backgroundPosition: 'center',
                     }}
                   >
-                    <div className="bg-white/90 backdrop-blur-sm rounded-xl p-8 shadow-lg max-w-md">
-                      <div className="flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                          <svg
-                            className="w-6 h-8 text-purple-600"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 011-1h1m-1 1v1m0 0h1m-1 0l3 3m0 0V5a2 2 0 011-1h1m-1 1v1m0 0h1"
-                            />
-                          </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-gray-900">
-                          Order Dashboard
-                        </h3>
-                      </div>
-                      <div className="grid grid-cols-3 gap-4">
-                        <div className="text-center p-3 bg-orange-50 rounded-lg">
-                          <div className="text-2xl font-bold text-orange-600">
-                            24
-                          </div>
-                          <div className="text-xs text-orange-600 font-medium">
-                            Pending
-                          </div>
-                        </div>
-                        <div className="text-center p-3 bg-blue-50 rounded-lg">
-                          <div className="text-2xl font-bold text-blue-600">
-                            12
-                          </div>
-                          <div className="text-xs text-blue-600 font-medium">
-                            Processing
-                          </div>
-                        </div>
-                        <div className="text-center p-3 bg-green-50 rounded-lg">
-                          <div className="text-2xl font-bold text-green-600">
-                            156
-                          </div>
-                          <div className="text-xs text-green-600 font-medium">
-                            Shipped
-                          </div>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -270,61 +176,14 @@ export function HowToGetStartedSection() {
                   }`}
                 >
                   <div
-                    className="w-full h-full bg-gradient-to-br from-green-100 via-green-50 to-blue-100 flex items-center justify-center"
+                    className="w-full h-full bg-gradient-to-br from-green-100 via-green-50 to-blue-100"
                     style={{
-                      backgroundImage: 'url(/api/placeholder/600/480)',
-                      backgroundSize: 'cover',
+                      backgroundImage: 'url(/section%20images/Manage.png)',
+                      backgroundSize: 'contain',
+                      backgroundRepeat: 'no-repeat',
                       backgroundPosition: 'center',
                     }}
                   >
-                    <div className="bg-white/90 backdrop-blur-sm rounded-xl p-8 shadow-lg max-w-md">
-                      <div className="flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                          <svg
-                            className="w-6 h-12 text-green-600"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M13 10V3L4 14h7v7l9-11h-7z"
-                            />
-                          </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-gray-900">
-                          Automation Rules
-                        </h3>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <span className="text-sm text-gray-700">
-                            Auto-generate labels
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <span className="text-sm text-gray-700">
-                            Send tracking emails
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <span className="text-sm text-gray-700">
-                            Update inventory
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <span className="text-sm text-gray-700">
-                            Process returns
-                          </span>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -334,7 +193,7 @@ export function HowToGetStartedSection() {
           {/* Right Side - Step Tabs with Numbers and Connectors */}
           <div
             className="relative order-1 lg:order-2"
-            style={{ minHeight: '480px' }}
+            style={{ minHeight: '400px' }}
           >
             <div className="space-y-0">
               {startedSteps.map((step, index) => (
@@ -343,27 +202,27 @@ export function HowToGetStartedSection() {
                   <div
                     className={`cursor-pointer transition-all duration-500 relative ${
                       activeTab === index
-                        ? 'bg-white/95 shadow-xl scale-105 z-10'
+                        ? 'bg-white/95 shadow-xl sm:scale-105 z-10'
                         : 'bg-white/70 hover:bg-white/85 hover:shadow-lg z-0'
                     }`}
                     style={{
-                      borderRadius: '20px',
-                      padding: '28px',
+                      borderRadius: '16px',
+                      padding: '20px',
                       border:
                         activeTab === index
                           ? '3px solid #8b5cf6'
                           : '2px solid transparent',
                       marginBottom:
-                        index < startedSteps.length - 1 ? '56px' : '0',
+                        index < startedSteps.length - 1 ? '32px' : '0',
                     }}
                     onClick={() => handleTabClick(index)}
                   >
-                    <div className="flex items-start gap-6">
+                    <div className="flex items-start gap-4 sm:gap-6">
                       {/* Step Number */}
                       <div
-                        className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-300 ${
+                        className={`flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-base sm:text-lg transition-all duration-300 ${
                           activeTab === index
-                            ? 'bg-purple-600 text-white shadow-lg scale-110'
+                            ? 'bg-purple-600 text-white shadow-lg sm:scale-110'
                             : 'bg-gray-200 text-gray-600'
                         }`}
                       >
@@ -397,7 +256,7 @@ export function HowToGetStartedSection() {
                           {/* Text Content */}
                           <div className="flex-1">
                             <h3
-                              className={`font-bold text-xl mb-3 transition-all duration-300 ${
+                              className={`font-bold text-lg sm:text-xl mb-2 sm:mb-3 transition-all duration-300 ${
                                 activeTab === index
                                   ? 'text-purple-700'
                                   : 'text-gray-800'
@@ -414,7 +273,7 @@ export function HowToGetStartedSection() {
                                   : 'max-h-0 opacity-0'
                               }`}
                             >
-                              <p className="text-gray-600 leading-relaxed text-base">
+                              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                                 {step.description}
                               </p>
                             </div>
@@ -435,24 +294,7 @@ export function HowToGetStartedSection() {
 
                   {/* Hand-drawn Arrow Doodle to the side of steps */}
                   {index < startedSteps.length - 1 && (
-                    <div className="absolute top-6/5 -right-24 transform -translate-y-1/2 z-20 hidden lg:block">
-                      {/* Handwritten Text Over Arrow */}
-                      <div className="absolute -top-0 left-46 -rotate-6 transform -translate-x-1/2 z-30">
-                        <span
-                          className={`text-purple-600 text-xl transform -rotate-12 block whitespace-nowrap transition-all duration-700 ${
-                            activeTab === index
-                              ? 'opacity-100 scale-110'
-                              : 'opacity-80 scale-100'
-                          }`}
-                          style={{
-                            fontFamily: "'Just Another Hand', cursive",
-                            fontWeight: '400',
-                            textShadow: '1px 1px 2px rgba(0,0,0,0.1)',
-                          }}
-                        >
-                          {index === 0 ? 'Then check this!' : 'Now see this!'}
-                        </span>
-                      </div>
+                    <div className="absolute top-4/5 -right-24 transform -translate-y-1/2 z-20 hidden lg:block">
 
                       <div
                         className={`transition-all duration-700 ${
@@ -499,9 +341,14 @@ export function HowToGetStartedSection() {
             </div>
 
             {/* Get Started Button */}
-            <div className="pt-8">
-              <button className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-10 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center gap-3 text-lg">
-                Sign up
+            <div className="pt-8 flex justify-center">
+            <a
+              href="https://www.continuousintelligence.ai/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <button className="bg-[#06C285] hover:bg-[#05A670] text-white px-10 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center gap-3 text-lg">
+                Get started
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -516,6 +363,7 @@ export function HowToGetStartedSection() {
                   />
                 </svg>
               </button>
+              </a>
             </div>
           </div>
         </div>

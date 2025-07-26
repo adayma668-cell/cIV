@@ -12,6 +12,15 @@ interface FAQItem {
 const FAQSection: React.FC = () => {
   const parallaxRef = useSectionParallax('faq');
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
+  const [clickedItem, setClickedItem] = useState<number | null>(null);
+
+  const handleFAQClick = (id: number) => {
+    setClickedItem(clickedItem === id ? null : id);
+  };
+
+  const isExpanded = (id: number) => {
+    return hoveredItem === id || clickedItem === id;
+  };
 
   const faqData: FAQItem[] = [
     {
@@ -79,11 +88,11 @@ const FAQSection: React.FC = () => {
   return (
     <section
       ref={parallaxRef}
-      className="relative py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 overflow-hidden"
+      className="relative py-16 sm:py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 overflow-hidden"
     >
       {/* Decorative Elements */}
       {/* Turquoise/Cyan decorative element - Left */}
-      <div className="absolute left-0 top-1/4 w-20 h-20 opacity-20">
+      <div className="absolute left-0 top-1/4 w-16 h-16 sm:w-20 sm:h-20 opacity-20">
         <svg viewBox="0 0 100 100" className="w-full h-full text-cyan-400">
           <circle
             cx="50"
@@ -106,46 +115,47 @@ const FAQSection: React.FC = () => {
       </div>
 
       {/* Orange decorative element - Right */}
-      <div className="absolute right-0 top-1/6 w-32 h-32 opacity-30">
+      <div className="absolute right-0 top-1/6 w-24 h-24 sm:w-32 sm:h-32 opacity-30">
         <svg viewBox="0 0 100 100" className="w-full h-full text-orange-400">
           <path d="M20,80 Q50,20 80,80 Q50,60 20,80" fill="currentColor" />
         </svg>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-3 gap-12 items-center">
-          {/* FAQ Section - Left Side */}
+        <div className="grid lg:grid-cols-3 gap-8 lg:gap-12 items-start">
+          {/* FAQ Section - Left Side - Improved mobile responsiveness */}
           <div className="lg:col-span-2">
-            <div className="mb-12">
-              <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-2">
+            <div className="mb-8 sm:mb-12">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-2 px-4 sm:px-0">
                 Frequently
               </h2>
-              <h2 className="text-4xl lg:text-5xl font-bold text-gray-900">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 px-4 sm:px-0">
                 asked questions
               </h2>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4 px-4 sm:px-0">
               {faqData.map(faq => (
                 <div
                   key={faq.id}
-                  className="faq-item bg-white rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-lg"
+                  className="faq-item bg-white rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-lg cursor-pointer"
                   onMouseEnter={() => setHoveredItem(faq.id)}
                   onMouseLeave={() => setHoveredItem(null)}
+                  onClick={() => handleFAQClick(faq.id)}
                 >
-                  <div className="p-6">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-semibold text-gray-900 pr-4">
+                  <div className="p-4 sm:p-6">
+                    <div className="flex items-center justify-between min-h-[48px]">
+                      <h3 className="text-base sm:text-lg font-semibold text-gray-900 pr-4 leading-tight">
                         {faq.question}
                       </h3>
-                      <div className="flex-shrink-0">
+                      <div className="flex-shrink-0 w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center">
                         <div
-                          className={`w-6 h-6 flex items-center justify-center transition-transform duration-300 ${
-                            hoveredItem === faq.id ? 'rotate-45' : ''
+                          className={`transition-transform duration-300 ${
+                            isExpanded(faq.id) ? 'rotate-45' : ''
                           }`}
                         >
                           <svg
-                            className="w-4 h-4 text-gray-600"
+                            className="w-5 h-5 sm:w-4 sm:h-4 text-gray-600"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -161,15 +171,15 @@ const FAQSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Expandable Answer */}
+                    {/* Expandable Answer - Improved mobile readability */}
                     <div
                       className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        hoveredItem === faq.id
-                          ? 'max-h-96 opacity-100 mt-4'
+                        isExpanded(faq.id)
+                          ? 'max-h-96 opacity-100 mt-3 sm:mt-4'
                           : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <p className="text-gray-600 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-sm sm:text-sm leading-relaxed">
                         {faq.answer}
                       </p>
                     </div>
@@ -179,14 +189,14 @@ const FAQSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Contact Section - Right Side */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl p-8 shadow-lg">
+          {/* Contact Section - Right Side - Improved mobile layout */}
+          <div className="lg:col-span-1 px-4 sm:px-0 lg:mt-36">
+            <div className="bg-white rounded-xl p-6 sm:p-8 shadow-lg">
               {/* Chat Icon */}
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-gray-900 rounded-lg flex items-center justify-center">
+              <div className="mb-4 sm:mb-6">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gray-900 rounded-lg flex items-center justify-center">
                   <svg
-                    className="w-6 h-6 text-white"
+                    className="w-5 h-5 sm:w-6 sm:h-6 text-white"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
@@ -195,17 +205,17 @@ const FAQSection: React.FC = () => {
                 </div>
               </div>
 
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Need Help with Validation?
               </h3>
 
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">
+              <p className="text-gray-600 text-sm leading-relaxed mb-4 sm:mb-6">
                 Discover how cIV can transform your GxP compliance and 
                 validation strategy with AI-powered automation. Get expert 
                 guidance on implementing continuous validation.
               </p>
 
-              <button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+              <button className="w-full bg-[#06C285] hover:bg-[#05A670] active:bg-[#048E5F] text-white font-semibold py-3 sm:py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg min-h-[48px] flex items-center justify-center">
                 Contact Our Experts
               </button>
             </div>

@@ -24,7 +24,7 @@ const oldProcess: ProcessStep[] = [
   {
     id: 2,
     icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z',
-    title: '5-10 FTES',
+    title: '5-10 FTEs',
     description: 'Teams drowning in documentation tasks',
     color: 'text-orange-600',
     bgColor: 'bg-orange-100',
@@ -100,13 +100,13 @@ const newProcess: ProcessStep[] = [
 
 function ProcessStep({ step }: { step: ProcessStep }) {
   return (
-    <div className="flex flex-col items-center mb-8">
-      {/* Icon Circle */}
+    <div className="flex flex-col items-center mb-4 sm:mb-8">
+      {/* Icon Circle - Responsive sizing */}
       <div
-        className={`relative w-20 h-20 ${step.bgColor} rounded-full flex items-center justify-center mb-4 transition-all duration-300 hover:scale-110 hover:shadow-lg group cursor-pointer border-4 border-white shadow-md`}
+        className={`relative w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 ${step.bgColor} rounded-full flex items-center justify-center mb-2 sm:mb-4 transition-all duration-300 hover:scale-110 hover:shadow-lg group cursor-pointer border-2 sm:border-4 border-white shadow-md`}
       >
         <svg
-          className={`w-8 h-8 ${step.color} transition-all duration-300 group-hover:scale-110`}
+          className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 ${step.color} transition-all duration-300 group-hover:scale-110`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -120,13 +120,13 @@ function ProcessStep({ step }: { step: ProcessStep }) {
         </svg>
       </div>
 
-      {/* Title */}
-      <h3 className="text-gray-900 font-bold text-sm mb-2 text-center">
+      {/* Title - Responsive font sizing */}
+      <h3 className="text-gray-900 font-bold text-xs sm:text-sm mb-1 sm:mb-2 text-center leading-tight">
         {step.title}
       </h3>
 
-      {/* Description */}
-      <p className="text-gray-600 text-xs text-center leading-relaxed max-w-[120px]">
+      {/* Description - Better mobile readability */}
+      <p className="text-gray-600 text-xs text-center leading-relaxed max-w-[100px] sm:max-w-[120px]">
         {step.description}
       </p>
     </div>
@@ -221,7 +221,7 @@ export function ProcessComparisonSection() {
   return (
     <section
       ref={parallaxRef}
-      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-20 relative overflow-hidden"
+      className="bg-gradient-to-br from-purple-50 via-white to-purple-100 py-16 sm:py-20 relative overflow-hidden"
     >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
@@ -254,24 +254,24 @@ export function ProcessComparisonSection() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+        {/* Header - Improved mobile responsiveness */}
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight px-4 sm:px-0">
             Before & After cIV
             <span className="block text-purple-600 mt-2">
               Transformation
             </span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed px-4 sm:px-0">
             See how cIV transforms traditional validation bottlenecks into lightning-fast, AI-powered processes that deliver <strong>83% average time savings</strong>
           </p>
         </div>
 
-        {/* Process Comparison Slider */}
+        {/* Process Comparison Slider - Improved mobile responsiveness */}
         <div
           ref={sliderRef}
-          className="comparison-slider relative h-96 rounded-2xl overflow-hidden shadow-lg bg-white/80 backdrop-blur-sm cursor-col-resize select-none mx-auto"
-          style={{ width: 'min(90vw, 900px)' }}
+          className="comparison-slider relative h-80 sm:h-96 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg bg-white/80 backdrop-blur-sm cursor-col-resize select-none mx-auto"
+          style={{ width: 'min(95vw, 900px)' }}
           onMouseDown={sliderMouseDown}
           onMouseUp={sliderMouseUp}
           onMouseLeave={sliderMouseLeave}
@@ -280,8 +280,8 @@ export function ProcessComparisonSection() {
         >
           {/* Before (Old Process) - Base Layer */}
           <div className="absolute inset-0 bg-gradient-to-br from-red-50 to-orange-50">
-            <div className="h-full flex items-center justify-center px-4 sm:px-8">
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
+            <div className="h-full flex items-center justify-center px-2 sm:px-4 lg:px-8">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
                 {oldProcess.map(step => (
                   <ProcessStep key={step.id} step={step} />
                 ))}
@@ -300,12 +300,12 @@ export function ProcessComparisonSection() {
           >
             {/* Content positioned to match the base layer exactly */}
             <div
-              className="absolute top-0 right-0 h-full flex items-center justify-center px-4 sm:px-8"
+              className="absolute top-0 right-0 h-full flex items-center justify-center px-2 sm:px-4 lg:px-8"
               style={{
-                width: 'min(90vw, 900px)', // Same width as parent slider
+                width: 'min(95vw, 900px)', // Same width as parent slider
               }}
             >
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
                 {newProcess.map(step => (
                   <ProcessStep key={step.id} step={step} />
                 ))}
@@ -380,23 +380,26 @@ export function ProcessComparisonSection() {
           `}</style>
         </div>
 
-        {/* Bottom Instructions */}
-        <div className="text-center mt-8">
+        {/* Bottom Instructions - Improved mobile layout */}
+        <div className="text-center mt-6 sm:mt-8 px-4 sm:px-0">
           <p className="text-gray-500 text-sm">
-            ← Drag to see the validation transformation →
+            <span className="hidden sm:inline">← Drag to see the validation transformation →</span>
+            <span className="sm:hidden">Touch and drag to see the transformation</span>
           </p>
-          <div className="mt-4 text-center">
-            <p className="text-purple-600 font-semibold text-lg flex items-center justify-center gap-2">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="mt-4 text-center space-y-3 sm:space-y-2">
+            <p className="text-purple-600 font-semibold text-base sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
               </svg>
-              Bottom Line: <span className="text-gray-700">83% average time savings translates to faster drug development and more lives saved</span>
+              <span className="text-center">
+                Bottom Line: <span className="text-gray-700">83% average time savings translates to faster drug manufacturing and more lives saved</span>
+              </span>
             </p>
-            <p className="text-green-600 font-medium text-sm mt-2 flex items-center justify-center gap-2">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <p className="text-green-600 font-medium text-sm mt-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+              <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <strong>100% of cIV clients</strong> continue using the platform year after year
+              <span><strong>100% of cIV clients</strong> continue using the platform year after year</span>
             </p>
           </div>
         </div>

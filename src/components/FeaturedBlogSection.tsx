@@ -30,7 +30,7 @@ const FeaturedBlogSection: React.FC = () => {
         'Transform GxP software validation with Continuous Intelligent Validation by xLM—automate documentation, testing, traceability, and ensure audit readiness.',
       category: 'AI & AUTOMATION',
       date: '15 Jan, 2025',
-      image: '/blog images/Transform Validation with Continuous Intelligent Validation.png',
+      image: '/blog images/ Transform Validation with Continuous Intelligent Validation.png',
       slug: 'transform-validation-with-continuous-intelligent-validation',
       url: 'https://www.continuousintelligence.ai/blog-post/transform-validation-with-continuous-intelligent-validation',
       author: {
@@ -62,7 +62,7 @@ const FeaturedBlogSection: React.FC = () => {
         'Discover how Project Manava leverages AI to transform GxP test automation, providing AI-driven solutions with minimal human intervention for software validation.',
       category: 'INNOVATION',
       date: '08 Jan, 2025',
-      image: '/blog images/project manava.png',
+      image: '/blog images/Project Manava.png',
       slug: 'project-manava-ai-driven-gxp-validation-test-automation',
       url: 'https://www.continuousintelligence.ai/blog-post/project-manava-ai-driven-gxp-validation-test-automation',
       author: {
@@ -95,19 +95,19 @@ const FeaturedBlogSection: React.FC = () => {
               href="https://www.continuousintelligence.ai/blog"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
+              className="bg-[#06C285] hover:bg-[#05A670] text-white px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
             >
               Read all blogs
             </a>
           </div>
         </div>
 
-        {/* Blog Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Blog Cards Grid - Improved mobile layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {blogPosts.map(post => (
             <article
               key={post.id}
-              className="blog-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 group cursor-pointer"
+              className="blog-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-1 sm:hover:-translate-y-2 group cursor-pointer active:transform active:scale-[0.98]"
             >
               {/* Card Image */}
               <div className="relative overflow-hidden">
@@ -121,9 +121,9 @@ const FeaturedBlogSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Card Content */}
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
+              {/* Card Content - Improved mobile spacing */}
+              <div className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300 leading-tight">
                   {post.title}
                 </h3>
 
@@ -131,8 +131,8 @@ const FeaturedBlogSection: React.FC = () => {
                   {post.description}
                 </p>
 
-                {/* Author Section and Category Tag - Same Line */}
-                <div className="flex items-center justify-between mb-4">
+                {/* Author Section and Category Tag - Better mobile layout */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-4">
                   {/* Author Section */}
                   <div className="flex items-center gap-3">
                     <Image
@@ -153,7 +153,7 @@ const FeaturedBlogSection: React.FC = () => {
                   </div>
 
                   {/* Category Badge */}
-                  <div>
+                  <div className="self-start sm:self-auto">
                     <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded">
                       {post.category}
                     </span>

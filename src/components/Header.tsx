@@ -65,11 +65,11 @@ export function Header({ announcementBarHeight }: HeaderProps) {
           <div
             className={`flex items-center justify-between transition-all duration-300 ease-in-out relative z-10 ${
               isStickyState || isTransitioningState
-                ? 'h-18 sm:h-20 lg:h-24'
-                : 'h-18 sm:h-20 lg:h-24'
+                ? 'h-16 sm:h-18 md:h-20 lg:h-22'
+                : 'h-18 sm:h-20 md:h-22 lg:h-24'
             }`}
           >
-            {/* Logo/Brand */}
+            {/* Logo/Brand - Simplified responsive scaling */}
             <div className="flex items-center">
               <Image
                 src="/cIV logo.svg"
@@ -77,10 +77,10 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 width={160}
                 height={80}
                 priority
-                className={`transition-all duration-300 ease-in-out ${
+                className={`transition-all duration-300 ease-in-out w-auto ${
                   isStickyState || isTransitioningState
-                    ? 'h-8 sm:h-9 lg:h-24 w-auto'
-                    : 'h-10 sm:h-12 lg:h-24 w-auto'
+                    ? 'h-8 sm:h-10 md:h-12 lg:h-16'
+                    : 'h-10 sm:h-12 md:h-14 lg:h-20'
                 }`}
               />
             </div>
@@ -444,7 +444,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 href="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center bg-white/90 backdrop-blur-sm border border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 font-medium"
+                className="inline-flex items-center bg-white backdrop-blur-sm border border-gray-300 text-black hover:bg-gray-50 hover:text-black px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 font-medium"
               >
                 Download E-book
               </a>
@@ -452,17 +452,18 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 href="https://www.continuousintelligence.ai/contact"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 relative overflow-hidden group font-medium"
+                className="inline-flex items-center bg-[#06C285] hover:bg-[#05A670] active:bg-[#048E5F] text-white px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 relative overflow-hidden group font-medium"
               >
                 <span className="relative z-10">Contact Us</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"></div>
               </a>
             </div>
 
-            {/* Mobile menu button */}
+            {/* Mobile menu button - Improved touch target */}
             <button
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 ease-out"
+              className="md:hidden p-3 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-colors duration-200 ease-out"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {isMenuOpen ? (
                 <X
@@ -484,15 +485,15 @@ export function Header({ announcementBarHeight }: HeaderProps) {
             </button>
           </div>
 
-          {/* Mobile Navigation */}
+          {/* Mobile Navigation - Improved responsiveness and touch targets */}
           {isMenuOpen && (
             <div className="md:hidden border-t border-gray-200 animate-in slide-in-from-top-2 duration-200 ease-out">
-              <div className="py-4 sm:py-6 space-y-3 sm:space-y-4">
+              <div className="py-6 px-4 space-y-4">
                 <a
                   href="https://www.continuousintelligence.ai/about"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  className="block text-gray-700 hover:text-gray-900 active:text-purple-600 font-medium text-lg py-3 px-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                 >
                   About
                 </a>
@@ -500,7 +501,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                   href="https://www.continuousintelligence.ai/services"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  className="block text-gray-700 hover:text-gray-900 active:text-purple-600 font-medium text-lg py-3 px-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                 >
                   AI Apps
                 </a>
@@ -508,19 +509,19 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                   href="https://www.continuousintelligence.ai/partners"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-gray-700 hover:text-gray-900 font-medium text-base sm:text-lg transition-all duration-150 ease-out hover:translate-x-2 transform"
+                  className="block text-gray-700 hover:text-gray-900 active:text-purple-600 font-medium text-lg py-3 px-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                 >
                   Partners
                 </a>
                 
-                {/* Resources Mobile Section */}
-                <div className="space-y-2">
-                  <p className="text-gray-500 font-medium text-sm uppercase tracking-wide">Resources</p>
+                {/* Resources Mobile Section - Improved touch targets */}
+                <div className="space-y-3 pt-4 border-t border-gray-100">
+                  <p className="text-gray-500 font-semibold text-sm uppercase tracking-wide px-2">Resources</p>
                   <a
                     href="https://www.continuousintelligence.ai/event"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     Events
                   </a>
@@ -528,7 +529,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/blog"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     Blogs
                   </a>
@@ -536,7 +537,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/press-release"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     Press Releases
                   </a>
@@ -544,20 +545,20 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/continuoustv"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     ContinuousTV
                   </a>
                 </div>
 
-                {/* More Mobile Section */}
-                <div className="space-y-2">
-                  <p className="text-gray-500 font-medium text-sm uppercase tracking-wide">More</p>
+                {/* More Mobile Section - Improved touch targets */}
+                <div className="space-y-3 pt-4 border-t border-gray-100">
+                  <p className="text-gray-500 font-semibold text-sm uppercase tracking-wide px-2">More</p>
                   <a
                     href="https://www.continuousintelligence.ai/success-stories"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     Success Stories
                   </a>
@@ -565,7 +566,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/trust-center"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     Trust Center
                   </a>
@@ -573,7 +574,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/careers"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     Careers
                   </a>
@@ -581,18 +582,19 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/faqs"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-gray-700 hover:text-gray-900 font-medium text-sm pl-3 transition-all duration-150 ease-out hover:translate-x-2 transform"
+                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                   >
                     FAQs
                   </a>
                 </div>
 
-                <div className="pt-4 sm:pt-6 border-t border-gray-200 space-y-3 sm:space-y-4">
+                {/* Mobile CTA Buttons - Improved touch targets and spacing */}
+                <div className="pt-6 border-t border-gray-200 space-y-4">
                   <a
                     href="https://cdn.prod.website-files.com/6772727ca500299a8b9f1021/67d81afa8a267cb298423481_cIV%20e-book.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center bg-white border border-purple-200 text-purple-700 hover:bg-purple-50 hover:text-purple-800 py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 ease-out font-medium"
+                    className="w-full inline-flex items-center justify-center bg-white border-2 border-gray-300 text-black hover:bg-gray-50 hover:text-black active:bg-gray-100 py-4 text-lg rounded-full shadow-md hover:shadow-lg active:shadow-sm transition-all duration-200 ease-out font-semibold min-h-[56px]"
                   >
                     Download E-book
                   </a>
@@ -600,7 +602,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                     href="https://www.continuousintelligence.ai/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white py-2.5 sm:py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 ease-out font-medium"
+                    className="w-full inline-flex items-center justify-center bg-[#06C285] hover:bg-[#05A670] active:bg-[#048E5F] text-white py-4 text-lg rounded-full shadow-md hover:shadow-lg active:shadow-sm transition-all duration-200 ease-out font-semibold min-h-[56px]"
                   >
                     Contact Us
                   </a>
