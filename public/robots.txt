@@ -1,5 +1,23 @@
+# Robots.txt for cIV - Continuous Intelligent Validation
+# https://www.continuousintelligence.ai
+
 User-agent: *
 Allow: /
 
-# Sitemap (add your actual sitemap URL when you have one)
-Sitemap: https://your-domain.com/sitemap.xml 
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /studio/
+Disallow: /_next/
+Disallow: /api/
+
+# Allow important crawler paths
+Allow: /api/sitemap
+Allow: /favicon.ico
+Allow: /robots.txt
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Sitemaps
+Sitemap: https://www.continuousintelligence.ai/sitemap.xml
+Sitemap: https://www.continuousintelligence.ai/api/sitemap 

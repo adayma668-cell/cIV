@@ -33,7 +33,7 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
   const civWords = [
     'cIV',
     'CONTINUOUS',
-    'INTELLIGENCE', 
+    'INTELLIGENT',
     'VALIDATION',
   ];
 

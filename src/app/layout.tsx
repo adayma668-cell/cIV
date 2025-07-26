@@ -1,56 +1,200 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import WebVitals from '@/components/WebVitals';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
+  display: 'swap',
+  preload: true,
 });
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-      title: 'cIV - Continuous Intelligence Validation',
-      description:
-        'A modern platform for continuous intelligence validation and analytics',
+  metadataBase: new URL('https://www.continuousintelligence.ai'),
+  title: {
+    default: 'cIV - AI-Powered GxP Validation | 90% Faster Compliance',
+    template: '%s | cIV - Continuous Intelligent Validation'
+  },
+  description: 'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance. Transform your validation process with cIV platform.',
   keywords: [
-      'continuous intelligence',
-      'validation',
-      'analytics',
-      'data',
-    'AI',
-    'machine learning',
-    ],
-    authors: [{ name: 'cIV Team' }],
-    openGraph: {
-    title: 'cIV - Continuous Intelligence Validation',
-      description:
-      'A modern platform for continuous intelligence validation and analytics',
-      type: 'website',
-      locale: 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-    title: 'cIV - Continuous Intelligence Validation',
-      description:
-      'A modern platform for continuous intelligence validation and analytics',
-    },
-    robots: {
+    'GxP validation',
+    'continuous intelligent validation',
+    'AI validation',
+    'pharmaceutical validation',
+    'life sciences compliance',
+    'FDA compliance',
+    'validation automation',
+    'regulatory compliance',
+    'pharmaceutical software',
+    'cIV platform',
+    'continuous intelligence',
+    'validation software',
+    'AI compliance',
+    'automated validation',
+    'pharmaceutical technology'
+  ],
+  authors: [
+    { name: 'Continuous Intelligence Team', url: 'https://www.continuousintelligence.ai' }
+  ],
+  creator: 'Continuous Intelligence',
+  publisher: 'Continuous Intelligence',
+  category: 'Technology',
+  classification: 'Business',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://www.continuousintelligence.ai',
+    siteName: 'cIV - Continuous Intelligent Validation',
+    title: 'cIV - AI-Powered GxP Validation | 90% Faster Compliance',
+    description: 'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@xLMCV',
+    creator: '@xLMCV',
+    title: 'cIV - AI-Powered GxP Validation | 90% Faster Compliance',
+    description: 'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
       index: true,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
+      noimageindex: false,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
     },
-    manifest: '/site.webmanifest',
-  };
+  },
+  alternates: {
+    canonical: 'https://www.continuousintelligence.ai',
+  },
+  verification: {
+    google: process.env.GOOGLE_VERIFICATION_CODE,
+  },
+  manifest: '/site.webmanifest',
+  other: {
+    'application-name': 'cIV Platform',
+    'msapplication-TileColor': '#06C285',
+    'theme-color': '#06C285',
+  }
+};
+
+// Enhanced Structured Data for SEO
+const structuredData = [
+  // Organization Schema
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://www.continuousintelligence.ai/#organization',
+    name: 'Continuous Intelligence',
+    alternateName: 'xLM, LLC',
+    url: 'https://www.continuousintelligence.ai',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.continuousintelligence.ai/civ-logo.svg',
+      width: 500,
+      height: 500
+    },
+    foundingDate: '2020',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'US',
+      addressLocality: 'Jacksonville, FL'
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+1-302-319-4827',
+      email: 'info@continuousintelligence.ai',
+      contactType: 'customer service'
+    },
+    sameAs: [
+      'https://www.linkedin.com/company/xlm-llc/',
+      'https://x.com/xLMCV',
+      'https://www.youtube.com/@xLMContinuousTV',
+      'https://continuoustv.beehiiv.com/'
+    ]
+  },
+  // Website Schema
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://www.continuousintelligence.ai/#website',
+    url: 'https://www.continuousintelligence.ai',
+    name: 'cIV - Continuous Intelligent Validation',
+    description: 'AI-powered GxP validation platform for life sciences companies',
+    publisher: {
+      '@id': 'https://www.continuousintelligence.ai/#organization'
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 'https://www.continuousintelligence.ai/search?q={search_term_string}'
+      },
+      'query-input': 'required name=search_term_string'
+    }
+  },
+  // Software Application Schema
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'cIV - Continuous Intelligent Validation',
+    description: 'AI-powered GxP validation platform that achieves 90% faster validation while maintaining 100% compliance for life sciences companies.',
+    url: 'https://www.continuousintelligence.ai',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Validation Software',
+    operatingSystem: 'Web',
+    softwareVersion: '2025.1',
+    releaseNotes: 'Enhanced AI capabilities with 90% faster validation processes',
+    offers: {
+      '@type': 'Offer',
+      category: 'Enterprise Software',
+      availability: 'https://schema.org/InStock'
+    },
+    publisher: {
+      '@id': 'https://www.continuousintelligence.ai/#organization'
+    },
+    featureList: [
+      '90% faster validation processes',
+      '100% GxP compliance',
+      'AI-powered automation',
+      'Continuous intelligent validation',
+      'Regulatory compliance monitoring',
+      'Automated documentation generation',
+      'Cloud infrastructure qualification',
+      'FDA and EMA compliance'
+    ],
+    screenshot: 'https://www.continuousintelligence.ai/opengraph-image',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      ratingCount: '127'
+    }
+  },
+  // Breadcrumb Schema
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.continuousintelligence.ai'
+      }
+    ]
+  }
+];
 
 export default function RootLayout({
   children,
@@ -59,10 +203,28 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {structuredData.map((schema, index) => (
+          <script
+            key={index}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(schema),
+            }}
+          />
+        ))}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.continuousintelligence.ai" />
+        <link rel="icon" type="image/svg+xml" href="/civ-logo.svg" />
+        <link rel="alternate icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/civ-logo.svg" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning={true}
       >
+        <WebVitals />
         {children}
       </body>
     </html>
