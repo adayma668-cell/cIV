@@ -147,43 +147,48 @@ const TestimonialSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Company Logos Carousel - Improved mobile touch targets */}
-        <div className="flex justify-center items-center gap-4 sm:gap-6 lg:gap-8 mb-12 sm:mb-16 flex-wrap px-4 sm:px-0">
-          {companies.map((company, index) => (
-            <button
-              key={company.id}
-              onClick={() => handleCompanyClick(index)}
-              className={`company-logo transition-all duration-500 p-2 rounded-lg min-w-[48px] min-h-[48px] flex items-center justify-center ${
-                index === activeCompany
-                  ? 'scale-110 opacity-100'
-                  : 'scale-75 opacity-40 hover:opacity-70 active:opacity-90'
-              }`}
-            >
-              {index === activeCompany ? (
-                // Active logo - full company logo image
-                <Image
-                  src={company.logo}
-                  alt={company.name}
-                  width={120}
-                  height={32}
-                  className="h-6 sm:h-8 object-contain shadow-lg"
+        {/* Navigation Dots - Responsive and touch-friendly */}
+        <div className="flex flex-col items-center gap-4 mb-12 sm:mb-16 px-4 sm:px-0">
+          <div className="flex justify-center items-center gap-3 sm:gap-4">
+            {companies.map((company, index) => (
+              <button
+                key={company.id}
+                onClick={() => handleCompanyClick(index)}
+                className={`transition-all duration-300 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 ${
+                  index === activeCompany
+                    ? 'scale-110'
+                    : 'scale-100 hover:scale-105 active:scale-95'
+                }`}
+                aria-label={`View ${company.name} testimonial`}
+                aria-pressed={index === activeCompany}
+              >
+                <div
+                  className={`rounded-full transition-all duration-300 ${
+                    index === activeCompany
+                      ? 'w-4 h-4 sm:w-5 sm:h-5 bg-purple-600 shadow-lg'
+                      : 'w-3 h-3 sm:w-4 sm:h-4 bg-gray-300 hover:bg-gray-400'
+                  }`}
                 />
-              ) : (
-                // Inactive - larger touch target with dot
-                <div className="w-5 h-5 sm:w-4 sm:h-4 bg-gray-400 rounded-full hover:bg-gray-600 transition-colors duration-300"></div>
-              )}
-            </button>
-          ))}
+              </button>
+            ))}
+          </div>
+          
+          {/* Company Name Indicator */}
+          <div className="text-center">
+            <h3 className="text-lg sm:text-xl font-semibold text-gray-800 transition-all duration-300">
+              {currentCompany.name}
+            </h3>
+          </div>
         </div>
 
-        {/* Main Content - Improved mobile layout */}
+        {/* Main Content - Improved mobile layout with smooth transitions */}
         <div className="max-w-5xl mx-auto px-4 sm:px-0">
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-purple-100/50">
+          <div className="bg-white/60 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-purple-100/50 transition-all duration-500 ease-in-out">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6 h-full">
               {/* Left Side - Testimonial Card */}
-              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between min-h-[350px] sm:min-h-[400px] lg:min-h-[450px]">
+              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between h-[450px] sm:h-[500px] lg:h-[550px] transition-all duration-500 ease-in-out">
                 {/* 5 Stars */}
-                <div className="flex gap-1 mb-6">
+                <div key={`${currentCompany.id}-stars`} className="flex gap-1 mb-6 transition-opacity duration-300">
                   {[1, 2, 3, 4, 5].map(star => (
                     <svg
                       key={star}
@@ -195,15 +200,17 @@ const TestimonialSection: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Testimonial Text - Improved mobile readability */}
-                <div className="flex-1">
-                  <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 max-h-48 sm:max-h-64 overflow-y-auto">
-                    {currentCompany.testimonial}
-                  </p>
+                {/* Testimonial Text - Fixed height with scroll */}
+                <div key={`${currentCompany.id}-content`} className="flex-1 transition-opacity duration-300">
+                  <div className="h-[200px] sm:h-[250px] lg:h-[280px] overflow-y-auto pr-2 scroll-smooth">
+                    <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
+                      {currentCompany.testimonial}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Author Info */}
-                <div className="flex items-center gap-4 mt-auto">
+                <div key={`${currentCompany.id}-author`} className="flex items-center gap-4 mt-6 transition-opacity duration-300">
                   <Image
                     src={currentCompany.author.image}
                     alt={currentCompany.author.name}
@@ -222,7 +229,7 @@ const TestimonialSection: React.FC = () => {
                 </div>
 
                 {/* Quote Mark */}
-                <div className="absolute bottom-6 right-6 opacity-10">
+                <div className="absolute bottom-6 right-6 opacity-5">
                   <svg
                     className="w-12 h-12 text-gray-400"
                     fill="currentColor"
@@ -234,21 +241,23 @@ const TestimonialSection: React.FC = () => {
               </div>
 
               {/* Right Side - Achievements Card */}
-              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center min-h-[350px] sm:min-h-[400px] lg:min-h-[450px] mt-4 lg:mt-0">
-                <div className="space-y-3 sm:space-y-4">
+              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center h-[450px] sm:h-[500px] lg:h-[550px] mt-4 lg:mt-0 transition-all duration-500 ease-in-out">
+                <div key={`${currentCompany.id}-achievements`} className="space-y-3 sm:space-y-4 transition-opacity duration-300">
                   <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 text-center">
                     Key Achievements
                   </h3>
-                  {currentCompany.stats.achievements.map(
-                    (achievement, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
-                        <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-                          {achievement}
-                        </p>
-                      </div>
-                    )
-                  )}
+                  <div className="space-y-3 sm:space-y-4 max-h-[300px] sm:max-h-[350px] lg:max-h-[380px] overflow-y-auto pr-2 scroll-smooth">
+                    {currentCompany.stats.achievements.map(
+                      (achievement, index) => (
+                        <div key={`${currentCompany.id}-achievement-${index}`} className="flex items-start gap-3 transition-opacity duration-300">
+                          <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                          <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                            {achievement}
+                          </p>
+                        </div>
+                      )
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

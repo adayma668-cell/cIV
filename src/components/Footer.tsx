@@ -102,9 +102,11 @@ const Footer: React.FC = () => {
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-8">
               Start Validating Smarter Today!
             </h2>
-            <button className="bg-[#06C285] hover:bg-[#05A670] text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+<a href="https://www.continuousintelligence.ai/contact" target='_blank'>
+<button className="bg-[#06C285] hover:bg-[#05A670] text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
               Get Started Now →
             </button>
+</a>
           </div>
         </div>
 
@@ -272,25 +274,11 @@ const Footer: React.FC = () => {
 
           {/* Bottom Section */}
           <div className="bg-white/20 backdrop-blur-sm">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-              <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0">
                 <p className="text-gray-600 text-sm">
                   Copyright © 2025 xLM. All rights reserved.
                 </p>
-                <div className="flex space-x-6">
-                  <a
-                    href="https://www.continuousintelligence.ai/terms-and-condition"
-                    className="text-gray-600 hover:text-gray-900 text-sm transition-colors duration-200"
-                  >
-                    Terms of service
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/privacy-and-policy"
-                    className="text-gray-600 hover:text-gray-900 text-sm transition-colors duration-200"
-                  >
-                    Privacy Policy
-                  </a>
-                </div>
               </div>
             </div>
           </div>

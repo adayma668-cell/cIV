@@ -96,9 +96,9 @@ export function Header({ announcementBarHeight }: HeaderProps) {
           >
             {/* Logo/Brand - Simplified responsive scaling */}
             <div className="flex items-center">
-              <Image
-                src="/cIV-logo.svg"
-                alt="cIV Logo"
+                          <Image
+              src="/civ-logo.svg"
+              alt="cIV Logo"
                 width={160}
                 height={80}
                 priority
@@ -512,7 +512,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
 
           {/* Mobile Navigation - Improved responsiveness and touch targets */}
           {isMenuOpen && (
-            <div className="md:hidden border-t border-gray-200 animate-in slide-in-from-top-2 duration-200 ease-out">
+            <div className="md:hidden border-t border-gray-200 animate-in slide-in-from-top-2 duration-200 ease-out overflow-y-scroll">
               <div className="py-6 px-4 space-y-4">
                 <a
                   href="https://www.continuousintelligence.ai/about"

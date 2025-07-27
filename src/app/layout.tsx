@@ -231,7 +231,6 @@ export default function RootLayout({
         />
         <link rel="dns-prefetch" href="https://www.continuousintelligence.ai" />
         <link rel="icon" type="image/svg+xml" href="/civ-logo.svg" />
-        <link rel="alternate icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/civ-logo.svg" />
       </head>
       <body

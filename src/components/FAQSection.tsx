@@ -216,10 +216,11 @@ const FAQSection: React.FC = () => {
                 validation strategy with AI-powered automation. Get expert
                 guidance on implementing continuous validation.
               </p>
-
-              <button className="w-full bg-[#06C285] hover:bg-[#05A670] active:bg-[#048E5F] text-white font-semibold py-3 sm:py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg min-h-[48px] flex items-center justify-center">
-                Contact Our Experts
-              </button>
+              <a href="https://www.continuousintelligence.ai/contact" target='_blank'>
+                <button className="w-full bg-[#06C285] hover:bg-[#05A670] active:bg-[#048E5F] text-white font-semibold py-3 sm:py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg min-h-[48px] flex items-center justify-center">
+                  Contact Our Experts
+                </button>
+              </a>
             </div>
           </div>
         </div>

@@ -98,6 +98,46 @@ const newProcess: ProcessStep[] = [
   },
 ];
 
+// Mobile Process Step Component
+function MobileProcessStep({ step, index, isNew = false }: { step: ProcessStep; index: number; isNew?: boolean }) {
+  return (
+    <div className="flex items-start space-x-4 p-4 bg-white/80 backdrop-blur-sm rounded-xl shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-[1.02]">
+      {/* Step Number */}
+      <div className="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+        <span className="text-sm font-semibold text-gray-600">{index + 1}</span>
+      </div>
+      
+      {/* Icon */}
+      <div className={`flex-shrink-0 w-12 h-12 ${step.bgColor} rounded-lg flex items-center justify-center`}>
+        <svg
+          className={`w-6 h-6 ${step.color}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d={step.icon}
+          />
+        </svg>
+      </div>
+      
+      {/* Content */}
+      <div className="flex-1 min-w-0">
+        <h3 className={`font-bold text-sm mb-1 ${isNew ? 'text-green-800' : 'text-red-800'}`}>
+          {step.title}
+        </h3>
+        <p className="text-gray-600 text-sm leading-relaxed">
+          {step.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Desktop Process Step Component (existing)
 function ProcessStep({ step }: { step: ProcessStep }) {
   return (
     <div className="flex flex-col items-center mb-4 sm:mb-8">
@@ -135,6 +175,7 @@ function ProcessStep({ step }: { step: ProcessStep }) {
 
 export function ProcessComparisonSection() {
   const parallaxRef = useSectionParallax('process');
+  const [showNewProcess, setShowNewProcess] = useState(false);
   const [isSliderLocked, setIsSliderLocked] = useState(false);
   const sliderRef = useRef<HTMLDivElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
@@ -254,7 +295,7 @@ export function ProcessComparisonSection() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header - Improved mobile responsiveness */}
+        {/* Header */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight px-4 sm:px-0">
             Before & After cIV
@@ -267,171 +308,282 @@ export function ProcessComparisonSection() {
           </p>
         </div>
 
-        {/* Process Comparison Slider - Improved mobile responsiveness */}
-        <div
-          ref={sliderRef}
-          className="comparison-slider relative h-80 sm:h-96 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg bg-white/80 backdrop-blur-sm cursor-col-resize select-none mx-auto"
-          style={{ width: 'min(95vw, 900px)' }}
-          onMouseDown={sliderMouseDown}
-          onMouseUp={sliderMouseUp}
-          onMouseLeave={sliderMouseLeave}
-          onTouchStart={sliderMouseDown}
-          onTouchEnd={sliderMouseUp}
-        >
-          {/* Before (Old Process) - Base Layer */}
-          <div className="absolute inset-0 bg-gradient-to-br from-red-50 to-orange-50">
-            <div className="h-full flex items-center justify-center px-2 sm:px-4 lg:px-8">
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
-                {oldProcess.map(step => (
-                  <ProcessStep key={step.id} step={step} />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* After (New Process) - Overlay Wrapper */}
-          <div
-            ref={imageWrapperRef}
-            className="absolute top-0 right-0 h-full bg-gradient-to-br from-green-50 to-blue-50 overflow-hidden z-10"
-            style={{
-              width: '50%',
-              transform: 'translateZ(0px)', // Firefox bug fix
-            }}
-          >
-            {/* Content positioned to match the base layer exactly */}
-            <div
-              className="absolute top-0 right-0 h-full flex items-center justify-center px-2 sm:px-4 lg:px-8"
-              style={{
-                width: 'min(95vw, 900px)', // Same width as parent slider
-              }}
+        {/* Mobile View - Toggle Cards */}
+        <div className="block md:hidden">
+          {/* Toggle Buttons */}
+          <div className="flex bg-white/80 backdrop-blur-sm rounded-2xl p-1 mb-8 shadow-sm border border-gray-200">
+            <button
+              onClick={() => setShowNewProcess(false)}
+              className={`flex-1 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 ${
+                !showNewProcess
+                  ? 'bg-red-500 text-white shadow-md transform scale-[1.02]'
+                  : 'text-red-600 hover:bg-red-50'
+              }`}
+              aria-pressed={!showNewProcess}
+              aria-label="Show traditional process"
             >
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
-                {newProcess.map(step => (
-                  <ProcessStep key={step.id} step={step} />
+              <span className="flex items-center justify-center gap-2">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Traditional Process
+              </span>
+            </button>
+            <button
+              onClick={() => setShowNewProcess(true)}
+              className={`flex-1 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 ${
+                showNewProcess
+                  ? 'bg-green-500 text-white shadow-md transform scale-[1.02]'
+                  : 'text-green-600 hover:bg-green-50'
+              }`}
+              aria-pressed={showNewProcess}
+              aria-label="Show cIV AI process"
+            >
+              <span className="flex items-center justify-center gap-2">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                cIV AI Process
+              </span>
+            </button>
+          </div>
+
+          {/* Process Cards */}
+          <div 
+            className="relative min-h-[700px] mb-4"
+            role="tabpanel"
+            aria-label={showNewProcess ? "cIV AI Process steps" : "Traditional process steps"}
+          >
+            {/* Traditional Process */}
+            <div
+              className={`absolute inset-0 transition-all duration-500 transform ${
+                !showNewProcess
+                  ? 'opacity-100 translate-x-0'
+                  : 'opacity-0 translate-x-4 pointer-events-none'
+              }`}
+            >
+              <div className="space-y-4 pb-8">
+                <div className="text-center mb-6">
+                  <h3 className="text-xl font-bold text-red-800 mb-2">Traditional Validation Process</h3>
+                  <p className="text-red-600 text-sm">Slow, manual, and error-prone</p>
+                </div>
+                {oldProcess.map((step, index) => (
+                  <MobileProcessStep key={step.id} step={step} index={index} isNew={false} />
+                ))}
+              </div>
+            </div>
+
+            {/* cIV AI Process */}
+            <div
+              className={`absolute inset-0 transition-all duration-500 transform ${
+                showNewProcess
+                  ? 'opacity-100 translate-x-0'
+                  : 'opacity-0 -translate-x-4 pointer-events-none'
+              }`}
+            >
+              <div className="space-y-4 pb-8">
+                <div className="text-center mb-6">
+                  <h3 className="text-xl font-bold text-green-800 mb-2">cIV AI-Powered Process</h3>
+                  <p className="text-green-600 text-sm">Fast, automated, and highly accurate</p>
+                </div>
+                {newProcess.map((step, index) => (
+                  <MobileProcessStep key={step.id} step={step} index={index} isNew={true} />
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Labels */}
-          <span className="absolute top-4 left-4 bg-red-600/80 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-before">
-            Traditional Process
-          </span>
-          <span className="absolute top-4 right-4 bg-green-600/80 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-after">
-            cIV AI Process
-          </span>
-
-          {/* Slider Handle */}
-          <div
-            ref={handleRef}
-            className="absolute top-0 h-full flex flex-col justify-center items-center pointer-events-none select-none z-20"
-            style={{
-              width: '50px',
-              left: 'calc(50% - 25px)', // Initial center position
-            }}
-          >
-            {/* Top Line */}
-            <div className="w-0.5 flex-grow bg-white shadow-sm"></div>
-
-            {/* Handle Circle */}
-            <div className="w-12 h-12 border-2 border-white bg-white rounded-full flex items-center justify-center shadow-lg">
-              <div className="flex items-center justify-evenly w-6">
-                {/* Left Arrow */}
-                <svg
-                  className="w-3 h-3 text-gray-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
+          {/* Mobile Stats */}
+          <div className="mt-12 text-center space-y-4">
+            <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-sm border border-gray-200">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                 </svg>
-                {/* Right Arrow */}
-                <svg
-                  className="w-3 h-3 text-gray-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
+                <span className="text-purple-600 font-bold text-lg">Bottom Line</span>
               </div>
+              <p className="text-gray-700 text-sm leading-relaxed">
+                <strong>83% average time savings</strong> translates to faster drug manufacturing and more lives saved
+              </p>
             </div>
-
-            {/* Bottom Line */}
-            <div className="w-0.5 flex-grow bg-white shadow-sm"></div>
+            
+            <div className="bg-green-50 rounded-2xl p-4 border border-green-200">
+              <div className="flex items-center justify-center gap-2 mb-1">
+                <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-green-600 font-semibold text-sm">Client Satisfaction</span>
+              </div>
+              <p className="text-green-700 text-sm">
+                <strong>100% of cIV clients</strong> continue using the platform year after year
+              </p>
+            </div>
           </div>
-
-          {/* Hover Effect for Labels */}
-          <style jsx>{`
-            .cursor-col-resize:hover .label-before,
-            .cursor-col-resize:hover .label-after {
-              opacity: 1;
-            }
-          `}</style>
         </div>
 
-        {/* Bottom Instructions - Improved mobile layout */}
-        <div className="text-center mt-6 sm:mt-8 px-4 sm:px-0">
-          <p className="text-gray-500 text-sm">
-            <span className="hidden sm:inline">
+        {/* Desktop View - Existing Slider */}
+        <div className="hidden md:block">
+          {/* Process Comparison Slider */}
+          <div
+            ref={sliderRef}
+            className="comparison-slider relative h-80 sm:h-96 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg bg-white/80 backdrop-blur-sm cursor-col-resize select-none mx-auto"
+            style={{ width: 'min(95vw, 900px)' }}
+            onMouseDown={sliderMouseDown}
+            onMouseUp={sliderMouseUp}
+            onMouseLeave={sliderMouseLeave}
+            onTouchStart={sliderMouseDown}
+            onTouchEnd={sliderMouseUp}
+          >
+            {/* Before (Old Process) - Base Layer */}
+            <div className="absolute inset-0 bg-gradient-to-br from-red-50 to-orange-50">
+              <div className="h-full flex items-center justify-center px-2 sm:px-4 lg:px-8">
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
+                  {oldProcess.map(step => (
+                    <ProcessStep key={step.id} step={step} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* After (New Process) - Overlay Wrapper */}
+            <div
+              ref={imageWrapperRef}
+              className="absolute top-0 right-0 h-full bg-gradient-to-br from-green-50 to-blue-50 overflow-hidden z-10"
+              style={{
+                width: '50%',
+                transform: 'translateZ(0px)', // Firefox bug fix
+              }}
+            >
+              {/* Content positioned to match the base layer exactly */}
+              <div
+                className="absolute top-0 right-0 h-full flex items-center justify-center px-2 sm:px-4 lg:px-8"
+                style={{
+                  width: 'min(95vw, 900px)', // Same width as parent slider
+                }}
+              >
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 lg:gap-6 pointer-events-none select-none w-full max-w-4xl">
+                  {newProcess.map(step => (
+                    <ProcessStep key={step.id} step={step} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Labels */}
+            <span className="absolute top-4 left-4 bg-red-600/80 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-before">
+              Traditional Process
+            </span>
+            <span className="absolute top-4 right-4 bg-green-600/80 text-white px-3 py-1 rounded-full text-sm font-semibold z-30 opacity-0 hover:opacity-100 transition-opacity duration-250 pointer-events-none select-none label-after">
+              cIV AI Process
+            </span>
+
+            {/* Slider Handle */}
+            <div
+              ref={handleRef}
+              className="absolute top-0 h-full flex flex-col justify-center items-center pointer-events-none select-none z-20"
+              style={{
+                width: '50px',
+                left: 'calc(50% - 25px)', // Initial center position
+              }}
+            >
+              {/* Top Line */}
+              <div className="w-0.5 flex-grow bg-white shadow-sm"></div>
+
+              {/* Handle Circle */}
+              <div className="w-12 h-12 border-2 border-white bg-white rounded-full flex items-center justify-center shadow-lg">
+                <div className="flex items-center justify-evenly w-6">
+                  {/* Left Arrow */}
+                  <svg
+                    className="w-3 h-3 text-gray-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                  {/* Right Arrow */}
+                  <svg
+                    className="w-3 h-3 text-gray-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Bottom Line */}
+              <div className="w-0.5 flex-grow bg-white shadow-sm"></div>
+            </div>
+
+            {/* Hover Effect for Labels */}
+            <style jsx>{`
+              .cursor-col-resize:hover .label-before,
+              .cursor-col-resize:hover .label-after {
+                opacity: 1;
+              }
+            `}</style>
+          </div>
+
+          {/* Desktop Instructions */}
+          <div className="text-center mt-6 sm:mt-8 px-4 sm:px-0">
+            <p className="text-gray-500 text-sm">
               ← Drag to see the validation transformation →
-            </span>
-            <span className="sm:hidden">
-              Touch and drag to see the transformation
-            </span>
-          </p>
-          <div className="mt-4 text-center space-y-3 sm:space-y-2">
-            <p className="text-purple-600 font-semibold text-base sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
-              <svg
-                className="w-5 h-5 flex-shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                />
-              </svg>
-              <span className="text-center">
-                Bottom Line:{' '}
-                <span className="text-gray-700">
-                  83% average time savings translates to faster drug
-                  manufacturing and more lives saved
+            </p>
+            <div className="mt-4 text-center space-y-3 sm:space-y-2">
+              <p className="text-purple-600 font-semibold text-base sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+                <svg
+                  className="w-5 h-5 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                  />
+                </svg>
+                <span className="text-center">
+                  Bottom Line:{' '}
+                  <span className="text-gray-700">
+                    83% average time savings translates to faster drug
+                    manufacturing and more lives saved
+                  </span>
                 </span>
-              </span>
-            </p>
-            <p className="text-green-600 font-medium text-sm mt-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
-              <svg
-                className="w-4 h-4 flex-shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <span>
-                <strong>100% of cIV clients</strong> continue using the platform
-                year after year
-              </span>
-            </p>
+              </p>
+              <p className="text-green-600 font-medium text-sm mt-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+                <svg
+                  className="w-4 h-4 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <span>
+                  <strong>100% of cIV clients</strong> continue using the platform
+                  year after year
+                </span>
+              </p>
+            </div>
           </div>
         </div>
       </div>

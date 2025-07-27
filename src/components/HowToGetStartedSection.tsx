@@ -119,7 +119,7 @@ export function HowToGetStartedSection() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-start">
           {/* Left Side - Simple Dynamic Image */}
           <div className="relative order-2 lg:order-1">
             {/* Simple Image Container */}
@@ -208,7 +208,7 @@ export function HowToGetStartedSection() {
                     }`}
                     style={{
                       borderRadius: '16px',
-                      padding: '20px',
+                      padding: '16px',
                       border:
                         activeTab === index
                           ? '3px solid #8b5cf6'
@@ -218,10 +218,10 @@ export function HowToGetStartedSection() {
                     }}
                     onClick={() => handleTabClick(index)}
                   >
-                    <div className="flex items-start gap-4 sm:gap-6">
+                    <div className="flex items-start gap-3 sm:gap-4 md:gap-6">
                       {/* Step Number */}
                       <div
-                        className={`flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-base sm:text-lg transition-all duration-300 ${
+                        className={`flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-bold text-sm sm:text-base md:text-lg transition-all duration-300 ${
                           activeTab === index
                             ? 'bg-purple-600 text-white shadow-lg sm:scale-110'
                             : 'bg-gray-200 text-gray-600'
@@ -231,16 +231,16 @@ export function HowToGetStartedSection() {
                       </div>
 
                       {/* Content */}
-                      <div className="flex-1">
-                        <div className="flex items-start gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start gap-3 sm:gap-4">
                           {/* Icon */}
                           <div
-                            className={`w-12 h-12 ${step.bgColor} rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                            className={`w-10 h-10 sm:w-12 sm:h-12 ${step.bgColor} rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                               activeTab === index ? 'scale-110 shadow-lg' : ''
                             }`}
                           >
                             <svg
-                              className={`w-6 h-12 ${step.color} transition-all duration-300`}
+                              className={`w-5 h-5 sm:w-6 sm:h-6 ${step.color} transition-all duration-300`}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -255,9 +255,9 @@ export function HowToGetStartedSection() {
                           </div>
 
                           {/* Text Content */}
-                          <div className="flex-1">
+                          <div className="flex-1 min-w-0">
                             <h3
-                              className={`font-bold text-lg sm:text-xl mb-2 sm:mb-3 transition-all duration-300 ${
+                              className={`font-bold text-base sm:text-lg md:text-xl mb-1 sm:mb-2 md:mb-3 transition-all duration-300 leading-tight ${
                                 activeTab === index
                                   ? 'text-purple-700'
                                   : 'text-gray-800'
@@ -270,11 +270,11 @@ export function HowToGetStartedSection() {
                             <div
                               className={`overflow-hidden transition-all duration-500 ${
                                 activeTab === index
-                                  ? 'max-h-24 opacity-100'
+                                  ? 'max-h-32 sm:max-h-24 opacity-100'
                                   : 'max-h-0 opacity-0'
                               }`}
                             >
-                              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+                              <p className="text-gray-600 leading-relaxed text-xs sm:text-sm md:text-base break-words">
                                 {step.description}
                               </p>
                             </div>
@@ -282,7 +282,7 @@ export function HowToGetStartedSection() {
 
                           {/* Active Indicator */}
                           <div
-                            className={`w-4 h-4 rounded-full transition-all duration-300 ${
+                            className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full transition-all duration-300 flex-shrink-0 ${
                               activeTab === index
                                 ? 'bg-purple-600 scale-100 shadow-lg'
                                 : 'bg-gray-300 scale-75'
