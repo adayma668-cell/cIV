@@ -102,11 +102,14 @@ const Footer: React.FC = () => {
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-8">
               Start Validating Smarter Today!
             </h2>
-<a href="https://www.continuousintelligence.ai/contact" target='_blank'>
-<button className="bg-[#06C285] hover:bg-[#05A670] text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-              Get Started Now →
-            </button>
-</a>
+            <a
+              href="https://www.continuousintelligence.ai/contact"
+              target="_blank"
+            >
+              <button className="bg-[#06C285] hover:bg-[#05A670] text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                Get Started Now →
+              </button>
+            </a>
           </div>
         </div>
 

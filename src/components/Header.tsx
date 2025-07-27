@@ -96,9 +96,9 @@ export function Header({ announcementBarHeight }: HeaderProps) {
           >
             {/* Logo/Brand - Simplified responsive scaling */}
             <div className="flex items-center">
-                          <Image
-              src="/civ-logo.svg"
-              alt="cIV Logo"
+              <Image
+                src="/civ-logo.svg"
+                alt="cIV Logo"
                 width={160}
                 height={80}
                 priority

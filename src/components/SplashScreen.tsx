@@ -84,6 +84,9 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
         className={`fixed inset-0 z-50 ${isExiting ? 'splash-exit' : ''}`}
         style={{
           backgroundColor: data?.backgroundColor || '#000000',
+          WebkitFontSmoothing: 'antialiased',
+          MozOsxFontSmoothing: 'grayscale',
+          textRendering: 'optimizeLegibility',
         }}
       >
         {/* Skip Button */}

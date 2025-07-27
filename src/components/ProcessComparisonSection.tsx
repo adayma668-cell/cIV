@@ -99,16 +99,26 @@ const newProcess: ProcessStep[] = [
 ];
 
 // Mobile Process Step Component
-function MobileProcessStep({ step, index, isNew = false }: { step: ProcessStep; index: number; isNew?: boolean }) {
+function MobileProcessStep({
+  step,
+  index,
+  isNew = false,
+}: {
+  step: ProcessStep;
+  index: number;
+  isNew?: boolean;
+}) {
   return (
     <div className="flex items-start space-x-4 p-4 bg-white/80 backdrop-blur-sm rounded-xl shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-[1.02]">
       {/* Step Number */}
       <div className="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
         <span className="text-sm font-semibold text-gray-600">{index + 1}</span>
       </div>
-      
+
       {/* Icon */}
-      <div className={`flex-shrink-0 w-12 h-12 ${step.bgColor} rounded-lg flex items-center justify-center`}>
+      <div
+        className={`flex-shrink-0 w-12 h-12 ${step.bgColor} rounded-lg flex items-center justify-center`}
+      >
         <svg
           className={`w-6 h-6 ${step.color}`}
           fill="none"
@@ -123,10 +133,12 @@ function MobileProcessStep({ step, index, isNew = false }: { step: ProcessStep; 
           />
         </svg>
       </div>
-      
+
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <h3 className={`font-bold text-sm mb-1 ${isNew ? 'text-green-800' : 'text-red-800'}`}>
+        <h3
+          className={`font-bold text-sm mb-1 ${isNew ? 'text-green-800' : 'text-red-800'}`}
+        >
           {step.title}
         </h3>
         <p className="text-gray-600 text-sm leading-relaxed">
@@ -323,8 +335,18 @@ export function ProcessComparisonSection() {
               aria-label="Show traditional process"
             >
               <span className="flex items-center justify-center gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
                 Traditional Process
               </span>
@@ -340,8 +362,18 @@ export function ProcessComparisonSection() {
               aria-label="Show cIV AI process"
             >
               <span className="flex items-center justify-center gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  />
                 </svg>
                 cIV AI Process
               </span>
@@ -349,10 +381,14 @@ export function ProcessComparisonSection() {
           </div>
 
           {/* Process Cards */}
-          <div 
+          <div
             className="relative min-h-[700px] mb-4"
             role="tabpanel"
-            aria-label={showNewProcess ? "cIV AI Process steps" : "Traditional process steps"}
+            aria-label={
+              showNewProcess
+                ? 'cIV AI Process steps'
+                : 'Traditional process steps'
+            }
           >
             {/* Traditional Process */}
             <div
@@ -364,11 +400,20 @@ export function ProcessComparisonSection() {
             >
               <div className="space-y-4 pb-8">
                 <div className="text-center mb-6">
-                  <h3 className="text-xl font-bold text-red-800 mb-2">Traditional Validation Process</h3>
-                  <p className="text-red-600 text-sm">Slow, manual, and error-prone</p>
+                  <h3 className="text-xl font-bold text-red-800 mb-2">
+                    Traditional Validation Process
+                  </h3>
+                  <p className="text-red-600 text-sm">
+                    Slow, manual, and error-prone
+                  </p>
                 </div>
                 {oldProcess.map((step, index) => (
-                  <MobileProcessStep key={step.id} step={step} index={index} isNew={false} />
+                  <MobileProcessStep
+                    key={step.id}
+                    step={step}
+                    index={index}
+                    isNew={false}
+                  />
                 ))}
               </div>
             </div>
@@ -383,11 +428,20 @@ export function ProcessComparisonSection() {
             >
               <div className="space-y-4 pb-8">
                 <div className="text-center mb-6">
-                  <h3 className="text-xl font-bold text-green-800 mb-2">cIV AI-Powered Process</h3>
-                  <p className="text-green-600 text-sm">Fast, automated, and highly accurate</p>
+                  <h3 className="text-xl font-bold text-green-800 mb-2">
+                    cIV AI-Powered Process
+                  </h3>
+                  <p className="text-green-600 text-sm">
+                    Fast, automated, and highly accurate
+                  </p>
                 </div>
                 {newProcess.map((step, index) => (
-                  <MobileProcessStep key={step.id} step={step} index={index} isNew={true} />
+                  <MobileProcessStep
+                    key={step.id}
+                    step={step}
+                    index={index}
+                    isNew={true}
+                  />
                 ))}
               </div>
             </div>
@@ -397,25 +451,51 @@ export function ProcessComparisonSection() {
           <div className="mt-12 text-center space-y-4">
             <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-sm border border-gray-200">
               <div className="flex items-center justify-center gap-2 mb-2">
-                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                <svg
+                  className="w-5 h-5 text-purple-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                  />
                 </svg>
-                <span className="text-purple-600 font-bold text-lg">Bottom Line</span>
+                <span className="text-purple-600 font-bold text-lg">
+                  Bottom Line
+                </span>
               </div>
               <p className="text-gray-700 text-sm leading-relaxed">
-                <strong>83% average time savings</strong> translates to faster drug manufacturing and more lives saved
+                <strong>83% average time savings</strong> translates to faster
+                drug manufacturing and more lives saved
               </p>
             </div>
-            
+
             <div className="bg-green-50 rounded-2xl p-4 border border-green-200">
               <div className="flex items-center justify-center gap-2 mb-1">
-                <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  className="w-4 h-4 text-green-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
-                <span className="text-green-600 font-semibold text-sm">Client Satisfaction</span>
+                <span className="text-green-600 font-semibold text-sm">
+                  Client Satisfaction
+                </span>
               </div>
               <p className="text-green-700 text-sm">
-                <strong>100% of cIV clients</strong> continue using the platform year after year
+                <strong>100% of cIV clients</strong> continue using the platform
+                year after year
               </p>
             </div>
           </div>
@@ -579,8 +659,8 @@ export function ProcessComparisonSection() {
                   />
                 </svg>
                 <span>
-                  <strong>100% of cIV clients</strong> continue using the platform
-                  year after year
+                  <strong>100% of cIV clients</strong> continue using the
+                  platform year after year
                 </span>
               </p>
             </div>

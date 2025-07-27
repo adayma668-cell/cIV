@@ -97,13 +97,21 @@ class Particle {
       ),
     };
 
+    const alpha = Math.min(this.colorWeight * 0.9 + 0.1, 1.0); // Ensure some visibility
+
     if (drawAsPoints) {
-      ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`;
-      ctx.fillRect(this.pos.x, this.pos.y, 2, 2);
+      ctx.fillStyle = `rgba(${currentColor.r}, ${currentColor.g}, ${currentColor.b}, ${alpha})`;
+      // Use pixel-perfect squares for better quality
+      const x = Math.round(this.pos.x);
+      const y = Math.round(this.pos.y);
+      ctx.fillRect(x, y, 2, 2);
     } else {
-      ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`;
+      ctx.fillStyle = `rgba(${currentColor.r}, ${currentColor.g}, ${currentColor.b}, ${alpha})`;
       ctx.beginPath();
-      ctx.arc(this.pos.x, this.pos.y, this.particleSize / 2, 0, Math.PI * 2);
+      // Use pixel-aligned positions for crisp circles
+      const x = Math.round(this.pos.x);
+      const y = Math.round(this.pos.y);
+      ctx.arc(x, y, this.particleSize / 2, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -197,7 +205,9 @@ export function ParticleTextEffect({
     isRightClick: false,
   });
 
-  const pixelSteps = 6;
+  // Optimize for mobile performance
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const pixelSteps = isMobile ? 8 : 6; // Larger steps on mobile for better performance
   const drawAsPoints = true;
 
   const generateRandomPos = (
@@ -230,27 +240,36 @@ export function ParticleTextEffect({
   };
 
   const nextWord = (word: string, canvas: HTMLCanvasElement) => {
-    // const ctx = canvas.getContext("2d")!
+    // Get device pixel ratio for consistent calculations
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
 
-    // Create off-screen canvas for text rendering
+    // Create off-screen canvas for text rendering with proper DPR scaling
     const offscreenCanvas = document.createElement('canvas');
     offscreenCanvas.width = canvas.width;
     offscreenCanvas.height = canvas.height;
     const offscreenCtx = offscreenCanvas.getContext('2d')!;
 
-    // Draw text with responsive font size
+    // Scale the offscreen context to match main canvas
+    offscreenCtx.scale(dpr, dpr);
+
+    // Improve text rendering quality
+    offscreenCtx.imageSmoothingEnabled = true;
+    offscreenCtx.imageSmoothingQuality = 'high';
+
+    // Draw text with responsive font size (using display dimensions)
     offscreenCtx.fillStyle = 'white';
-    const fontSize = Math.min(canvas.width / 8, canvas.height / 4, 120);
-    offscreenCtx.font = `bold ${fontSize}px Arial`;
+    const fontSize = Math.min(rect.width / 8, rect.height / 4, 120);
+    offscreenCtx.font = `bold ${fontSize}px 'Segoe UI', Arial, sans-serif`;
     offscreenCtx.textAlign = 'center';
     offscreenCtx.textBaseline = 'middle';
-    offscreenCtx.fillText(word, canvas.width / 2, canvas.height / 2);
+    offscreenCtx.fillText(word, rect.width / 2, rect.height / 2);
 
     const imageData = offscreenCtx.getImageData(
       0,
       0,
-      canvas.width,
-      canvas.height
+      offscreenCanvas.width,
+      offscreenCanvas.height
     );
     const pixels = imageData.data;
 
@@ -284,8 +303,8 @@ export function ParticleTextEffect({
       const alpha = pixels[pixelIndex + 3];
 
       if (alpha > 0) {
-        const x = (pixelIndex / 4) % canvas.width;
-        const y = Math.floor(pixelIndex / 4 / canvas.width);
+        const x = ((pixelIndex / 4) % offscreenCanvas.width) / dpr;
+        const y = Math.floor(pixelIndex / 4 / offscreenCanvas.width) / dpr;
 
         let particle: Particle;
 
@@ -297,20 +316,25 @@ export function ParticleTextEffect({
           particle = new Particle();
 
           // Start particles closer to target for faster initial formation
-          const targetDistance = Math.min(canvas.width, canvas.height) / 3;
+          const targetDistance = Math.min(rect.width, rect.height) / 3;
           const randomPos = generateRandomPos(
             x,
             y,
             targetDistance,
-            canvas.width,
-            canvas.height
+            rect.width,
+            rect.height
           );
           particle.pos.x = randomPos.x;
           particle.pos.y = randomPos.y;
 
-          particle.maxSpeed = Math.random() * 8 + 6; // Faster movement
+          // Optimize particle settings for mobile
+          particle.maxSpeed = isMobile
+            ? Math.random() * 6 + 4 // Slightly slower for mobile performance
+            : Math.random() * 8 + 6; // Faster movement on desktop
           particle.maxForce = particle.maxSpeed * 0.08; // Better steering
-          particle.particleSize = Math.random() * 6 + 6;
+          particle.particleSize = isMobile
+            ? Math.random() * 4 + 4 // Smaller particles on mobile
+            : Math.random() * 6 + 6;
           particle.colorBlendRate = Math.random() * 0.05 + 0.01; // Faster color blending
 
           particles.push(particle);
@@ -350,7 +374,7 @@ export function ParticleTextEffect({
 
     // Kill remaining particles
     for (let i = particleIndex; i < particles.length; i++) {
-      particles[i].kill(canvas.width, canvas.height);
+      particles[i].kill(rect.width, rect.height);
     }
   };
 
@@ -360,6 +384,7 @@ export function ParticleTextEffect({
 
     const ctx = canvas.getContext('2d')!;
     const particles = particlesRef.current;
+    const rect = canvas.getBoundingClientRect();
 
     // Less aggressive background clearing for better initial visibility
     if (frameCountRef.current < 60) {
@@ -369,7 +394,7 @@ export function ParticleTextEffect({
       // Normal motion blur after particles are visible
       ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
     }
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, rect.width, rect.height);
 
     // Update and draw particles
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -381,9 +406,9 @@ export function ParticleTextEffect({
       if (particle.isKilled) {
         if (
           particle.pos.x < 0 ||
-          particle.pos.x > canvas.width ||
+          particle.pos.x > rect.width ||
           particle.pos.y < 0 ||
-          particle.pos.y > canvas.height
+          particle.pos.y > rect.height
         ) {
           particles.splice(i, 1);
         }
@@ -398,14 +423,15 @@ export function ParticleTextEffect({
             Math.pow(particle.pos.y - mouseRef.current.y, 2)
         );
         if (distance < 50) {
-          particle.kill(canvas.width, canvas.height);
+          particle.kill(rect.width, rect.height);
         }
       });
     }
 
     // Auto-advance words
     frameCountRef.current++;
-    if (frameCountRef.current % 240 === 0) {
+    const wordChangeInterval = isMobile ? 180 : 240; // Faster word changes on mobile
+    if (frameCountRef.current % wordChangeInterval === 0) {
       wordIndexRef.current = (wordIndexRef.current + 1) % words.length;
       nextWord(words[wordIndexRef.current], canvas);
     }
@@ -417,14 +443,29 @@ export function ParticleTextEffect({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Set canvas to full screen dimensions
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    // Get device pixel ratio for high-DPI displays
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+
+    // Set actual canvas size in memory (scaled by device pixel ratio)
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    // Set display size (CSS pixels)
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+
+    // Scale the drawing context to match device pixel ratio
+    const ctx = canvas.getContext('2d')!;
+    ctx.scale(dpr, dpr);
+
+    // Improve text and shape rendering quality
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     // Clear canvas with black background initially
-    const ctx = canvas.getContext('2d')!;
     ctx.fillStyle = 'black';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, rect.width, rect.height);
 
     // Initialize with first word immediately
     setTimeout(() => {
@@ -458,8 +499,24 @@ export function ParticleTextEffect({
     };
 
     const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+
+      // Set actual canvas size in memory (scaled by device pixel ratio)
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      // Set display size (CSS pixels)
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+
+      // Scale the drawing context to match device pixel ratio
+      const ctx = canvas.getContext('2d')!;
+      ctx.scale(dpr, dpr);
+
+      // Improve text and shape rendering quality
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
     };
 
     canvas.addEventListener('mousedown', handleMouseDown);
@@ -485,7 +542,11 @@ export function ParticleTextEffect({
       <canvas
         ref={canvasRef}
         className="w-full h-full"
-        style={{ maxWidth: '100vw', maxHeight: '100vh' }}
+        style={{
+          maxWidth: '100vw',
+          maxHeight: '100vh',
+          imageRendering: 'pixelated',
+        }}
       />
     </div>
   );

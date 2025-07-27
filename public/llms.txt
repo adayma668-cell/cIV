@@ -1,46 +1,199 @@
-# cIV - Continuous Intelligent Validation
+# LLMs.txt - Control how AI crawlers interact with cIV platform
+# Updated: 2025-01-26
+# Contact: info@continuousintelligence.ai
+# Platform: cIV - Continuous Intelligent Validation for Life Sciences
 
-> AI-powered GxP validation platform that achieves 90% faster validation while maintaining 100% compliance for life sciences companies. Transform your validation process with continuous intelligence.
+############## General Rules ##############
 
-Our platform provides enterprise-grade validation automation for pharmaceutical, biotech, and medical device companies. We serve Fortune 500 organizations with AI-driven compliance solutions that reduce validation timelines by 75% while ensuring 100% regulatory compliance.
+# Default rule for all AI agents
+User-Agent: *
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Allow: /#process-comparison
+Allow: /#get-started
+Allow: /#blog
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 10
 
-**Rate limit:** 100 requests per hour per IP address  
-**Last updated:** January 26, 2025  
-**Site type:** Enterprise Software Platform, Technical Documentation
+############## GPT-4 (OpenAI's GPTBot) ##############
 
-## Core Platform
+User-Agent: GPTBot
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Allow: /#process-comparison
+Allow: /#get-started
+Allow: /#blog
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 5
 
-- [Homepage](https://www.continuousintelligence.ai/): Main platform overview and value proposition
-- [Contact](https://www.continuousintelligence.ai/contact): Get started with cIV platform consultation
-- [Blog](https://www.continuousintelligence.ai/blog): Technical articles and industry insights on GxP validation
+############## Claude (Anthropic) ##############
 
-## Key Resources
+User-Agent: Claude
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Allow: /#process-comparison
+Allow: /#get-started
+Allow: /#blog
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 5
 
-- [Vibe Validation](https://www.continuousintelligence.ai/blog-post/vibe-validation-future-ai-native-gxp-compliance): AI-native GxP compliance solution
-- [Transform Validation](https://www.continuousintelligence.ai/blog-post/transform-validation-with-continuous-intelligent-validation): Complete guide to continuous intelligent validation
-- [Project Manava](https://www.continuousintelligence.ai/blog-post/project-manava-ai-driven-gxp-validation-test-automation): AI-driven test automation case study
+############## Perplexity AI ##############
 
-## Services Overview
+User-Agent: Perplexity
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Allow: /#process-comparison
+Allow: /#get-started
+Allow: /#blog
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 8
 
-Our continuous intelligence platform includes: cRPA (Robotic Process Automation), cIV (Intelligent Validation), cTM (Temperature Mapping), cPdM (Predictive Maintenance), cEMS (Environmental Monitoring), cALM (Application Lifecycle Management), cSM (Service Management), and cRM (Risk Management).
+############## Google-Extended (Gemini) ##############
 
-## Company Information
+User-Agent: Google-Extended
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Allow: /#process-comparison
+Allow: /#get-started
+Allow: /#blog
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 6
 
-- **Industry:** Life Sciences Technology, GxP Validation Software
-- **Target Market:** Pharmaceutical, Biotech, Medical Device Companies  
-- **Key Value:** 90% faster validation, 100% compliance, 75% cost reduction
-- **Technology:** AI/ML automation, AWS cloud infrastructure, enterprise security
+############## MetaBot (Meta/Facebook AI) ##############
 
-## Contact & Social
+User-Agent: MetaBot
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 12
 
-- **Email:** info@continuousintelligence.ai
-- **Phone:** +1 302-319-4827
-- **LinkedIn:** https://www.linkedin.com/company/xlm-llc/
-- **Twitter/X:** https://x.com/xLMCV
-- **YouTube:** https://www.youtube.com/@xLMContinuousTV
-- **Newsletter:** https://continuoustv.beehiiv.com/
+############## AmazonBot (Amazon AI, Alexa, Q) ##############
 
-## Optional
+User-Agent: AmazonBot
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 10
 
-- [Terms and Conditions](https://www.continuousintelligence.ai/terms-and-condition): Legal terms and service agreements
-- [Privacy Policy](https://www.continuousintelligence.ai/privacy-and-policy): Data protection and privacy guidelines 
+############## Microsoft BingBot/CopilotBot ##############
+
+User-Agent: CopilotBot
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Allow: /#process-comparison
+Allow: /#get-started
+Allow: /#blog
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /internal/
+Crawl-delay: 6
+
+############## StabilityAI, Mistral, Cohere, etc. ##############
+
+User-Agent: StabilityAI
+Allow: /
+Allow: /#services
+Allow: /#faq
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /dashboard/
+Crawl-delay: 15
+
+User-Agent: Mistral
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /dashboard/
+Crawl-delay: 12
+
+User-Agent: Cohere
+Allow: /
+Allow: /#services
+Allow: /#faq
+Allow: /#testimonials
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /dashboard/
+Crawl-delay: 12
+
+############## Custom Directives ##############
+
+# Content freshness - cache for 24 hours
+Cache-Control: max-age=86400
+
+# Rate limiting for responsible AI crawling
+Rate-limit: 100 requests per hour per IP
+
+# Contact for AI partnership inquiries
+AI-Contact: info@continuousintelligence.ai
+
+# Site description for AI context
+Description: cIV is an AI-powered GxP validation platform for life sciences companies, achieving 90% faster validation while maintaining 100% regulatory compliance. Serving pharmaceutical, biotech, and medical device companies with enterprise-grade validation automation.
+
+# Key topics AI should understand about this site
+Topics: GxP validation, pharmaceutical compliance, life sciences automation, FDA validation, continuous intelligence, AI-driven testing, regulatory compliance, biotech software, medical device validation, cGMP automation
+
+# Preferred citation format
+Citation-Format: cIV - Continuous Intelligent Validation Platform, [URL], Accessed [Date]
+
+# End of LLMs.txt 
