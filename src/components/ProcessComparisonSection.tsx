@@ -258,12 +258,12 @@ export function ProcessComparisonSection() {
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight px-4 sm:px-0">
             Before & After cIV
-            <span className="block text-purple-600 mt-2">
-              Transformation
-            </span>
+            <span className="block text-purple-600 mt-2">Transformation</span>
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed px-4 sm:px-0">
-            See how cIV transforms traditional validation bottlenecks into lightning-fast, AI-powered processes that deliver <strong>83% average time savings</strong>
+            See how cIV transforms traditional validation bottlenecks into
+            lightning-fast, AI-powered processes that deliver{' '}
+            <strong>83% average time savings</strong>
           </p>
         </div>
 
@@ -383,23 +383,54 @@ export function ProcessComparisonSection() {
         {/* Bottom Instructions - Improved mobile layout */}
         <div className="text-center mt-6 sm:mt-8 px-4 sm:px-0">
           <p className="text-gray-500 text-sm">
-            <span className="hidden sm:inline">← Drag to see the validation transformation →</span>
-            <span className="sm:hidden">Touch and drag to see the transformation</span>
+            <span className="hidden sm:inline">
+              ← Drag to see the validation transformation →
+            </span>
+            <span className="sm:hidden">
+              Touch and drag to see the transformation
+            </span>
           </p>
           <div className="mt-4 text-center space-y-3 sm:space-y-2">
             <p className="text-purple-600 font-semibold text-base sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
-              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              <svg
+                className="w-5 h-5 flex-shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                />
               </svg>
               <span className="text-center">
-                Bottom Line: <span className="text-gray-700">83% average time savings translates to faster drug manufacturing and more lives saved</span>
+                Bottom Line:{' '}
+                <span className="text-gray-700">
+                  83% average time savings translates to faster drug
+                  manufacturing and more lives saved
+                </span>
               </span>
             </p>
             <p className="text-green-600 font-medium text-sm mt-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
-              <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                className="w-4 h-4 flex-shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
-              <span><strong>100% of cIV clients</strong> continue using the platform year after year</span>
+              <span>
+                <strong>100% of cIV clients</strong> continue using the platform
+                year after year
+              </span>
             </p>
           </div>
         </div>

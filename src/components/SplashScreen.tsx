@@ -17,7 +17,7 @@ interface SplashScreenProps {
       text?: string;
       position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
     };
-    isActive?: boolean;  
+    isActive?: boolean;
   };
   onComplete: () => void;
 }
@@ -30,12 +30,7 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
   const duration = data?.animationSettings?.duration || 12; // Extended timing for particle effect
 
   // Custom words for cIV branding
-  const civWords = [
-    'cIV',
-    'CONTINUOUS',
-    'INTELLIGENT',
-    'VALIDATION',
-  ];
+  const civWords = ['cIV', 'CONTINUOUS', 'INTELLIGENT', 'VALIDATION'];
 
   useEffect(() => {
     // Show skip button after 2 seconds
@@ -86,9 +81,7 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
       `}</style>
 
       <div
-        className={`fixed inset-0 z-50 ${
-          isExiting ? 'splash-exit' : ''
-        }`}
+        className={`fixed inset-0 z-50 ${isExiting ? 'splash-exit' : ''}`}
         style={{
           backgroundColor: data?.backgroundColor || '#000000',
         }}

@@ -113,7 +113,8 @@ export function HowToGetStartedSection() {
             </span>
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-          Join the life sciences leaders who&apos;ve already transformed their validation process
+            Join the life sciences leaders who&apos;ve already transformed their
+            validation process
           </p>
         </div>
 
@@ -126,7 +127,10 @@ export function HowToGetStartedSection() {
               className={`relative w-full transition-all duration-700 ease-in-out rounded-2xl overflow-hidden shadow-lg`}
             >
               {/* Dynamic Images */}
-              <div className="relative h-80 sm:h-96 lg:h-[28rem]" style={{ minHeight: '400px' }}>
+              <div
+                className="relative h-80 sm:h-96 lg:h-[28rem]"
+                style={{ minHeight: '400px' }}
+              >
                 {/* Compare & Save Image */}
                 <div
                   className={`absolute inset-0 transition-all duration-700 ease-in-out ${
@@ -143,8 +147,7 @@ export function HowToGetStartedSection() {
                       backgroundRepeat: 'no-repeat',
                       backgroundPosition: 'center',
                     }}
-                  >
-                  </div>
+                  ></div>
                 </div>
 
                 {/* Order Management Image */}
@@ -163,8 +166,7 @@ export function HowToGetStartedSection() {
                       backgroundRepeat: 'no-repeat',
                       backgroundPosition: 'center',
                     }}
-                  >
-                  </div>
+                  ></div>
                 </div>
 
                 {/* Automation Image */}
@@ -183,8 +185,7 @@ export function HowToGetStartedSection() {
                       backgroundRepeat: 'no-repeat',
                       backgroundPosition: 'center',
                     }}
-                  >
-                  </div>
+                  ></div>
                 </div>
               </div>
             </div>
@@ -295,7 +296,6 @@ export function HowToGetStartedSection() {
                   {/* Hand-drawn Arrow Doodle to the side of steps */}
                   {index < startedSteps.length - 1 && (
                     <div className="absolute top-4/5 -right-24 transform -translate-y-1/2 z-20 hidden lg:block">
-
                       <div
                         className={`transition-all duration-700 ${
                           activeTab === index
@@ -342,27 +342,27 @@ export function HowToGetStartedSection() {
 
             {/* Get Started Button */}
             <div className="pt-8 flex justify-center">
-            <a
-              href="https://www.continuousintelligence.ai/contact"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="bg-[#06C285] hover:bg-[#05A670] text-white px-10 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center gap-3 text-lg">
-                Get started
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </button>
+              <a
+                href="https://www.continuousintelligence.ai/contact"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="bg-[#06C285] hover:bg-[#05A670] text-white px-10 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center gap-3 text-lg">
+                  Get started
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
               </a>
             </div>
           </div>

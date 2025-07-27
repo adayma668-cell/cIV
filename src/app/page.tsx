@@ -31,7 +31,6 @@ const staticSplashData = {
   isActive: true,
 };
 
-
 // Main Landing Page Component
 function LandingPageContent() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -112,47 +111,47 @@ function LandingPageContent() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100">
       <CustomCursor />
-      
+
       {/* Skip to main content link for accessibility */}
-      <a 
-        href="#main-content" 
+      <a
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-[#06C285] text-white px-4 py-2 rounded z-50"
       >
         Skip to main content
       </a>
-      
+
       <AnnouncementBar isScrolled={isScrolled} />
-      
+
       <Header announcementBarHeight={announcementBarHeight} />
-      
+
       <main id="main-content" role="main">
         <HeroSection />
-        
+
         <section aria-label="Our Services">
           <ServicesSection />
         </section>
-        
+
         <section aria-label="Process Comparison">
           <ProcessComparisonSection />
         </section>
-        
+
         <section aria-label="How To Get Started">
           <HowToGetStartedSection />
         </section>
-        
+
         <section aria-label="Customer Testimonials">
           <TestimonialSection />
         </section>
-        
+
         <section aria-label="Featured Blog Posts">
           <FeaturedBlogSection />
         </section>
-        
+
         <section aria-label="Frequently Asked Questions">
           <FAQSection />
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );
@@ -181,7 +180,10 @@ export default function HomePage() {
     <>
       {/* Splash Screen */}
       {showSplash && staticSplashData.isActive && (
-        <SplashScreen data={staticSplashData} onComplete={handleSplashComplete} />
+        <SplashScreen
+          data={staticSplashData}
+          onComplete={handleSplashComplete}
+        />
       )}
 
       {/* Landing content */}

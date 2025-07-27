@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Menu, X } from 'lucide-react';
 import { useGSAPHeader } from '@/hooks/useGSAPHeader';
 
 interface HeaderProps {
@@ -11,6 +11,8 @@ interface HeaderProps {
 
 export function Header({ announcementBarHeight }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const { headerState, headerRef } = useGSAPHeader(announcementBarHeight);
 
   // Close mobile menu when window is resized to desktop
@@ -23,6 +25,29 @@ export function Header({ announcementBarHeight }: HeaderProps) {
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
+  }, [isMenuOpen]);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      // Save current scroll position
+      const scrollY = window.scrollY;
+
+      // Apply styles to prevent scrolling
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+
+      return () => {
+        // Restore scroll position and remove fixed positioning
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollY);
+      };
+    }
   }, [isMenuOpen]);
 
   // Use GSAP state for more nuanced styling
@@ -72,7 +97,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
             {/* Logo/Brand - Simplified responsive scaling */}
             <div className="flex items-center">
               <Image
-                src="/cIV logo.svg"
+                src="/cIV-logo.svg"
                 alt="cIV Logo"
                 width={160}
                 height={80}
@@ -513,79 +538,109 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 >
                   Partners
                 </a>
-                
-                {/* Resources Mobile Section - Improved touch targets */}
-                <div className="space-y-3 pt-4 border-t border-gray-100">
-                  <p className="text-gray-500 font-semibold text-sm uppercase tracking-wide px-2">Resources</p>
-                  <a
-                    href="https://www.continuousintelligence.ai/event"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+
+                {/* Resources Mobile Section - Collapsible dropdown */}
+                <div className="pt-4 border-t border-gray-100">
+                  <button
+                    onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
+                    className="w-full flex items-center justify-between text-gray-500 font-semibold text-sm uppercase tracking-wide px-2 py-3 hover:bg-gray-50 rounded-lg transition-colors duration-200"
                   >
-                    Events
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/blog"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
-                  >
-                    Blogs
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/press-release"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
-                  >
-                    Press Releases
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/continuoustv"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
-                  >
-                    ContinuousTV
-                  </a>
+                    Resources
+                    {mobileResourcesOpen ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
+                  </button>
+
+                  {mobileResourcesOpen && (
+                    <div className="space-y-1 overflow-hidden animate-in slide-in-from-top-2 duration-200 ease-out">
+                      <a
+                        href="https://www.continuousintelligence.ai/event"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        Events
+                      </a>
+                      <a
+                        href="https://www.continuousintelligence.ai/blog"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        Blogs
+                      </a>
+                      <a
+                        href="https://www.continuousintelligence.ai/press-release"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        Press Releases
+                      </a>
+                      <a
+                        href="https://www.continuousintelligence.ai/continuoustv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        ContinuousTV
+                      </a>
+                    </div>
+                  )}
                 </div>
 
-                {/* More Mobile Section - Improved touch targets */}
-                <div className="space-y-3 pt-4 border-t border-gray-100">
-                  <p className="text-gray-500 font-semibold text-sm uppercase tracking-wide px-2">More</p>
-                  <a
-                    href="https://www.continuousintelligence.ai/success-stories"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                {/* More Mobile Section - Collapsible dropdown */}
+                <div className="pt-4 border-t border-gray-100">
+                  <button
+                    onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
+                    className="w-full flex items-center justify-between text-gray-500 font-semibold text-sm uppercase tracking-wide px-2 py-3 hover:bg-gray-50 rounded-lg transition-colors duration-200"
                   >
-                    Success Stories
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/trust-center"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
-                  >
-                    Trust Center
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/careers"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
-                  >
-                    Careers
-                  </a>
-                  <a
-                    href="https://www.continuousintelligence.ai/faqs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
-                  >
-                    FAQs
-                  </a>
+                    More
+                    {mobileMoreOpen ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
+                  </button>
+
+                  {mobileMoreOpen && (
+                    <div className="space-y-1 overflow-hidden animate-in slide-in-from-top-2 duration-200 ease-out">
+                      <a
+                        href="https://www.continuousintelligence.ai/success-stories"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        Success Stories
+                      </a>
+                      <a
+                        href="https://www.continuousintelligence.ai/trust-center"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        Trust Center
+                      </a>
+                      <a
+                        href="https://www.continuousintelligence.ai/careers"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        Careers
+                      </a>
+                      <a
+                        href="https://www.continuousintelligence.ai/faqs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-gray-600 hover:text-gray-900 active:text-purple-600 font-medium text-base py-3 px-4 ml-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                      >
+                        FAQs
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 {/* Mobile CTA Buttons - Improved touch targets and spacing */}

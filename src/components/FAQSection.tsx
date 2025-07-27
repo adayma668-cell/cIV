@@ -33,17 +33,17 @@ const FAQSection: React.FC = () => {
       id: 2,
       question: 'Does xLM have a robust Quality Management System (QMS)?',
       answer:
-        'xLM\'s QMS is based on industry standards as well as applicable GxPs. xLM\'s QMS is a robust framework based on ISO 9001:2015, GAMP 5 and ASTM E2500 as well as FDA 21 CFR Part 11, EudraLex Annex 11. xLM\'s QMS enables us to deliver our managed services that not only meets, but exceeds the expectations of regulatory agencies in the USA, Europe and Japan.',
+        "xLM's QMS is based on industry standards as well as applicable GxPs. xLM's QMS is a robust framework based on ISO 9001:2015, GAMP 5 and ASTM E2500 as well as FDA 21 CFR Part 11, EudraLex Annex 11. xLM's QMS enables us to deliver our managed services that not only meets, but exceeds the expectations of regulatory agencies in the USA, Europe and Japan.",
     },
     {
       id: 3,
-      question: 'Is there a mapping of xLM\'s QMS to FDA\'s QSRs?',
-      answer:
-        'xLM QMS\'s elements are mapped to 21 CFR 820 QSR.',
+      question: "Is there a mapping of xLM's QMS to FDA's QSRs?",
+      answer: "xLM QMS's elements are mapped to 21 CFR 820 QSR.",
     },
     {
       id: 4,
-      question: 'What is cIV and how does it bring value to your software validation efforts?',
+      question:
+        'What is cIV and how does it bring value to your software validation efforts?',
       answer:
         'cIV is an AI-powered continuous validation platform that aims to revolutionize software validation by introducing autonomous agents that can generate an URS, develop test cases and execute them with very minimal human input. It employs advanced AI algorithms to enhance test coverage, reduce false positives and negatives while adapting to application changes. The platform automates the entire Software Development Life Cycle (SDLC), from generating User Requirements Specifications (URS) to executing tests, thereby minimizing manual effort and increasing reliability. cIV is organized into three (3) distinct modules: URS Generation, Test Case Generation, and Test Automation - all accessible via the browser.',
     },
@@ -51,7 +51,7 @@ const FAQSection: React.FC = () => {
       id: 5,
       question: 'How does cIV use AI to automate software validation?',
       answer:
-        'cIV leverages advanced language models to automate the creation of User Requirements Specifications (URS), generate detailed test cases, and produce Test Plan Execution (TPE) reports. cIV is built on xLM\'s Continuous Intelligence platform. The input can be as simple as an user manual. Our agents can navigate the System Under Test (SUT) leveraging its auto exploration capabilities. The accuracy of the output can be further increased by simply walking thru test case scenarios using the built-in recorder function. The above inputs are catalogued into a knowledge graph which forms the basis for the agents to build the artifacts. The process follows these steps: Step 1: Autogeneration of the knowledgebase by cIV agents; Step 2: cIV Agent-1 generates the URS in minutes; Step 3: cIV Agent-2 takes the approved URS and generates detailed test cases; Step 4: cIV Agent-3 Executes the test cases and delivers a GxP compliant TPE in PDF format.',
+        "cIV leverages advanced language models to automate the creation of User Requirements Specifications (URS), generate detailed test cases, and produce Test Plan Execution (TPE) reports. cIV is built on xLM's Continuous Intelligence platform. The input can be as simple as an user manual. Our agents can navigate the System Under Test (SUT) leveraging its auto exploration capabilities. The accuracy of the output can be further increased by simply walking thru test case scenarios using the built-in recorder function. The above inputs are catalogued into a knowledge graph which forms the basis for the agents to build the artifacts. The process follows these steps: Step 1: Autogeneration of the knowledgebase by cIV agents; Step 2: cIV Agent-1 generates the URS in minutes; Step 3: cIV Agent-2 takes the approved URS and generates detailed test cases; Step 4: cIV Agent-3 Executes the test cases and delivers a GxP compliant TPE in PDF format.",
     },
     {
       id: 6,
@@ -88,7 +88,7 @@ const FAQSection: React.FC = () => {
   return (
     <section
       ref={parallaxRef}
-      className="relative py-16 sm:py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100 overflow-hidden"
+      className="relative py-16 sm:py-20 bg-gradient-to-br from-purple-50 via-white to-purple-100"
     >
       {/* Decorative Elements */}
       {/* Turquoise/Cyan decorative element - Left */}
@@ -171,17 +171,19 @@ const FAQSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Expandable Answer - Improved mobile readability */}
+                    {/* Expandable Answer - Fixed overflow with dynamic height */}
                     <div
                       className={`overflow-hidden transition-all duration-300 ease-in-out ${
                         isExpanded(faq.id)
-                          ? 'max-h-96 opacity-100 mt-3 sm:mt-4'
+                          ? 'max-h-[1000px] opacity-100 mt-3 sm:mt-4'
                           : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <p className="text-gray-600 text-sm sm:text-sm leading-relaxed">
-                        {faq.answer}
-                      </p>
+                      <div className="pb-1">
+                        <p className="text-gray-600 text-sm sm:text-sm leading-relaxed break-words">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -210,8 +212,8 @@ const FAQSection: React.FC = () => {
               </h3>
 
               <p className="text-gray-600 text-sm leading-relaxed mb-4 sm:mb-6">
-                Discover how cIV can transform your GxP compliance and 
-                validation strategy with AI-powered automation. Get expert 
+                Discover how cIV can transform your GxP compliance and
+                validation strategy with AI-powered automation. Get expert
                 guidance on implementing continuous validation.
               </p>
 

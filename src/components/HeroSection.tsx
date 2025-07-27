@@ -4,7 +4,13 @@ import Image from 'next/image';
 import { useSectionParallax } from '@/hooks/useParallax';
 
 // Component for the rectangle with corner squares (outlined)
-function RectangleText({ children, textClass = "text-base sm:text-lg" }: { children: React.ReactNode; textClass?: string }) {
+function RectangleText({
+  children,
+  textClass = 'text-base sm:text-lg',
+}: {
+  children: React.ReactNode;
+  textClass?: string;
+}) {
   return (
     <div className="relative inline-block">
       {/* Main rectangle background - More rectangular shape and responsive sizing */}
@@ -192,16 +198,19 @@ export function HeroSection() {
 
           {/* Main Headline - Improved mobile responsiveness */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight mb-6 md:mb-8 relative z-10">
-          Smart Solutions for Modern
-          <span className="block mt-2 sm:mt-4">
-              <RectangleText textClass="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">GxP Validation</RectangleText>
+            Smart Solutions for Modern
+            <span className="block mt-2 sm:mt-4">
+              <RectangleText textClass="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+                GxP Validation
+              </RectangleText>
             </span>
           </h1>
 
           {/* Subheading - Better mobile text scaling */}
           <p className="text-lg sm:text-xl md:text-2xl text-gray-600 mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto relative z-10 px-4 sm:px-0">
-          Transform weeks of manual validation into hours of AI-powered automation. 
-          Meet cIV - the intelligent engine that delivers 90% faster validation for life sciences companies.
+            Transform weeks of manual validation into hours of AI-powered
+            automation. Meet cIV - the intelligent engine that delivers 90%
+            faster validation for life sciences companies.
           </p>
 
           {/* Get Started Button */}

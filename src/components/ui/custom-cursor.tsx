@@ -21,7 +21,7 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const isClickable = 
+      const isClickable =
         target.tagName === 'BUTTON' ||
         target.tagName === 'A' ||
         target.onclick !== null ||
@@ -30,7 +30,7 @@ export default function CustomCursor() {
         !!target.closest('button') ||
         !!target.closest('a') ||
         target.getAttribute('role') === 'button';
-      
+
       setIsInteracting(isClickable);
     };
 
@@ -78,4 +78,4 @@ export default function CustomCursor() {
       />
     </div>
   );
-} 
+}

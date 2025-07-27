@@ -30,7 +30,7 @@ const TestimonialSection: React.FC = () => {
       name: 'meshMD',
       logo: '/client logos/meshMD.webp',
       testimonial:
-        'We have had the pleasure of working with XLM\'s continuous validation which has significantly enhanced our company\'s operational efficiency and validation compliance. The platform\'s automated validation processes and real-time compliance monitoring has been instrumental in streamlining our workflows and ensuring stringent adherence to industry standards. XLM\'s profound GxP knowledge and IT expertise have been pivotal in bolstering our technology\'s data integrity and compliance, providing us with the confidence that our systems are both robust and reliable. The team\'s professionalism and ease of collaboration have made our journey towards GxP compliance not only successful but also highly rewarding. To other companies seeking to navigate the complex landscape of continuous validation and GxP compliance, partnering with XLM offers not just a solution but a transformative experience, ensuring that compliance is seamlessly integrated into the fabric of your operations.',
+        "We have had the pleasure of working with XLM's continuous validation which has significantly enhanced our company's operational efficiency and validation compliance. The platform's automated validation processes and real-time compliance monitoring has been instrumental in streamlining our workflows and ensuring stringent adherence to industry standards. XLM's profound GxP knowledge and IT expertise have been pivotal in bolstering our technology's data integrity and compliance, providing us with the confidence that our systems are both robust and reliable. The team's professionalism and ease of collaboration have made our journey towards GxP compliance not only successful but also highly rewarding. To other companies seeking to navigate the complex landscape of continuous validation and GxP compliance, partnering with XLM offers not just a solution but a transformative experience, ensuring that compliance is seamlessly integrated into the fabric of your operations.",
       author: {
         name: 'Gabriel Tick',
         title: 'CEO, meshMD',
@@ -38,11 +38,11 @@ const TestimonialSection: React.FC = () => {
       },
       stats: {
         achievements: [
-          "Completed AWS migration and validation within a 4-week deadline",
-          "Successfully transitioned GxP-regulated assets to AWS while maintaining compliance",
-          "Serves over 20 of the largest pharmaceutical companies in Canada",
-          "Achieved full GxP, HIPAA, and privacy compliance"
-        ]
+          'Completed AWS migration and validation within a 4-week deadline',
+          'Successfully transitioned GxP-regulated assets to AWS while maintaining compliance',
+          'Serves over 20 of the largest pharmaceutical companies in Canada',
+          'Achieved full GxP, HIPAA, and privacy compliance',
+        ],
       },
     },
     {
@@ -50,19 +50,20 @@ const TestimonialSection: React.FC = () => {
       name: 'Omniscient',
       logo: '/client logos/omniscient-logo.jpg',
       testimonial:
-        'Omniscient was developing its first software medical device to be submitted to the U.S. Food and Drug Administration. The Quicktome device is a brain mapping platform that backs clinical decisions with detailed, patient-specific knowledge of the brain\'s neural networks. We needed a partner who understood the qualification requirements of an AWS infrastructure and validation of a SaMD (Software As a Medical Device). XLM helped by augmenting our testing resources to qualify the cloud and to help with validation of our SaMD, delivering the project on-time and on-budget, which allowed us to seek clearance from the FDA and start commercializing the product.',
+        "Omniscient was developing its first software medical device to be submitted to the U.S. Food and Drug Administration. The Quicktome device is a brain mapping platform that backs clinical decisions with detailed, patient-specific knowledge of the brain's neural networks. We needed a partner who understood the qualification requirements of an AWS infrastructure and validation of a SaMD (Software As a Medical Device). XLM helped by augmenting our testing resources to qualify the cloud and to help with validation of our SaMD, delivering the project on-time and on-budget, which allowed us to seek clearance from the FDA and start commercializing the product.",
       author: {
         name: 'Arie Henkin',
         title: 'VP of Quality and Regulatory, Omniscient',
-        image: '/testimonial authors/ARIE HENKIN, VP of Quality and Regulatory, Omniscient.png',
+        image:
+          '/testimonial authors/ARIE HENKIN, VP of Quality and Regulatory, Omniscient.png',
       },
       stats: {
         achievements: [
-          "Successfully achieved FDA 510(k) clearance for their Quicktome brain mapping device",
-          "Got their first 510(k) approval in record time for a complex application",
+          'Successfully achieved FDA 510(k) clearance for their Quicktome brain mapping device',
+          'Got their first 510(k) approval in record time for a complex application',
           "AWS Infrastructure was qualified using xLM's Continuous Qualification for Cloud Services",
-          "Quicktome SaMD validated on time"
-        ]
+          'Quicktome SaMD validated on time',
+        ],
       },
     },
     {
@@ -70,19 +71,20 @@ const TestimonialSection: React.FC = () => {
       name: 'SCA Pharmaceuticals',
       logo: '/client logos/sca pharma.webp',
       testimonial:
-        'XLM teams\' depth of expertise in IT xP Compliance and their unique toolsets that automates and accelerates manually labor intensive GxP Validation procedures have proved to be extremely valuable for SCA\'s GxP Compliance needs. Glad to have a partner in xLM for our GxP Systems support and validation requirements.',
+        "XLM teams' depth of expertise in IT xP Compliance and their unique toolsets that automates and accelerates manually labor intensive GxP Validation procedures have proved to be extremely valuable for SCA's GxP Compliance needs. Glad to have a partner in xLM for our GxP Systems support and validation requirements.",
       author: {
         name: 'Thena Alagappan',
         title: 'Head of IT, SCA Pharmaceuticals',
-        image: '/testimonial authors/Thena Alagappan, Head of IT, SCA Pharmaceuticals.png',
+        image:
+          '/testimonial authors/Thena Alagappan, Head of IT, SCA Pharmaceuticals.png',
       },
       stats: {
         achievements: [
-          "Validated 79 ERP modules with 100% coverage",
-          "Operates across multiple facilities (Windsor, CT, and Little Rock, AR)",
-          "Achieved full cGMP compliance with inspection-ready documentation",
-          "End-to-end traceability established for ongoing validation"
-        ]
+          'Validated 79 ERP modules with 100% coverage',
+          'Operates across multiple facilities (Windsor, CT, and Little Rock, AR)',
+          'Achieved full cGMP compliance with inspection-ready documentation',
+          'End-to-end traceability established for ongoing validation',
+        ],
       },
     },
     {
@@ -90,19 +92,20 @@ const TestimonialSection: React.FC = () => {
       name: 'OrganaBio',
       logo: '/client logos/Organabio.webp',
       testimonial:
-        'Mansi Joshi, Project Manager - Solution Delivery, worked in the validation of IQVIA SmartSolve Document, Training, Change, Deviation, and CAPA modules. The time frame of this work was from June 2022 through May 2023. Mansi\'s work was extraordinary and greatly exceeds expectations. During the validation runs, she worked tireless hours as OrganaBio is located in Miami Florida and Mansi is in India. There was no delay from xLM at any time. All deliverables were completed in time, as committed to do so. The technology and methodology to run validation is efficient and fast. I personally thanks Mansi for her dedication and commitment to this project. I strongly recommend xLM for all type of validation projects.',
+        "Mansi Joshi, Project Manager - Solution Delivery, worked in the validation of IQVIA SmartSolve Document, Training, Change, Deviation, and CAPA modules. The time frame of this work was from June 2022 through May 2023. Mansi's work was extraordinary and greatly exceeds expectations. During the validation runs, she worked tireless hours as OrganaBio is located in Miami Florida and Mansi is in India. There was no delay from xLM at any time. All deliverables were completed in time, as committed to do so. The technology and methodology to run validation is efficient and fast. I personally thanks Mansi for her dedication and commitment to this project. I strongly recommend xLM for all type of validation projects.",
       author: {
         name: 'Oscar Robles',
         title: 'Director, Quality Systems',
-        image: '/testimonial authors/Oscar Robles, Director, Quality Systems.png',
+        image:
+          '/testimonial authors/Oscar Robles, Director, Quality Systems.png',
       },
       stats: {
         achievements: [
-          "75% reduction in validation timelines",
-          "50% reduction in validation costs compared to traditional manual validation",
-          "100% regression testing for ongoing releases",
-          "5% overall validation effort (for Veloxis Pharmaceuticals)"
-        ]
+          '75% reduction in validation timelines',
+          '50% reduction in validation costs compared to traditional manual validation',
+          '100% regression testing for ongoing releases',
+          '5% overall validation effort (for Veloxis Pharmaceuticals)',
+        ],
       },
     },
   ];
@@ -178,7 +181,7 @@ const TestimonialSection: React.FC = () => {
           <div className="bg-white/60 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-purple-100/50">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6 h-full">
               {/* Left Side - Testimonial Card */}
-              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between min-h-[350px] sm:min-h-[400px]">
+              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between min-h-[350px] sm:min-h-[400px] lg:min-h-[450px]">
                 {/* 5 Stars */}
                 <div className="flex gap-1 mb-6">
                   {[1, 2, 3, 4, 5].map(star => (
@@ -231,19 +234,21 @@ const TestimonialSection: React.FC = () => {
               </div>
 
               {/* Right Side - Achievements Card */}
-              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center min-h-[280px] sm:min-h-[350px] lg:min-h-[400px] mt-4 lg:mt-0">
+              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center min-h-[350px] sm:min-h-[400px] lg:min-h-[450px] mt-4 lg:mt-0">
                 <div className="space-y-3 sm:space-y-4">
                   <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 text-center">
                     Key Achievements
                   </h3>
-                  {currentCompany.stats.achievements.map((achievement, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
-                      <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-                        {achievement}
-                      </p>
-                    </div>
-                  ))}
+                  {currentCompany.stats.achievements.map(
+                    (achievement, index) => (
+                      <div key={index} className="flex items-start gap-3">
+                        <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                        <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                          {achievement}
+                        </p>
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>

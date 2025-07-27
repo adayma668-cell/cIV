@@ -33,11 +33,12 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
           <div className="flex items-center justify-center space-x-2 sm:space-x-3 text-center">
             <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-300 animate-pulse flex-shrink-0" />
             <span className="text-xs sm:text-sm font-medium text-white leading-tight">
-              ⚡ Transform GxP validation with AI! Vibe Validation: 80% faster, 100% compliant.
+              ⚡ Transform GxP validation with AI! Vibe Validation: 80% faster,
+              100% compliant.
             </span>
           </div>
           {/* Learn More Button */}
-          <a 
+          <a
             href="https://www.continuousintelligence.ai/blog-post/vibe-validation-future-ai-native-gxp-compliance"
             target="_blank"
             rel="noopener noreferrer"

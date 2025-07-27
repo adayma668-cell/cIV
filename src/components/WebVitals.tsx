@@ -4,7 +4,11 @@ import { useEffect } from 'react';
 import { onCLS, onFCP, onLCP, onTTFB, type Metric } from 'web-vitals';
 
 interface GTag {
-  (command: string, eventName: string, eventParameters: Record<string, unknown>): void;
+  (
+    command: string,
+    eventName: string,
+    eventParameters: Record<string, unknown>
+  ): void;
 }
 
 function sendToAnalytics(metric: Metric) {
@@ -14,7 +18,9 @@ function sendToAnalytics(metric: Metric) {
     gtag('event', metric.name, {
       event_category: 'Web Vitals',
       event_label: metric.id,
-      value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
+      value: Math.round(
+        metric.name === 'CLS' ? metric.value * 1000 : metric.value
+      ),
       non_interaction: true,
     });
   }
@@ -65,18 +71,18 @@ export function preloadCriticalResources() {
 
 // Image optimization helper
 export function getOptimizedImageUrl(
-  src: string, 
-  width: number, 
+  src: string,
+  width: number,
   quality: number = 75
 ): string {
   // For local images, return as-is (Next.js Image component will optimize)
   if (src.startsWith('/')) {
     return src;
   }
-  
+
   // For external images, add optimization parameters
   const url = new URL(src);
   url.searchParams.set('w', width.toString());
   url.searchParams.set('q', quality.toString());
   return url.toString();
-} 
+}

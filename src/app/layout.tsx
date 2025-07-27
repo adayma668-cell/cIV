@@ -20,9 +20,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.continuousintelligence.ai'),
   title: {
     default: 'cIV - AI-Powered GxP Validation | 90% Faster Compliance',
-    template: '%s | cIV - Continuous Intelligent Validation'
+    template: '%s | cIV - Continuous Intelligent Validation',
   },
-  description: 'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance. Transform your validation process with cIV platform.',
+  description:
+    'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance. Transform your validation process with cIV platform.',
   keywords: [
     'GxP validation',
     'continuous intelligent validation',
@@ -38,10 +39,13 @@ export const metadata: Metadata = {
     'validation software',
     'AI compliance',
     'automated validation',
-    'pharmaceutical technology'
+    'pharmaceutical technology',
   ],
   authors: [
-    { name: 'Continuous Intelligence Team', url: 'https://www.continuousintelligence.ai' }
+    {
+      name: 'Continuous Intelligence Team',
+      url: 'https://www.continuousintelligence.ai',
+    },
   ],
   creator: 'Continuous Intelligence',
   publisher: 'Continuous Intelligence',
@@ -53,14 +57,16 @@ export const metadata: Metadata = {
     url: 'https://www.continuousintelligence.ai',
     siteName: 'cIV - Continuous Intelligent Validation',
     title: 'cIV - AI-Powered GxP Validation | 90% Faster Compliance',
-    description: 'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance.',
+    description:
+      'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance.',
   },
   twitter: {
     card: 'summary_large_image',
     site: '@xLMCV',
     creator: '@xLMCV',
     title: 'cIV - AI-Powered GxP Validation | 90% Faster Compliance',
-    description: 'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance.',
+    description:
+      'Revolutionize GxP validation with AI-powered continuous intelligence. Achieve 90% faster validation while maintaining 100% compliance.',
   },
   robots: {
     index: true,
@@ -86,7 +92,7 @@ export const metadata: Metadata = {
     'application-name': 'cIV Platform',
     'msapplication-TileColor': '#06C285',
     'theme-color': '#06C285',
-  }
+  },
 };
 
 // Enhanced Structured Data for SEO
@@ -103,26 +109,26 @@ const structuredData = [
       '@type': 'ImageObject',
       url: 'https://www.continuousintelligence.ai/civ-logo.svg',
       width: 500,
-      height: 500
+      height: 500,
     },
     foundingDate: '2020',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'US',
-      addressLocality: 'Jacksonville, FL'
+      addressLocality: 'Jacksonville, FL',
     },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+1-302-319-4827',
       email: 'info@continuousintelligence.ai',
-      contactType: 'customer service'
+      contactType: 'customer service',
     },
     sameAs: [
       'https://www.linkedin.com/company/xlm-llc/',
       'https://x.com/xLMCV',
       'https://www.youtube.com/@xLMContinuousTV',
-      'https://continuoustv.beehiiv.com/'
-    ]
+      'https://continuoustv.beehiiv.com/',
+    ],
   },
   // Website Schema
   {
@@ -131,38 +137,42 @@ const structuredData = [
     '@id': 'https://www.continuousintelligence.ai/#website',
     url: 'https://www.continuousintelligence.ai',
     name: 'cIV - Continuous Intelligent Validation',
-    description: 'AI-powered GxP validation platform for life sciences companies',
+    description:
+      'AI-powered GxP validation platform for life sciences companies',
     publisher: {
-      '@id': 'https://www.continuousintelligence.ai/#organization'
+      '@id': 'https://www.continuousintelligence.ai/#organization',
     },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://www.continuousintelligence.ai/search?q={search_term_string}'
+        urlTemplate:
+          'https://www.continuousintelligence.ai/search?q={search_term_string}',
       },
-      'query-input': 'required name=search_term_string'
-    }
+      'query-input': 'required name=search_term_string',
+    },
   },
   // Software Application Schema
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'cIV - Continuous Intelligent Validation',
-    description: 'AI-powered GxP validation platform that achieves 90% faster validation while maintaining 100% compliance for life sciences companies.',
+    description:
+      'AI-powered GxP validation platform that achieves 90% faster validation while maintaining 100% compliance for life sciences companies.',
     url: 'https://www.continuousintelligence.ai',
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'Validation Software',
     operatingSystem: 'Web',
     softwareVersion: '2025.1',
-    releaseNotes: 'Enhanced AI capabilities with 90% faster validation processes',
+    releaseNotes:
+      'Enhanced AI capabilities with 90% faster validation processes',
     offers: {
       '@type': 'Offer',
       category: 'Enterprise Software',
-      availability: 'https://schema.org/InStock'
+      availability: 'https://schema.org/InStock',
     },
     publisher: {
-      '@id': 'https://www.continuousintelligence.ai/#organization'
+      '@id': 'https://www.continuousintelligence.ai/#organization',
     },
     featureList: [
       '90% faster validation processes',
@@ -172,14 +182,14 @@ const structuredData = [
       'Regulatory compliance monitoring',
       'Automated documentation generation',
       'Cloud infrastructure qualification',
-      'FDA and EMA compliance'
+      'FDA and EMA compliance',
     ],
     screenshot: 'https://www.continuousintelligence.ai/opengraph-image',
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.9',
-      ratingCount: '127'
-    }
+      ratingCount: '127',
+    },
   },
   // Breadcrumb Schema
   {
@@ -190,10 +200,10 @@ const structuredData = [
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://www.continuousintelligence.ai'
-      }
-    ]
-  }
+        item: 'https://www.continuousintelligence.ai',
+      },
+    ],
+  },
 ];
 
 export default function RootLayout({
@@ -214,7 +224,11 @@ export default function RootLayout({
           />
         ))}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://www.continuousintelligence.ai" />
         <link rel="icon" type="image/svg+xml" href="/civ-logo.svg" />
         <link rel="alternate icon" href="/favicon.ico" />

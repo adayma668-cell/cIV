@@ -18,7 +18,7 @@ export default function GlobalError({
   useEffect(() => {
     // Log the error to your error reporting service
     console.error('Global error:', error);
-    
+
     // Track error in analytics
     if (typeof window !== 'undefined' && 'gtag' in window) {
       const gtag = (window as unknown as { gtag: GtagFunction }).gtag;
@@ -38,15 +38,18 @@ export default function GlobalError({
     mainEntity: {
       '@type': 'Thing',
       name: 'Application Error',
-      description: 'Unexpected application error'
-    }
+      description: 'Unexpected application error',
+    },
   };
 
   return (
     <html>
       <head>
         <title>Something went wrong | cIV</title>
-        <meta name="description" content="An unexpected error occurred. We're working to fix this issue." />
+        <meta
+          name="description"
+          content="An unexpected error occurred. We're working to fix this issue."
+        />
         <meta name="robots" content="noindex, nofollow" />
         <script
           type="application/ld+json"
@@ -59,8 +62,18 @@ export default function GlobalError({
             {/* Error Icon */}
             <div className="mb-8">
               <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 19c-.77.833.192 2.5 1.732 2.5z" />
+                <svg
+                  className="w-10 h-10 text-red-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 19c-.77.833.192 2.5 1.732 2.5z"
+                  />
                 </svg>
               </div>
               <div className="w-24 h-1 bg-gradient-to-r from-red-500 to-orange-500 mx-auto rounded-full"></div>
@@ -72,10 +85,11 @@ export default function GlobalError({
                 Something went wrong
               </h1>
               <p className="text-gray-600 mb-6">
-                We apologize for the inconvenience. An unexpected error occurred while processing your request. 
-                Our team has been notified and is working to resolve this issue.
+                We apologize for the inconvenience. An unexpected error occurred
+                while processing your request. Our team has been notified and is
+                working to resolve this issue.
               </p>
-              
+
               {process.env.NODE_ENV === 'development' && (
                 <details className="mt-4 p-4 bg-gray-100 rounded-lg text-left text-sm">
                   <summary className="cursor-pointer font-medium text-gray-700 mb-2">
@@ -91,25 +105,25 @@ export default function GlobalError({
 
             {/* Action Buttons */}
             <div className="space-y-4">
-              <button 
+              <button
                 onClick={reset}
                 className="inline-flex items-center justify-center w-full bg-[#06C285] hover:bg-[#05A670] text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
               >
                 <RefreshCw className="w-5 h-5 mr-2" />
                 Try Again
               </button>
-              
+
               <div className="flex gap-3">
-                <Link 
-                  href="/" 
+                <Link
+                  href="/"
                   className="flex-1 inline-flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-full transition-colors duration-200"
                 >
                   <Home className="w-4 h-4 mr-2" />
                   Go Home
                 </Link>
-                
-                <Link 
-                  href="/contact" 
+
+                <Link
+                  href="/contact"
                   className="flex-1 inline-flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-full transition-colors duration-200"
                 >
                   <Mail className="w-4 h-4 mr-2" />

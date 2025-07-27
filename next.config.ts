@@ -5,10 +5,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
-    domains: [
-      'www.continuousintelligence.ai',
-      'continuousintelligence.ai',
-    ],
+    domains: ['www.continuousintelligence.ai', 'continuousintelligence.ai'],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -21,13 +18,13 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: false,
-  
+
   // Enable experimental features for better SEO and performance
   experimental: {
     // Optimize package imports for better performance
     optimizePackageImports: ['lucide-react', 'date-fns'],
   },
-  
+
   // Turbo configuration (stable in Next.js 15)
   turbopack: {
     rules: {
@@ -37,7 +34,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  
+
   // Webpack optimizations
   webpack: (config, { dev, isServer }) => {
     // Optimize bundle size
@@ -48,10 +45,10 @@ const nextConfig: NextConfig = {
         minChunks: 2,
       };
     }
-    
+
     return config;
   },
-  
+
   // Headers for better SEO and performance
   async headers() {
     return [
@@ -83,7 +80,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  
+
   // Redirects for SEO
   async redirects() {
     return [

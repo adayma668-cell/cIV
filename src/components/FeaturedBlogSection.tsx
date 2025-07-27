@@ -30,7 +30,8 @@ const FeaturedBlogSection: React.FC = () => {
         'Transform GxP software validation with Continuous Intelligent Validation by xLM—automate documentation, testing, traceability, and ensure audit readiness.',
       category: 'AI & AUTOMATION',
       date: '15 Jan, 2025',
-      image: '/blog images/ Transform Validation with Continuous Intelligent Validation.png',
+      image:
+        '/blog images/ Transform Validation with Continuous Intelligent Validation.png',
       slug: 'transform-validation-with-continuous-intelligent-validation',
       url: 'https://www.continuousintelligence.ai/blog-post/transform-validation-with-continuous-intelligent-validation',
       author: {
@@ -46,7 +47,8 @@ const FeaturedBlogSection: React.FC = () => {
         'Discover how Continuous Intelligent Validation (cIV) uses AI to automate software testing, improve efficiency, and guarantee GxP-compliant validation results.',
       category: 'TESTING & QA',
       date: '12 Jan, 2025',
-      image: '/blog images/Continuous Intelligent Validation (cIV) for Software Testing.png',
+      image:
+        '/blog images/Continuous Intelligent Validation (cIV) for Software Testing.png',
       slug: 'continuous-intelligent-validation-civ-software-testing',
       url: 'https://www.continuousintelligence.ai/blog-post/continuous-intelligent-validation-civ-software-testing',
       author: {
@@ -62,7 +64,7 @@ const FeaturedBlogSection: React.FC = () => {
         'Discover how Project Manava leverages AI to transform GxP test automation, providing AI-driven solutions with minimal human intervention for software validation.',
       category: 'INNOVATION',
       date: '08 Jan, 2025',
-      image: '/blog images/Project Manava.png',
+      image: '/blog images/project manava.png',
       slug: 'project-manava-ai-driven-gxp-validation-test-automation',
       url: 'https://www.continuousintelligence.ai/blog-post/project-manava-ai-driven-gxp-validation-test-automation',
       author: {
@@ -85,13 +87,13 @@ const FeaturedBlogSection: React.FC = () => {
             AI-Driven Insights
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
-            Discover how Continuous Intelligent Validation and AI-powered automation 
-            are transforming GxP compliance, software testing, and validation processes 
-            in life sciences.
+            Discover how Continuous Intelligent Validation and AI-powered
+            automation are transforming GxP compliance, software testing, and
+            validation processes in life sciences.
           </p>
 
           <div className="flex justify-center">
-            <a 
+            <a
               href="https://www.continuousintelligence.ai/blog"
               target="_blank"
               rel="noopener noreferrer"
@@ -165,7 +167,7 @@ const FeaturedBlogSection: React.FC = () => {
 
                 {/* Read Article Link */}
                 <div className="flex items-center justify-between">
-                  <a 
+                  <a
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
