@@ -180,6 +180,8 @@ class Particle {
 
 interface ParticleTextEffectProps {
   words?: string[];
+  wordDuration?: number; // Duration in seconds for each word
+  shouldLoop?: boolean; // Whether to loop through words or stop after one cycle
 }
 
 const DEFAULT_WORDS = [
@@ -192,6 +194,8 @@ const DEFAULT_WORDS = [
 
 export function ParticleTextEffect({
   words = DEFAULT_WORDS,
+  wordDuration = 3, // Default 3 seconds per word
+  shouldLoop = true, // Default to loop
 }: ParticleTextEffectProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number | undefined>(undefined);
@@ -209,6 +213,9 @@ export function ParticleTextEffect({
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const pixelSteps = isMobile ? 8 : 6; // Larger steps on mobile for better performance
   const drawAsPoints = true;
+
+  // Calculate frame interval based on wordDuration (60fps assumed)
+  const wordChangeInterval = Math.floor(wordDuration * 60);
 
   const generateRandomPos = (
     x: number,
@@ -273,11 +280,11 @@ export function ParticleTextEffect({
     );
     const pixels = imageData.data;
 
-    // Generate new color
+    // Generate new color - ensure each word gets a different vibrant color
     const newColor = {
-      r: Math.random() * 255,
-      g: Math.random() * 255,
-      b: Math.random() * 255,
+      r: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors
+      g: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors  
+      b: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors
     };
 
     const particles = particlesRef.current;
@@ -428,12 +435,21 @@ export function ParticleTextEffect({
       });
     }
 
-    // Auto-advance words
+    // Word cycling logic - only advance if we haven't completed the cycle
     frameCountRef.current++;
-    const wordChangeInterval = isMobile ? 180 : 240; // Faster word changes on mobile
-    if (frameCountRef.current % wordChangeInterval === 0) {
-      wordIndexRef.current = (wordIndexRef.current + 1) % words.length;
-      nextWord(words[wordIndexRef.current], canvas);
+    
+    if (frameCountRef.current % wordChangeInterval === 0 && frameCountRef.current > 0) {
+      // Only advance to next word if we haven't shown all words yet
+      if (!shouldLoop && wordIndexRef.current < words.length - 1) {
+        // Move to next word in sequence
+        wordIndexRef.current++;
+        nextWord(words[wordIndexRef.current], canvas);
+      } else if (shouldLoop) {
+        // Original looping behavior for other use cases
+        wordIndexRef.current = (wordIndexRef.current + 1) % words.length;
+        nextWord(words[wordIndexRef.current], canvas);
+      }
+      // If shouldLoop is false and we've shown all words, stop advancing
     }
 
     animationRef.current = requestAnimationFrame(animate);
@@ -535,7 +551,7 @@ export function ParticleTextEffect({
       canvas.removeEventListener('contextmenu', handleContextMenu);
       window.removeEventListener('resize', handleResize);
     };
-  }, [words]);
+  }, [words, wordDuration, shouldLoop]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-black">

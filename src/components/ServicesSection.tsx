@@ -34,7 +34,7 @@ const services: Service[] = [
     metric: '100+',
     title: 'Enterprise Deployments',
     description:
-      'From startups to Fortune 500 life sciences leaders trust cIV for mission-critical validation.',
+      'From startups to Fortune 500 life science leaders trust cIV for mission-critical validation.',
   },
   {
     id: 4,

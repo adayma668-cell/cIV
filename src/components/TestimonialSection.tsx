@@ -186,11 +186,21 @@ const TestimonialSection: React.FC = () => {
           <div className="bg-white/60 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-purple-100/50 transition-all duration-500 ease-in-out">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6 h-full">
               {/* Left Side - Testimonial Card */}
-              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between h-[450px] sm:h-[500px] lg:h-[550px] transition-all duration-500 ease-in-out">
+              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between h-[500px] sm:h-[550px] lg:h-[600px] overflow-hidden"
+                   style={{
+                     willChange: 'transform, opacity',
+                     backfaceVisibility: 'hidden',
+                     transform: 'translate3d(0, 0, 0)'
+                   }}>
                 {/* 5 Stars */}
                 <div
                   key={`${currentCompany.id}-stars`}
-                  className="flex gap-1 mb-6 transition-opacity duration-300"
+                  className="flex gap-1 mb-6"
+                  style={{
+                    transform: 'translate3d(0, 0, 0)',
+                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity'
+                  }}
                 >
                   {[1, 2, 3, 4, 5].map(star => (
                     <svg
@@ -203,22 +213,32 @@ const TestimonialSection: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Testimonial Text - Fixed height with scroll */}
+                {/* Testimonial Text - Increased height with scroll */}
                 <div
                   key={`${currentCompany.id}-content`}
-                  className="flex-1 transition-opacity duration-300"
+                  className="flex-1"
+                  style={{
+                    transform: 'translate3d(0, 0, 0)',
+                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity, transform'
+                  }}
                 >
-                  <div className="h-[200px] sm:h-[250px] lg:h-[280px] overflow-y-auto pr-2 scroll-smooth">
+                  <div className="h-[320px] sm:h-[340px] lg:h-[360px] overflow-y-auto pr-2 scroll-smooth">
                     <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
                       {currentCompany.testimonial}
                     </p>
                   </div>
                 </div>
 
-                {/* Author Info */}
+                {/* Author Info - Increased margin for better spacing */}
                 <div
                   key={`${currentCompany.id}-author`}
-                  className="flex items-center gap-4 mt-6 transition-opacity duration-300"
+                  className="flex items-center gap-4 mt-8"
+                  style={{
+                    transform: 'translate3d(0, 0, 0)',
+                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity, transform'
+                  }}
                 >
                   <Image
                     src={currentCompany.author.image}
@@ -226,6 +246,10 @@ const TestimonialSection: React.FC = () => {
                     width={48}
                     height={48}
                     className="w-12 h-12 rounded-full object-cover"
+                    style={{
+                      transform: 'translate3d(0, 0, 0)',
+                      backfaceVisibility: 'hidden'
+                    }}
                   />
                   <div>
                     <h4 className="font-semibold text-gray-900">
@@ -250,20 +274,35 @@ const TestimonialSection: React.FC = () => {
               </div>
 
               {/* Right Side - Achievements Card */}
-              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center h-[450px] sm:h-[500px] lg:h-[550px] mt-4 lg:mt-0 transition-all duration-500 ease-in-out">
+              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center h-[500px] sm:h-[550px] lg:h-[600px] mt-4 lg:mt-0 overflow-hidden"
+                   style={{
+                     willChange: 'transform, opacity',
+                     backfaceVisibility: 'hidden',
+                     transform: 'translate3d(0, 0, 0)'
+                   }}>
                 <div
                   key={`${currentCompany.id}-achievements`}
-                  className="space-y-3 sm:space-y-4 transition-opacity duration-300"
+                  className="space-y-3 sm:space-y-4"
+                  style={{
+                    transform: 'translate3d(0, 0, 0)',
+                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity, transform'
+                  }}
                 >
                   <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 text-center">
                     Key Achievements
                   </h3>
-                  <div className="space-y-3 sm:space-y-4 max-h-[300px] sm:max-h-[350px] lg:max-h-[380px] overflow-y-auto pr-2 scroll-smooth">
+                  <div className="space-y-3 sm:space-y-4 max-h-[350px] sm:max-h-[400px] lg:max-h-[430px] overflow-y-auto pr-2 scroll-smooth">
                     {currentCompany.stats.achievements.map(
                       (achievement, index) => (
                         <div
                           key={`${currentCompany.id}-achievement-${index}`}
-                          className="flex items-start gap-3 transition-opacity duration-300"
+                          className="flex items-start gap-3"
+                          style={{
+                            transform: 'translate3d(0, 0, 0)',
+                            transition: `opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 100}ms, transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 100}ms`,
+                            willChange: 'opacity, transform'
+                          }}
                         >
                           <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
                           <p className="text-gray-700 text-sm sm:text-base leading-relaxed">

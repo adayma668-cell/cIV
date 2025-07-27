@@ -26,11 +26,16 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
   const [showSkip, setShowSkip] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
 
-  // Animation timing based on settings
-  const duration = data?.animationSettings?.duration || 12; // Extended timing for particle effect
-
   // Custom words for cIV branding
   const civWords = ['cIV', 'CONTINUOUS', 'INTELLIGENT', 'VALIDATION'];
+  
+  // Calculate duration based on number of words (2.5 seconds per word + 2 seconds buffer)
+  const wordDuration = 2.5; // seconds per word
+  const bufferTime = 2; // extra seconds for final word display
+  const totalDuration = civWords.length * wordDuration + bufferTime;
+  
+  // Use calculated duration or fallback to data setting
+  const duration = data?.animationSettings?.duration || totalDuration;
 
   useEffect(() => {
     // Show skip button after 2 seconds
@@ -111,7 +116,11 @@ export default function SplashScreen({ data, onComplete }: SplashScreenProps) {
 
         {/* Particle Text Effect */}
         <div className="relative w-full h-full">
-          <ParticleTextEffect words={civWords} />
+          <ParticleTextEffect 
+            words={civWords} 
+            wordDuration={wordDuration}
+            shouldLoop={false}
+          />
         </div>
       </div>
     </>
