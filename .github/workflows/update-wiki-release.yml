@@ -1,0 +1,194 @@
+name: Update Wiki with Release Information
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  update-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout wiki repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Extract release information
+        id: release_info
+        run: |
+          # Get release information
+          RELEASE_VERSION="${{ github.event.release.tag_name }}"
+          RELEASE_NAME="${{ github.event.release.name }}"
+          RELEASE_BODY="${{ github.event.release.body }}"
+          RELEASE_DATE=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          RELEASE_URL="${{ github.event.release.html_url }}"
+
+          # Clean version (remove 'v' prefix if present)
+          CLEAN_VERSION=$(echo "$RELEASE_VERSION" | sed 's/^v//')
+
+          # Determine release type based on version
+          if [[ "$CLEAN_VERSION" =~ ^[0-9]+\.0\.0$ ]]; then
+            RELEASE_TYPE="🚀 Major Release"
+            RELEASE_COLOR="🔴"
+          elif [[ "$CLEAN_VERSION" =~ ^[0-9]+\.[0-9]+\.0$ ]]; then
+            RELEASE_TYPE="✨ Minor Release"
+            RELEASE_COLOR="🟡"
+          else
+            RELEASE_TYPE="🔧 Patch Release"
+            RELEASE_COLOR="🟢"
+          fi
+
+          echo "version=$CLEAN_VERSION" >> $GITHUB_OUTPUT
+          echo "name=$RELEASE_NAME" >> $GITHUB_OUTPUT
+          echo "date=$RELEASE_DATE" >> $GITHUB_OUTPUT
+          echo "url=$RELEASE_URL" >> $GITHUB_OUTPUT
+          echo "type=$RELEASE_TYPE" >> $GITHUB_OUTPUT
+          echo "color=$RELEASE_COLOR" >> $GITHUB_OUTPUT
+
+          # Save release body to file for processing
+          echo "$RELEASE_BODY" > release_body.md
+
+      - name: Format release entry
+        id: format_entry
+        run: |
+          # Create formatted release entry
+          cat > release_entry.md << EOF
+          ## ${{ steps.release_info.outputs.color }} Version ${{ steps.release_info.outputs.version }}
+
+          **${{ steps.release_info.outputs.type }}** • Released on ${{ steps.release_info.outputs.date }}
+
+          **🔗 Links:**
+          - [GitHub Release](${{ steps.release_info.outputs.url }})
+          - [View Deployment](https://civ.app) *(if deployed)*
+          - [Vercel Dashboard](https://vercel.com/dashboard)
+
+          ### 📋 Changes in this Release
+
+          $(cat release_body.md)
+
+          ---
+
+          EOF
+
+          echo "Entry formatted successfully"
+
+      - name: Update wiki release history
+        run: |
+          cd wiki
+
+          # Check if Release-History.md exists
+          if [ ! -f "Release-History.md" ]; then
+            echo "Release-History.md not found in wiki"
+            exit 1
+          fi
+
+          # Create backup
+          cp Release-History.md Release-History.md.backup
+
+          # Find the insertion point
+          if grep -q "<!-- RELEASE_HISTORY_START -->" Release-History.md; then
+            # Split the file at the insertion point
+            sed '/<!-- RELEASE_HISTORY_START -->/q' Release-History.md > temp_start.md
+            sed -n '/<!-- RELEASE_HISTORY_END -->/,$p' Release-History.md > temp_end.md
+            
+            # Combine: start + new entry + end
+            cat temp_start.md > Release-History.md
+            echo "" >> Release-History.md
+            cat ../release_entry.md >> Release-History.md
+            echo "" >> Release-History.md
+            cat temp_end.md >> Release-History.md
+            
+            # Clean up temp files
+            rm temp_start.md temp_end.md
+            
+            echo "Successfully updated Release-History.md"
+          else
+            echo "Release history markers not found"
+            exit 1
+          fi
+
+      - name: Update current version information
+        run: |
+          cd wiki
+
+          # Update the current version section
+          sed -i "s|**Latest Release:** \[Check GitHub Releases\].*|**Latest Release:** [v${{ steps.release_info.outputs.version }}](${{ steps.release_info.outputs.url }}) • ${{ steps.release_info.outputs.date }}|" Release-History.md
+
+          echo "Updated current version information"
+
+      - name: Commit and push wiki changes
+        run: |
+          cd wiki
+
+          # Configure git
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action (Release Bot)"
+
+          # Add and commit changes
+          git add Release-History.md
+
+          # Check if there are changes to commit
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "docs: update release history for v${{ steps.release_info.outputs.version }}
+
+            Automated update from release workflow:
+            - Added release v${{ steps.release_info.outputs.version }}
+            - Updated current version information
+            - Generated from: ${{ steps.release_info.outputs.url }}"
+            
+            git push
+            echo "Successfully pushed wiki changes"
+          fi
+
+      - name: Create deployment status comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const releaseVersion = '${{ steps.release_info.outputs.version }}';
+            const releaseUrl = '${{ steps.release_info.outputs.url }}';
+
+            const comment = `🎉 **Release v${releaseVersion} Documentation Updated**
+
+            The cIV wiki has been automatically updated with the new release information:
+
+            📚 **Updated Pages:**
+            - [Release History](https://github.com/${{ github.repository }}/wiki/Release-History)
+            - [Release Management Guide](https://github.com/${{ github.repository }}/wiki/Release-Management)
+
+            🚀 **Next Steps:**
+            - Vercel deployment should be live within 2-5 minutes
+            - Monitor deployment status in [Vercel Dashboard](https://vercel.com/dashboard)
+            - Check the live site: [civ.app](https://civ.app)
+
+            🔗 **Links:**
+            - [View Release](${releaseUrl})
+            - [View Changes](${releaseUrl}#changelog)
+            - [All Releases](https://github.com/${{ github.repository }}/releases)`;
+
+            github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: context.sha,
+              body: comment
+            });
+
+      - name: Cleanup
+        run: |
+          rm -f release_body.md release_entry.md
+          echo "Cleanup completed"
