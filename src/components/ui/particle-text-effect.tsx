@@ -283,7 +283,7 @@ export function ParticleTextEffect({
     // Generate new color - ensure each word gets a different vibrant color
     const newColor = {
       r: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors
-      g: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors  
+      g: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors
       b: Math.floor(Math.random() * 156) + 100, // 100-255 for vibrant colors
     };
 
@@ -437,8 +437,11 @@ export function ParticleTextEffect({
 
     // Word cycling logic - only advance if we haven't completed the cycle
     frameCountRef.current++;
-    
-    if (frameCountRef.current % wordChangeInterval === 0 && frameCountRef.current > 0) {
+
+    if (
+      frameCountRef.current % wordChangeInterval === 0 &&
+      frameCountRef.current > 0
+    ) {
       // Only advance to next word if we haven't shown all words yet
       if (!shouldLoop && wordIndexRef.current < words.length - 1) {
         // Move to next word in sequence

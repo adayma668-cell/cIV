@@ -543,7 +543,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 <div className="pt-4 border-t border-gray-100">
                   <button
                     onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
-                    className="w-full flex items-center justify-between text-gray-500 font-semibold text-sm uppercase tracking-wide px-2 py-3 hover:bg-gray-50 rounded-lg transition-colors duration-200"
+                    className="w-full flex items-center justify-between text-gray-500 font-semibold text-sm tracking-wide px-2 py-3 hover:bg-gray-50 rounded-lg transition-colors duration-200"
                   >
                     Resources
                     {mobileResourcesOpen ? (
@@ -595,7 +595,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 <div className="pt-4 border-t border-gray-100">
                   <button
                     onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
-                    className="w-full flex items-center justify-between text-gray-500 font-semibold text-sm uppercase tracking-wide px-2 py-3 hover:bg-gray-50 rounded-lg transition-colors duration-200"
+                    className="w-full flex items-center justify-between text-gray-500 font-semibold text-sm tracking-wide px-2 py-3 hover:bg-gray-50 rounded-lg transition-colors duration-200"
                   >
                     More
                     {mobileMoreOpen ? (
