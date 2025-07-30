@@ -186,20 +186,23 @@ const TestimonialSection: React.FC = () => {
           <div className="bg-white/60 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-purple-100/50 transition-all duration-500 ease-in-out">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6 h-full">
               {/* Left Side - Testimonial Card */}
-              <div className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between h-[500px] sm:h-[550px] lg:h-[600px] overflow-hidden"
-                   style={{
-                     willChange: 'transform, opacity',
-                     backfaceVisibility: 'hidden',
-                     transform: 'translate3d(0, 0, 0)'
-                   }}>
+              <div
+                className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 lg:p-8 relative flex flex-col justify-between h-[500px] sm:h-[550px] lg:h-[600px] overflow-hidden"
+                style={{
+                  willChange: 'transform, opacity',
+                  backfaceVisibility: 'hidden',
+                  transform: 'translate3d(0, 0, 0)',
+                }}
+              >
                 {/* 5 Stars */}
                 <div
                   key={`${currentCompany.id}-stars`}
                   className="flex gap-1 mb-6"
                   style={{
                     transform: 'translate3d(0, 0, 0)',
-                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    willChange: 'opacity'
+                    transition:
+                      'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity',
                   }}
                 >
                   {[1, 2, 3, 4, 5].map(star => (
@@ -219,8 +222,9 @@ const TestimonialSection: React.FC = () => {
                   className="flex-1"
                   style={{
                     transform: 'translate3d(0, 0, 0)',
-                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    willChange: 'opacity, transform'
+                    transition:
+                      'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity, transform',
                   }}
                 >
                   <div className="h-[320px] sm:h-[340px] lg:h-[360px] overflow-y-auto pr-2 scroll-smooth">
@@ -236,8 +240,9 @@ const TestimonialSection: React.FC = () => {
                   className="flex items-center gap-4 mt-8"
                   style={{
                     transform: 'translate3d(0, 0, 0)',
-                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    willChange: 'opacity, transform'
+                    transition:
+                      'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity, transform',
                   }}
                 >
                   <Image
@@ -248,7 +253,7 @@ const TestimonialSection: React.FC = () => {
                     className="w-12 h-12 rounded-full object-cover"
                     style={{
                       transform: 'translate3d(0, 0, 0)',
-                      backfaceVisibility: 'hidden'
+                      backfaceVisibility: 'hidden',
                     }}
                   />
                   <div>
@@ -274,19 +279,22 @@ const TestimonialSection: React.FC = () => {
               </div>
 
               {/* Right Side - Achievements Card */}
-              <div className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center h-[500px] sm:h-[550px] lg:h-[600px] mt-4 lg:mt-0 overflow-hidden"
-                   style={{
-                     willChange: 'transform, opacity',
-                     backfaceVisibility: 'hidden',
-                     transform: 'translate3d(0, 0, 0)'
-                   }}>
+              <div
+                className="col-span-1 lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 sm:p-6 flex flex-col justify-center h-[500px] sm:h-[550px] lg:h-[600px] mt-4 lg:mt-0 overflow-hidden"
+                style={{
+                  willChange: 'transform, opacity',
+                  backfaceVisibility: 'hidden',
+                  transform: 'translate3d(0, 0, 0)',
+                }}
+              >
                 <div
                   key={`${currentCompany.id}-achievements`}
                   className="space-y-3 sm:space-y-4"
                   style={{
                     transform: 'translate3d(0, 0, 0)',
-                    transition: 'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    willChange: 'opacity, transform'
+                    transition:
+                      'opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    willChange: 'opacity, transform',
                   }}
                 >
                   <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 text-center">
@@ -301,7 +309,7 @@ const TestimonialSection: React.FC = () => {
                           style={{
                             transform: 'translate3d(0, 0, 0)',
                             transition: `opacity 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 100}ms, transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 100}ms`,
-                            willChange: 'opacity, transform'
+                            willChange: 'opacity, transform',
                           }}
                         >
                           <div className="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
