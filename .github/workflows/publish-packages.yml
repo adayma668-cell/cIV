@@ -29,6 +29,11 @@ on:
           - major
           - prerelease
 
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
 env:
   NODE_VERSION: '18'
   REGISTRY_URL: 'https://npm.pkg.github.com'
@@ -183,9 +188,14 @@ jobs:
           fi
 
           echo "🚀 Publishing ${{ env.SCOPE }}/civ-${{ matrix.package }}@${{ env.NEW_VERSION }}"
-          npm publish --access restricted
+          
+          # Try publishing with public access for GitHub Package Registry
+          if ! npm publish --access public; then
+            echo "⚠️ Public access failed, trying restricted access..."
+            npm publish --access restricted
+          fi
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: 📝 Create Git tag
         if: steps.check-package.outputs.exists == 'true' && env.NEW_VERSION != ''

@@ -2,7 +2,9 @@ import * as React from 'react';
 
 import { cn } from '../utils/cn';
 
-export interface CardProps extends React.ComponentProps<'div'> {}
+export interface CardProps extends React.ComponentProps<'div'> {
+  className?: string;
+}
 
 function Card({ className, ...props }: CardProps) {
   return (
