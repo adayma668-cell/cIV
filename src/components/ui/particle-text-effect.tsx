@@ -554,7 +554,7 @@ export function ParticleTextEffect({
       canvas.removeEventListener('contextmenu', handleContextMenu);
       window.removeEventListener('resize', handleResize);
     };
-  }, [words, wordDuration, shouldLoop]);
+  }, [words, wordDuration, shouldLoop]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-black">

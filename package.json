@@ -11,7 +11,20 @@
     "lint:fix": "next lint --fix",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:packages": "npm run build:ui && npm run build:hooks && npm run build:utils && npm run build:config",
+    "build:ui": "cd packages/ui && npm run build",
+    "build:hooks": "cd packages/hooks && npm run build",
+    "build:utils": "cd packages/utils && npm run build",
+    "build:config": "cd packages/config && npm run build",
+    "test:packages": "npm run test:ui && npm run test:hooks && npm run test:utils && npm run test:config",
+    "test:ui": "cd packages/ui && npm test --if-present",
+    "test:hooks": "cd packages/hooks && npm test --if-present",
+    "test:utils": "cd packages/utils && npm test --if-present",
+    "test:config": "cd packages/config && npm test --if-present",
+    "setup:packages": "./scripts/setup-packages.sh",
+    "clean:packages": "rm -rf packages/*/dist packages/*/node_modules",
+    "link:packages": "cd packages/ui && npm link && cd ../hooks && npm link && cd ../utils && npm link && cd ../config && npm link && cd ../.."
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
@@ -49,9 +62,13 @@
     "prettier": "^3.6.2",
     "semantic-release": "^24.2.3",
     "tailwindcss": "^4",
+    "tsup": "^8.0.0",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5"
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "release": {
     "branches": [
       "main"

@@ -125,6 +125,28 @@ storybook-static
 # Sentry Config File
 .env.sentry-build-plugin
 
+# Package build outputs
+packages/*/dist/
+packages/*/build/
+packages/*/node_modules/
+packages/*/.turbo/
+packages/*/*.tsbuildinfo
+
+# Package-specific files
+packages/*/.eslintcache
+packages/*/.stylelintcache
+packages/*/coverage/
+packages/*/lib/
+packages/*/es/
+packages/*/umd/
+
+# Lerna
+lerna-debug.log*
+
+# Rush
+common/temp/
+common/deploy/
+
 # Doppler CLI
 .doppler.yaml
 

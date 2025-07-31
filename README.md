@@ -32,30 +32,28 @@ A comprehensive single-page application showcasing the cIV platform through:
 
 ### **Production Integrations**
 
-- **[Sanity CMS](https://www.sanity.io/)** - Headless content management ✅
-- **[GROQ](https://www.sanity.io/docs/groq)** - Graph-Relational Object Queries ✅
 - **[GitHub Actions](https://github.com/features/actions)** - CI/CD pipeline ✅
 - **[Vercel](https://vercel.com/)** - Production deployment ✅
 
 ## 🚧 Current Status
 
-| Feature                    | Status      | Notes                                  |
-| -------------------------- | ----------- | -------------------------------------- |
-| **Next.js Setup**          | ✅ Complete | App Router, TypeScript, ESLint         |
-| **Tailwind CSS**           | ✅ Complete | v4 configured with custom brand colors |
-| **Responsive Design**      | ✅ Complete | Full mobile-first responsive design    |
-| **Component Library**      | ✅ Complete | Custom components with brand styling   |
-| **Git Repository**         | ✅ Complete | Branch protection, CI/CD workflows     |
-| **GitHub Actions CI/CD**   | ✅ Complete | Quality checks, build workflows        |
-| **Sentry Integration**     | ✅ Complete | Error tracking configured              |
-| **Sanity CMS Integration** | ✅ Complete | Content management with real data      |
-| **Landing Page**           | ✅ Complete | Full-featured responsive landing page  |
-| **Blog Section**           | ✅ Complete | Blog showcase with local images        |
-| **Brand Integration**      | ✅ Complete | #06C285 primary color, consistent UX   |
-| **Hero Section**           | ✅ Complete | Custom hero image and CTAs             |
-| **Testimonials**           | ✅ Complete | Client logos and achievement metrics   |
-| **Mobile Optimization**    | ✅ Complete | Touch-friendly, mobile-first design    |
-| **Production Deployment**  | ✅ Ready    | All branches synced, ready for deploy  |
+| Feature                       | Status      | Notes                                  |
+| ----------------------------- | ----------- | -------------------------------------- |
+| **Next.js Setup**             | ✅ Complete | App Router, TypeScript, ESLint         |
+| **Tailwind CSS**              | ✅ Complete | v4 configured with custom brand colors |
+| **Responsive Design**         | ✅ Complete | Full mobile-first responsive design    |
+| **Component Library**         | ✅ Complete | Custom components with brand styling   |
+| **Git Repository**            | ✅ Complete | Branch protection, CI/CD workflows     |
+| **GitHub Actions CI/CD**      | ✅ Complete | Quality checks, build workflows        |
+| **Sentry Integration**        | ✅ Complete | Error tracking configured              |
+| **Static Content Management** | ✅ Complete | Local content with optimized delivery  |
+| **Landing Page**              | ✅ Complete | Full-featured responsive landing page  |
+| **Blog Section**              | ✅ Complete | Blog showcase with local images        |
+| **Brand Integration**         | ✅ Complete | #06C285 primary color, consistent UX   |
+| **Hero Section**              | ✅ Complete | Custom hero image and CTAs             |
+| **Testimonials**              | ✅ Complete | Client logos and achievement metrics   |
+| **Mobile Optimization**       | ✅ Complete | Touch-friendly, mobile-first design    |
+| **Production Deployment**     | ✅ Ready    | All branches synced, ready for deploy  |
 
 ## 🎨 Design System
 
@@ -122,8 +120,7 @@ npm run build
 To verify everything is working correctly:
 
 1. **Development Server**: `http://localhost:3000`
-2. **Sanity Studio**: `http://localhost:3000/studio`
-3. **API Test**: `http://localhost:3000/api/test-sanity`
+2. **API Health Check**: `http://localhost:3000/api/health`
 
 The website includes:
 
