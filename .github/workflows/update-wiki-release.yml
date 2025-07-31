@@ -21,6 +21,7 @@ jobs:
           repository: ${{ github.repository }}.wiki
           path: wiki
           token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -135,8 +136,8 @@ jobs:
           cd wiki
 
           # Configure git
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action (Release Bot)"
+          git config --local user.email "Abhishek.kumar@continuousvalidation.com"
+          git config --local user.name "Release Bot (GitHub Actions)"
 
           # Add and commit changes
           git add Release-History.md
