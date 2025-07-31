@@ -63,30 +63,34 @@ jobs:
 
       - name: 🔍 Detect unoptimized images
         id: detect
+        shell: bash
         run: |
+          set -euo pipefail  # Better error handling
           echo "🔍 Scanning for unoptimized images..."
 
-          # Create arrays to store image paths
-          declare -a IMAGES_TO_OPTIMIZE=()
-          declare -a LARGE_IMAGES=()
+          # Create temporary files to store image paths (more reliable than arrays)
+          IMAGES_FILE=$(mktemp)
+          LARGE_IMAGES_FILE=$(mktemp)
 
           # Function to check if image needs optimization
           check_image() {
             local file="$1"
-            local size_kb=$(du -k "$file" | cut -f1)
-            
+            local size_kb
+            size_kb=$(du -k "$file" | cut -f1)
+
             # Skip if image is too small (likely already optimized or icon)
             if [ "$size_kb" -lt "$MIN_SIZE_KB" ]; then
               return 1
             fi
-            
+
             # Check if image has optimization metadata or is suspiciously large
             local needs_optimization=false
-            
+
             case "${file,,}" in
               *.jpg|*.jpeg)
                 # Check JPEG quality and size
-                local quality=$(identify -format "%Q" "$file" 2>/dev/null || echo "100")
+                local quality
+                quality=$(identify -format "%Q" "$file" 2>/dev/null || echo "100")
                 if [ "$quality" -gt "90" ] || [ "$size_kb" -gt "500" ]; then
                   needs_optimization=true
                 fi
@@ -104,62 +108,85 @@ jobs:
                 fi
                 ;;
             esac
-            
+
             if [ "$needs_optimization" = true ]; then
-              IMAGES_TO_OPTIMIZE+=("$file")
+              echo "$file" >> "$IMAGES_FILE"
               if [ "$size_kb" -gt "1000" ]; then
-                LARGE_IMAGES+=("$file")
+                echo "$file" >> "$LARGE_IMAGES_FILE"
               fi
               echo "📸 Found unoptimized: $file (${size_kb}KB)"
               return 0
             fi
-            
+
             return 1
           }
 
           # Scan for images
           total_found=0
+
+          # Use find with safer approach
           while IFS= read -r -d '' file; do
-            if check_image "$file"; then
-              ((total_found++))
+            if [ -f "$file" ]; then
+              if check_image "$file" 2>/dev/null; then
+                ((total_found++)) || true
+              fi
             fi
-          done < <(find public/ src/ -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -print0 2>/dev/null)
+          done < <(find public/ src/ -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -print0 2>/dev/null || true)
 
           # Force optimization if requested
-          if [ "${{ github.event.inputs.force_optimization }}" = "true" ]; then
+          force_opt="${{ github.event.inputs.force_optimization || 'false' }}"
+          if [ "$force_opt" = "true" ]; then
             echo "🔄 Force optimization requested - adding all images"
             while IFS= read -r -d '' file; do
-              local size_kb=$(du -k "$file" | cut -f1)
-              if [ "$size_kb" -ge "$MIN_SIZE_KB" ]; then
-                IMAGES_TO_OPTIMIZE+=("$file")
-                ((total_found++))
+              if [ -f "$file" ]; then
+                local size_kb
+                size_kb=$(du -k "$file" | cut -f1)
+                if [ "$size_kb" -ge "$MIN_SIZE_KB" ]; then
+                  echo "$file" >> "$IMAGES_FILE"
+                  ((total_found++)) || true
+                fi
               fi
-            done < <(find public/ src/ -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -print0 2>/dev/null)
+            done < <(find public/ src/ -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -print0 2>/dev/null || true)
+          fi
+
+          # Count large images
+          large_count=0
+          if [ -f "$LARGE_IMAGES_FILE" ]; then
+            large_count=$(wc -l < "$LARGE_IMAGES_FILE" 2>/dev/null || echo "0")
           fi
 
           echo "📊 Summary:"
           echo "  - Total images found for optimization: $total_found"
-          echo "  - Large images (>1MB): ${#LARGE_IMAGES[@]}"
+          echo "  - Large images (>1MB): $large_count"
 
           # Set outputs
           if [ "$total_found" -gt 0 ]; then
-            echo "has_images=true" >> $GITHUB_OUTPUT
-            echo "image_count=$total_found" >> $GITHUB_OUTPUT
-            
-            # Save image list for next step
-            printf '%s\n' "${IMAGES_TO_OPTIMIZE[@]}" > images_to_optimize.txt
-            printf '%s\n' "${LARGE_IMAGES[@]}" > large_images.txt
-            
+            echo "has_images=true" >> "$GITHUB_OUTPUT"
+            echo "image_count=$total_found" >> "$GITHUB_OUTPUT"
+
+            # Copy temp files to expected locations
+            cp "$IMAGES_FILE" images_to_optimize.txt
+            cp "$LARGE_IMAGES_FILE" large_images.txt
+
             echo "✅ Found $total_found images that need optimization"
           else
-            echo "has_images=false" >> $GITHUB_OUTPUT
-            echo "image_count=0" >> $GITHUB_OUTPUT
+            echo "has_images=false" >> "$GITHUB_OUTPUT"
+            echo "image_count=0" >> "$GITHUB_OUTPUT"
             echo "✅ No images need optimization - all images are already optimized!"
+            
+            # Create empty files for consistency
+            touch images_to_optimize.txt
+            touch large_images.txt
           fi
+
+          # Cleanup temp files
+          rm -f "$IMAGES_FILE" "$LARGE_IMAGES_FILE"
 
       - name: 🖼️ Optimize images
         if: steps.detect.outputs.has_images == 'true'
+        shell: bash
         run: |
+          set -euo pipefail
           echo "🚀 Starting image optimization..."
 
           # Create backup directory
@@ -174,62 +201,80 @@ jobs:
           optimize_image() {
             local file="$1"
             local backup_file=".image_backups/$(basename "$file")"
-            
+
             # Create backup
             cp "$file" "$backup_file"
-            
+
             # Get original size
-            local original_size=$(stat -f%z "$file" 2>/dev/null || stat -c%s "$file")
+            local original_size
+            original_size=$(stat -c%s "$file" 2>/dev/null || stat -f%z "$file" 2>/dev/null || echo "0")
             total_original_size=$((total_original_size + original_size))
-            
+
             echo "🔧 Optimizing: $file"
-            
+
             case "${file,,}" in
               *.jpg|*.jpeg)
                 # Optimize JPEG with high quality
-                jpegoptim --max=$JPEG_QUALITY --strip-all --preserve --quiet "$file"
+                if jpegoptim --max=$JPEG_QUALITY --strip-all --preserve --quiet "$file"; then
+                  echo "  ✅ JPEG optimized"
+                else
+                  echo "  ⚠️ JPEG optimization failed, keeping original"
+                fi
                 ;;
               *.png)
                 # Optimize PNG with high quality
                 # First try pngquant for better compression
                 if pngquant --quality=85-95 --ext .png --force "$file" 2>/dev/null; then
                   echo "  ✅ PNG optimized with pngquant"
-                else
-                  # Fallback to optipng
-                  optipng -o2 -quiet "$file"
+                elif optipng -o2 -quiet "$file" 2>/dev/null; then
                   echo "  ✅ PNG optimized with optipng"
+                else
+                  echo "  ⚠️ PNG optimization failed, keeping original"
                 fi
                 ;;
               *.webp)
                 # Re-optimize WebP if it's large
                 local temp_file="${file}.tmp"
-                cwebp -q $WEBP_QUALITY -m 6 "$file" -o "$temp_file" && mv "$temp_file" "$file"
-                echo "  ✅ WebP re-optimized"
+                if cwebp -q $WEBP_QUALITY -m 6 "$file" -o "$temp_file" 2>/dev/null && mv "$temp_file" "$file"; then
+                  echo "  ✅ WebP re-optimized"
+                else
+                  echo "  ⚠️ WebP optimization failed, keeping original"
+                  rm -f "$temp_file"
+                fi
                 ;;
             esac
-            
+
             # Get new size
-            local new_size=$(stat -f%z "$file" 2>/dev/null || stat -c%s "$file")
+            local new_size
+            new_size=$(stat -c%s "$file" 2>/dev/null || stat -f%z "$file" 2>/dev/null || echo "$original_size")
             total_optimized_size=$((total_optimized_size + new_size))
-            
+
             # Calculate savings
             local saved=$((original_size - new_size))
-            local percent_saved=$((saved * 100 / original_size))
             
-            if [ "$saved" -gt 0 ]; then
+            if [ "$saved" -gt 0 ] && [ "$original_size" -gt 0 ]; then
+              local percent_saved=$((saved * 100 / original_size))
               echo "  💾 Saved: ${saved} bytes (${percent_saved}%)"
-              ((optimized_count++))
+              ((optimized_count++)) || true
             else
-              echo "  ℹ️  No size reduction (already optimal)"
+              echo "  ℹ️ No size reduction (already optimal)"
               # Restore original if no improvement
-              mv "$backup_file" "$file"
+              if [ -f "$backup_file" ]; then
+                mv "$backup_file" "$file"
+              fi
             fi
           }
+
+          # Check if we have images to optimize
+          if [ ! -f "images_to_optimize.txt" ] || [ ! -s "images_to_optimize.txt" ]; then
+            echo "⚠️ No images to optimize"
+            exit 0
+          fi
 
           # Optimize each image
           while IFS= read -r file; do
             if [ -n "$file" ] && [ -f "$file" ]; then
-              optimize_image "$file"
+              optimize_image "$file" || echo "⚠️ Failed to optimize $file"
             fi
           done < images_to_optimize.txt
 
@@ -243,20 +288,22 @@ jobs:
 
           echo ""
           echo "📊 Optimization Results:"
-          echo "  - Images processed: $(wc -l < images_to_optimize.txt)"
+          echo "  - Images processed: $(wc -l < images_to_optimize.txt 2>/dev/null || echo "0")"
           echo "  - Images optimized: $optimized_count"
           echo "  - Original total size: $total_original_size bytes"
           echo "  - Optimized total size: $total_optimized_size bytes"
           echo "  - Total saved: $total_saved bytes (${percent_saved}%)"
 
           # Save results for commit message
-          echo "optimized_count=$optimized_count" >> $GITHUB_OUTPUT
-          echo "total_saved=$total_saved" >> $GITHUB_OUTPUT
-          echo "percent_saved=$percent_saved" >> $GITHUB_OUTPUT
+          echo "optimized_count=$optimized_count" >> "$GITHUB_OUTPUT"
+          echo "total_saved=$total_saved" >> "$GITHUB_OUTPUT"
+          echo "percent_saved=$percent_saved" >> "$GITHUB_OUTPUT"
 
       - name: 🔍 Verify optimization quality
         if: steps.detect.outputs.has_images == 'true'
+        shell: bash
         run: |
+          set -euo pipefail
           echo "🔍 Verifying image quality after optimization..."
 
           # Check if any images became corrupted
@@ -302,7 +349,9 @@ jobs:
 
       - name: 📝 Commit optimized images
         if: steps.detect.outputs.has_images == 'true'
+        shell: bash
         run: |
+          set -euo pipefail
           # Configure git
           git config --local user.email "Abhishek.kumar@continuousvalidation.com"
           git config --local user.name "Image Optimization Bot"
