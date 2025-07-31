@@ -2,7 +2,7 @@ name: 🖼️ Optimize Images
 
 on:
   push:
-    branches: [development] # Only run on development branch
+    branches: [development, main] # Only run on development branch
     paths:
       - 'public/**/*.png'
       - 'public/**/*.jpg'
