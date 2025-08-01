@@ -183,7 +183,7 @@ jobs:
             exit 1
           fi
 
-      - name: 🔍 Check version conflicts
+      - name: 🔍 Check version conflicts and auto-increment
         if: steps.check-package.outputs.exists == 'true'
         id: version-conflict-check
         run: |
@@ -197,43 +197,76 @@ jobs:
           fi
 
           PACKAGE_NAME="${{ env.SCOPE }}/civ-${{ matrix.package }}"
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
+          ORIGINAL_VERSION=$(node -p "require('./package.json').version")
+          CURRENT_VERSION="$ORIGINAL_VERSION"
 
-          echo "🔍 Checking if $PACKAGE_NAME@$CURRENT_VERSION already exists in registry..."
+          echo "🔍 Starting version conflict resolution for $PACKAGE_NAME@$CURRENT_VERSION"
+          echo "📊 Registry: ${{ env.REGISTRY_URL }}"
 
-          # Check if current version exists in GitHub Packages
-          if npm view "$PACKAGE_NAME@$CURRENT_VERSION" --registry=${{ env.REGISTRY_URL }} > /dev/null 2>&1; then
-            echo "⚠️ Version $CURRENT_VERSION already exists in registry"
-            echo "needs-version-bump=true" >> $GITHUB_OUTPUT
-          else
-            echo "✅ Version $CURRENT_VERSION is available for publishing"
-            echo "needs-version-bump=false" >> $GITHUB_OUTPUT
+          # Configure npm to use authenticated registry for view commands
+          echo "🔐 Configuring npm authentication..."
+          npm config set "${{ env.SCOPE }}:registry" "${{ env.REGISTRY_URL }}"
+          npm config set "${{ env.REGISTRY_URL }}/:_authToken" "${NODE_AUTH_TOKEN}"
+
+          # Counter to prevent infinite loops
+          MAX_ATTEMPTS=10
+          ATTEMPT=1
+          VERSION_BUMPED=false
+
+          while [ $ATTEMPT -le $MAX_ATTEMPTS ]; do
+            echo ""
+            echo "🔍 Attempt $ATTEMPT: Checking if $PACKAGE_NAME@$CURRENT_VERSION exists..."
+            
+            # Check if current version exists in GitHub Packages
+            if npm view "$PACKAGE_NAME@$CURRENT_VERSION" version --registry=${{ env.REGISTRY_URL }} > /dev/null 2>&1; then
+              echo "⚠️ Version $CURRENT_VERSION already exists - auto-incrementing..."
+              
+              # Auto-increment patch version
+              npm version patch --no-git-tag-version --force
+              NEW_VERSION=$(node -p "require('./package.json').version")
+              CURRENT_VERSION="$NEW_VERSION"
+              VERSION_BUMPED=true
+              
+              echo "🔄 Version bumped to: $CURRENT_VERSION"
+              
+              ATTEMPT=$((ATTEMPT + 1))
+            else
+              echo "✅ Version $CURRENT_VERSION is available for publishing!"
+              break
+            fi
+          done
+
+          if [ $ATTEMPT -gt $MAX_ATTEMPTS ]; then
+            echo "❌ Maximum version bump attempts reached. Please check package versions manually."
+            exit 1
           fi
 
-          echo "current-version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
-          echo "skip=false" >> $GITHUB_OUTPUT
+          echo ""
+          echo "📋 Final Results:"
+          echo "   Original Version: $ORIGINAL_VERSION"
+          echo "   Final Version: $CURRENT_VERSION"
+          echo "   Version Bumped: $VERSION_BUMPED"
+          echo "   Attempts Used: $ATTEMPT"
 
-      - name: 🔢 Version bump
+          # Set outputs
+          echo "final-version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+          echo "version-bumped=$VERSION_BUMPED" >> $GITHUB_OUTPUT
+          echo "skip=false" >> $GITHUB_OUTPUT
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📋 Set final version
         if: steps.check-package.outputs.exists == 'true' && steps.version-conflict-check.outputs.skip == 'false'
         run: |
           cd packages/${{ matrix.package }}
 
-          # Determine version type
-          VERSION_TYPE="${{ github.event.inputs.version_type || 'patch' }}"
-          CURRENT_VERSION="${{ steps.version-conflict-check.outputs.current-version }}"
-          NEEDS_BUMP="${{ steps.version-conflict-check.outputs.needs-version-bump }}"
+          FINAL_VERSION="${{ steps.version-conflict-check.outputs.final-version }}"
+          VERSION_BUMPED="${{ steps.version-conflict-check.outputs.version-bumped }}"
 
-          if [ "$NEEDS_BUMP" = "true" ]; then
-            echo "🔄 Version conflict detected, bumping version..."
-            npm version $VERSION_TYPE --no-git-tag-version
-            NEW_VERSION=$(node -p "require('./package.json').version")
-            echo "📋 Version bumped from $CURRENT_VERSION to $NEW_VERSION"
-          else
-            echo "✅ Using current version: $CURRENT_VERSION"
-            NEW_VERSION="$CURRENT_VERSION"
-          fi
+          echo "📋 Using final version: $FINAL_VERSION"
+          echo "🔄 Version was automatically bumped: $VERSION_BUMPED"
 
-          echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_ENV
+          echo "NEW_VERSION=$FINAL_VERSION" >> $GITHUB_ENV
 
       - name: 📤 Publish to GitHub Packages
         if: steps.check-package.outputs.exists == 'true' && steps.version-conflict-check.outputs.skip == 'false'
@@ -252,12 +285,16 @@ jobs:
             fi
           fi
 
-          # Enhanced publishing with retry logic
+          # Publish with retry logic (version conflicts already resolved)
           RETRY_COUNT=0
           MAX_RETRIES=3
           PUBLISH_SUCCESS=false
 
+          echo "🚀 Publishing ${{ env.SCOPE }}/civ-${{ matrix.package }}@${{ env.NEW_VERSION }}"
+          echo "📋 Version conflicts have been resolved - proceeding with publication"
+
           while [ $RETRY_COUNT -lt $MAX_RETRIES ] && [ "$PUBLISH_SUCCESS" = "false" ]; do
+            echo ""
             echo "📤 Publish attempt $((RETRY_COUNT + 1)) of $MAX_RETRIES..."
             
             # Try public access first
@@ -274,18 +311,25 @@ jobs:
                 if [ $RETRY_COUNT -lt $MAX_RETRIES ]; then
                   echo "⚠️ Attempt $RETRY_COUNT failed, waiting 10 seconds before retry..."
                   sleep 10
+                else
+                  echo "❌ All retry attempts exhausted"
                 fi
               fi
             fi
           done
 
           if [ "$PUBLISH_SUCCESS" = "false" ]; then
+            echo ""
             echo "❌ Failed to publish ${{ matrix.package }} after $MAX_RETRIES attempts"
-            echo "🔍 Package info:"
+            echo "🔍 Final package info:"
             npm pack --dry-run || echo "Pack dry-run failed"
+            echo ""
+            echo "🔍 Registry configuration:"
+            npm config list
             exit 1
           fi
 
+          echo ""
           echo "🎉 Successfully published ${{ env.SCOPE }}/civ-${{ matrix.package }}@${{ env.NEW_VERSION }}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
