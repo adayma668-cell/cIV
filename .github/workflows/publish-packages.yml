@@ -57,7 +57,7 @@ jobs:
           scope: ${{ env.SCOPE }}
 
       - name: 📋 Cache dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -357,7 +357,7 @@ jobs:
           cat release-notes.md
 
       - name: 📤 Upload release notes
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: release-notes
           path: release-notes.md
