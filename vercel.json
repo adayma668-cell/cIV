@@ -5,7 +5,40 @@
       "has": [
         {
           "type": "host",
+          "value": "stagging.continuousvalidation.ai"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "stagging.continuousvalidation.ai"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "continuousenvironmentalmonitoring.ai"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousenvironmentalmonitoring.ai"
         }
       ],
       "destination": "https://continuousvalidation.ai",
@@ -17,6 +50,17 @@
         {
           "type": "host",
           "value": "continuousenvironmentalmonitoring.ai"
+        }
+      ],
+      "destination": "https://continuousintelligence.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousenvironmentalmonitoring.ai"
         }
       ],
       "destination": "https://continuousintelligence.ai/:path*",
