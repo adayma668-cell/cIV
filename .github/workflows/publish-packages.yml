@@ -388,9 +388,11 @@ jobs:
 
           # List published packages
           for package in packages/*/; do
-            if [ -f "$package/package.json" ]; then
-              PACKAGE_NAME=$(basename "$package")
-              VERSION=$(node -p "require('$package/package.json').version")
+            # Remove trailing slash from package path
+            package_path=${package%/}
+            if [ -f "$package_path/package.json" ]; then
+              PACKAGE_NAME=$(basename "$package_path")
+              VERSION=$(node -p "require('$package_path/package.json').version")
               echo "- **@continuous-intelligence/civ-$PACKAGE_NAME** v$VERSION" >> release-notes.md
             fi
           done
@@ -402,8 +404,10 @@ jobs:
           echo "# Install all packages" >> release-notes.md
 
           for package in packages/*/; do
-            if [ -f "$package/package.json" ]; then
-              PACKAGE_NAME=$(basename "$package")
+            # Remove trailing slash from package path
+            package_path=${package%/}
+            if [ -f "$package_path/package.json" ]; then
+              PACKAGE_NAME=$(basename "$package_path")
               echo "npm install @continuous-intelligence/civ-$PACKAGE_NAME" >> release-notes.md
             fi
           done
