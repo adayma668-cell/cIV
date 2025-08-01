@@ -1,0 +1,26 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousenvironmentalmonitoring.ai"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousenvironmentalmonitoring.ai"
+        }
+      ],
+      "destination": "https://continuousintelligence.ai/:path*",
+      "permanent": true
+    }
+  ]
+}
