@@ -2,8 +2,7 @@ name: 📦 Publish Packages
 
 on:
   push:
-    branches: [staging] # Only publish from staging branch
-    paths: ['packages/**']
+    branches: [staging] # Always trigger on staging pushes to ensure packages are up to date
 
   workflow_dispatch: # Manual trigger
     inputs:
@@ -86,16 +85,33 @@ jobs:
 
       - name: 🏗️ Build packages
         run: |
-          if [ -d "packages" ]; then
-            for package in packages/*/; do
-              if [ -f "$package/package.json" ]; then
-                echo "🏗️ Building $package"
-                cd "$package"
-                npm run build --if-present || echo "⚠️  No build script found"
-                cd - > /dev/null
+          echo "🏗️ Building all packages using npm scripts..."
+          npm run build:packages
+
+          echo "🔍 Verifying all package builds..."
+          BUILD_SUCCESS=true
+
+          for package in packages/*/; do
+            if [ -f "$package/package.json" ]; then
+              PACKAGE_NAME=$(basename "$package")
+              echo "🔍 Checking $PACKAGE_NAME..."
+              
+              if [ -d "$package/dist" ] && [ "$(ls -A $package/dist 2>/dev/null)" ]; then
+                DIST_SIZE=$(du -sh "$package/dist" | cut -f1)
+                echo "✅ $PACKAGE_NAME: Built successfully ($DIST_SIZE)"
+              else
+                echo "❌ $PACKAGE_NAME: Build failed - no dist folder or empty"
+                BUILD_SUCCESS=false
               fi
-            done
+            fi
+          done
+
+          if [ "$BUILD_SUCCESS" = "false" ]; then
+            echo "❌ Some packages failed to build. Aborting."
+            exit 1
           fi
+
+          echo "✅ All packages built successfully!"
 
       - name: 📊 Bundle analysis
         run: |
@@ -154,7 +170,18 @@ jobs:
         if: steps.check-package.outputs.exists == 'true'
         run: |
           cd packages/${{ matrix.package }}
-          npm run build --if-present
+
+          echo "🏗️ Building ${{ matrix.package }} package..."
+          npm run build
+
+          echo "🔍 Verifying build output..."
+          if [ -d "dist" ] && [ "$(ls -A dist 2>/dev/null)" ]; then
+            DIST_SIZE=$(du -sh dist | cut -f1)
+            echo "✅ Build successful: $DIST_SIZE"
+          else
+            echo "❌ Build failed: No dist folder or empty"
+            exit 1
+          fi
 
       - name: 🔢 Version bump
         if: steps.check-package.outputs.exists == 'true'
@@ -191,13 +218,53 @@ jobs:
 
           echo "🚀 Publishing ${{ env.SCOPE }}/civ-${{ matrix.package }}@${{ env.NEW_VERSION }}"
 
-          # Try publishing with public access for GitHub Package Registry
-          if ! npm publish --access public; then
-            echo "⚠️ Public access failed, trying restricted access..."
-            npm publish --access restricted
+          # Verify dist folder exists before publishing
+          if [ ! -d "dist" ] || [ ! "$(ls -A dist 2>/dev/null)" ]; then
+            echo "❌ No dist folder found, rebuilding..."
+            npm run build
+            if [ ! -d "dist" ] || [ ! "$(ls -A dist 2>/dev/null)" ]; then
+              echo "❌ Build failed, cannot publish"
+              exit 1
+            fi
           fi
+
+          # Enhanced publishing with retry logic
+          RETRY_COUNT=0
+          MAX_RETRIES=3
+          PUBLISH_SUCCESS=false
+
+          while [ $RETRY_COUNT -lt $MAX_RETRIES ] && [ "$PUBLISH_SUCCESS" = "false" ]; do
+            echo "📤 Publish attempt $((RETRY_COUNT + 1)) of $MAX_RETRIES..."
+            
+            # Try public access first
+            if npm publish --access public --registry ${{ env.REGISTRY_URL }}; then
+              echo "✅ Successfully published with public access"
+              PUBLISH_SUCCESS=true
+            else
+              echo "⚠️ Public access failed, trying restricted access..."
+              if npm publish --access restricted --registry ${{ env.REGISTRY_URL }}; then
+                echo "✅ Successfully published with restricted access"
+                PUBLISH_SUCCESS=true
+              else
+                RETRY_COUNT=$((RETRY_COUNT + 1))
+                if [ $RETRY_COUNT -lt $MAX_RETRIES ]; then
+                  echo "⚠️ Attempt $RETRY_COUNT failed, waiting 10 seconds before retry..."
+                  sleep 10
+                fi
+              fi
+            fi
+          done
+
+          if [ "$PUBLISH_SUCCESS" = "false" ]; then
+            echo "❌ Failed to publish ${{ matrix.package }} after $MAX_RETRIES attempts"
+            echo "🔍 Package info:"
+            npm pack --dry-run || echo "Pack dry-run failed"
+            exit 1
+          fi
+
+          echo "🎉 Successfully published ${{ env.SCOPE }}/civ-${{ matrix.package }}@${{ env.NEW_VERSION }}"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 📝 Create Git tag
         if: steps.check-package.outputs.exists == 'true' && env.NEW_VERSION != ''

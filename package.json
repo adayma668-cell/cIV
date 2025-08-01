@@ -24,7 +24,9 @@
     "test:config": "cd packages/config && npm test --if-present",
     "setup:packages": "./scripts/setup-packages.sh",
     "clean:packages": "rm -rf packages/*/dist packages/*/node_modules",
-    "link:packages": "cd packages/ui && npm link && cd ../hooks && npm link && cd ../utils && npm link && cd ../config && npm link && cd ../.."
+    "link:packages": "cd packages/ui && npm link && cd ../hooks && npm link && cd ../utils && npm link && cd ../config && npm link && cd ../..",
+    "prepare:staging": "npm run test && npm run lint && npm run typecheck && npm run clean:packages && npm run build:packages && npm run build",
+    "staging:deploy": "git checkout staging && git merge development && git push origin staging"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
