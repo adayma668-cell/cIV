@@ -903,6 +903,204 @@
       "permanent": true
     },
     {
+      "source": "/blog/021-genai-with-agentic-frameworks-can-revolutionize-gxp-process-execution",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-genai-agent-frameworks-enhance-gxp-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/021-genai-with-agentic-frameworks-can-revolutionize-gxp-process-execution",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-genai-agent-frameworks-enhance-gxp-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/020-revolutionizing-life-science-manufacturing-the-power-of-service-as-software",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/revolutionizing-gxp-manufacturing-saas-life-sciences",
+      "permanent": true
+    },
+    {
+      "source": "/blog/020-revolutionizing-life-science-manufacturing-the-power-of-service-as-software",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/revolutionizing-gxp-manufacturing-saas-life-sciences",
+      "permanent": true
+    },
+    {
+      "source": "/blog/019-can-your-mtr-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuousmtr-gxp-compliant-cybersecurity-for-pharma",
+      "permanent": true
+    },
+    {
+      "source": "/blog/019-can-your-mtr-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuousmtr-gxp-compliant-cybersecurity-for-pharma",
+      "permanent": true
+    },
+    {
+      "source": "/blog/018-can-your-mp-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-email-protection-compliance-continuousmp-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/018-can-your-mp-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-email-protection-compliance-continuousmp-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/017-can-your-software-validation-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/automate-gxp-software-validation-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/017-can-your-software-validation-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/automate-gxp-software-validation-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/016-can-your-pm-do-this-part-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/predictive-maintenance-ai-continuouspdm-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/016-can-your-pm-do-this-part-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/predictive-maintenance-ai-continuouspdm-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/015-can-your-pm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuouspdm-intelligent-predictive-maintenance-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/015-can-your-pm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuouspdm-intelligent-predictive-maintenance-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/014-can-your-rmm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuousrmm-ai-powered-gxp-it-asset-management-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/014-can-your-rmm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuousrmm-ai-powered-gxp-it-asset-management-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/013-can-your-rm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/smarter-gxp-risk-management-with-continuousrm-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/013-can-your-rm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/smarter-gxp-risk-management-with-continuousrm-xlm",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
