@@ -23,6 +23,182 @@
       "permanent": true
     },
     {
+      "source": "/xlm-continuous-validation-demos",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/continuoustv",
+      "permanent": true
+    },
+    {
+      "source": "/xlm-continuous-validation-demos",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/continuoustv",
+      "permanent": true
+    },
+    {
+      "source": "/blog/061-ai-in-gxp-manufacturing-xtelligent-two-2025-summit",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-in-gxp-manufacturing-xtelligent-two-2025-summit",
+      "permanent": true
+    },
+    {
+      "source": "/blog/061-ai-in-gxp-manufacturing-xtelligent-two-2025-summit",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-in-gxp-manufacturing-xtelligent-two-2025-summit",
+      "permanent": true
+    },
+    {
+      "source": "/blog/060-ai-in-gxp-manufacturing-join-xtelligent-two-summit-2025",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-in-gxp-manufacturing-xtelligent-two-summit-2025",
+      "permanent": true
+    },
+    {
+      "source": "/blog/060-ai-in-gxp-manufacturing-join-xtelligent-two-summit-2025",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-in-gxp-manufacturing-xtelligent-two-summit-2025",
+      "permanent": true
+    },
+    {
+      "source": "/blog/059-ai-in-biopharma-medtech-human-machine-harmony-in-action",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-biopharma-medtech-human-machine-harmony",
+      "permanent": true
+    },
+    {
+      "source": "/blog/059-ai-in-biopharma-medtech-human-machine-harmony-in-action",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-biopharma-medtech-human-machine-harmony",
+      "permanent": true
+    },
+    {
+      "source": "/blog/058-xtelligent-two-pioneering-the-future-of-ai-in-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xtelligent-two-pioneering-future-ai-gxp",
+      "permanent": true
+    },
+    {
+      "source": "/blog/058-xtelligent-two-pioneering-the-future-of-ai-in-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xtelligent-two-pioneering-future-ai-gxp",
+      "permanent": true
+    },
+    {
+      "source": "/blog/057-xlm-leading-the-charge-in-helping-its-clients-become-frontier-firms",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xlm-powers-frontier-firms-pharma-intelligent-apps",
+      "permanent": true
+    },
+    {
+      "source": "/blog/057-xlm-leading-the-charge-in-helping-its-clients-become-frontier-firms",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xlm-powers-frontier-firms-pharma-intelligent-apps",
+      "permanent": true
+    },
+    {
+      "source": "/blog/056-top-6-pitfalls-pharma-leaders-must-avoid-in-ai-adoption",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/top-6-pitfalls-pharma-leaders-ai-adoption",
+      "permanent": true
+    },
+    {
+      "source": "/blog/056-top-6-pitfalls-pharma-leaders-must-avoid-in-ai-adoption",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/top-6-pitfalls-pharma-leaders-ai-adoption",
+      "permanent": true
+    },
+    {
+      "source": "/blog/055-fdas-advanced-manufacturing-programs-ai-solutions-xlm",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/fdas-advanced-manufacturing-programs-ai-solutions-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/055-fdas-advanced-manufacturing-programs-ai-solutions-xlm",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/fdas-advanced-manufacturing-programs-ai-solutions-xlm",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
