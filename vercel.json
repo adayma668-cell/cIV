@@ -485,6 +485,226 @@
       "statusCode": 307
     },
     {
+      "source": "/podcast/continuousdm-a-quick-introduction",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4DmqqutmEwfCgkHoInSzzu?si=6HceCJ_HRWWNkngpOs96lg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousdm-a-quick-introduction",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4DmqqutmEwfCgkHoInSzzu?si=6HceCJ_HRWWNkngpOs96lg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousalm-quick-introduction",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1XE2Fpbas8QuDqT5TuH8xq?si=j-b2QRssSWqipFu-fzimoQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousalm-quick-introduction",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1XE2Fpbas8QuDqT5TuH8xq?si=j-b2QRssSWqipFu-fzimoQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/introducing-continuousrm-risk-management",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/0YD3x3Rakt95buXNohJPIc?si=AsbQAddpR8aqeusgngUYGQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/introducing-continuousrm-risk-management",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/0YD3x3Rakt95buXNohJPIc?si=AsbQAddpR8aqeusgngUYGQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/are-you-using-ai-to-code-better-better-yet-you-can-comply-with-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4Ux77SFMiONMRqs2Ky1QzL?si=dtVzZDxzT9uTCGydo27KTg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/are-you-using-ai-to-code-better-better-yet-you-can-comply-with-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4Ux77SFMiONMRqs2Ky1QzL?si=dtVzZDxzT9uTCGydo27KTg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuoussm-service-management",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1vEStqarz2UlBAzMi5WjXo?si=R9S4CiacS1e0daP7MX3Ohw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuoussm-service-management",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1vEStqarz2UlBAzMi5WjXo?si=R9S4CiacS1e0daP7MX3Ohw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousdm-document-management",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/09oMrTR4FrtslynvZTvkrP?si=dnpLZMKnRbK75wwx99Dlzw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousdm-document-management",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/09oMrTR4FrtslynvZTvkrP?si=dnpLZMKnRbK75wwx99Dlzw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousalm-application-life-cycle-management-for-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/2KhZaFGpFDmgF4RPY86YNe?si=iNJSAj7eQBG2L8xRTNgcTw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/continuousalm-application-life-cycle-management-for-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/2KhZaFGpFDmgF4RPY86YNe?si=iNJSAj7eQBG2L8xRTNgcTw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/cam-code-action-model-an-agent-based-script-automation-and-validation-in-cdm",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/3qmsFL7I1BYdXz7Bp0bKhA?si=-TAVFb41Rn-5NDoUU5ZHNQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/cam-code-action-model-an-agent-based-script-automation-and-validation-in-cdm",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/3qmsFL7I1BYdXz7Bp0bKhA?si=-TAVFb41Rn-5NDoUU5ZHNQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/document-action-model-an-intelligent-gxp-document-generation-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/739W6lCjHmwK9S4gPpS5ib?si=E2JZsunATy2RV7Z-TwllEQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/document-action-model-an-intelligent-gxp-document-generation-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/739W6lCjHmwK9S4gPpS5ib?si=E2JZsunATy2RV7Z-TwllEQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/large-action-model-lam-in-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/0Ac2JIEA1IE3WKyqWksGsM?si=mMKkPV9cRv6HiBaG510TUw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/large-action-model-lam-in-gxp",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/0Ac2JIEA1IE3WKyqWksGsM?si=mMKkPV9cRv6HiBaG510TUw",
+      "statusCode": 307
+    },
+    {
       "source": "/podcast",
       "has": [
         {
