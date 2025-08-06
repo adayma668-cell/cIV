@@ -375,6 +375,182 @@
       "permanent": true
     },
     {
+      "source": "/blog/046-continuous-intelligent-validation-civ",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuous-intelligent-validation-civ-software-testing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/046-continuous-intelligent-validation-civ",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuous-intelligent-validation-civ-software-testing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/045-transforming-iiot-data-analysis-continuous-temperature-mapping-ctm-and-beyond",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuous-temperature-mapping-transforming-iiot-for-gxp",
+      "permanent": true
+    },
+    {
+      "source": "/blog/045-transforming-iiot-data-analysis-continuous-temperature-mapping-ctm-and-beyond",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuous-temperature-mapping-transforming-iiot-for-gxp",
+      "permanent": true
+    },
+    {
+      "source": "/blog/044-xtelligent-one-ai-in-gxp-summit-highlights",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-gxp-summit-2025-key-takeaways-xtelligent-one",
+      "permanent": true
+    },
+    {
+      "source": "/blog/044-xtelligent-one-ai-in-gxp-summit-highlights",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-gxp-summit-2025-key-takeaways-xtelligent-one",
+      "permanent": true
+    },
+    {
+      "source": "/blog/043-watch-gxp-practical-use-cases-in-action-xtelligent-one-part-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-practical-use-cases-xtelligent-one-part-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/043-watch-gxp-practical-use-cases-in-action-xtelligent-one-part-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-practical-use-cases-xtelligent-one-part-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/042-watch-gxp-practical-use-cases-in-action-xtelligent-one-part-1",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-practical-use-cases-xtelligent-one-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/042-watch-gxp-practical-use-cases-in-action-xtelligent-one-part-1",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-practical-use-cases-xtelligent-one-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/041-ai-in-gxp-manufacturing-xtelligent-one-summit",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-gxp-manufacturing-insights-xtelligent-one-summit",
+      "permanent": true
+    },
+    {
+      "source": "/blog/041-ai-in-gxp-manufacturing-xtelligent-one-summit",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-gxp-manufacturing-insights-xtelligent-one-summit",
+      "permanent": true
+    },
+    {
+      "source": "/blog/039-continuous-lifecycle-governance-for-ai-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/clcg-for-ai-apps-ensuring-compliance-ethical-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/039-continuous-lifecycle-governance-for-ai-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/clcg-for-ai-apps-ensuring-compliance-ethical-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/038-are-you-a-biotech-or-a-medtech-here-are-the-8-out-of-the-box-apps-that-can-run-your-company",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/top-8-gxp-validated-apps-biotech-medtech-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/038-are-you-a-biotech-or-a-medtech-here-are-the-8-out-of-the-box-apps-that-can-run-your-company",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/top-8-gxp-validated-apps-biotech-medtech-compliance",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
