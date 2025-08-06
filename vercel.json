@@ -727,6 +727,182 @@
       "permanent": true
     },
     {
+      "source": "/blog/029-what-is-cdi-data-integrity-at-the-corecd",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/what-is-continuous-data-integrity-cdi-benefits-uses",
+      "permanent": true
+    },
+    {
+      "source": "/blog/029-what-is-cdi-data-integrity-at-the-corecd",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/what-is-continuous-data-integrity-cdi-benefits-uses",
+      "permanent": true
+    },
+    {
+      "source": "/blog/028-continuousgpt-chat-with-your-gxp-data",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuousgpt-ai-powered-secure-gxp-data-retrieval",
+      "permanent": true
+    },
+    {
+      "source": "/blog/028-continuousgpt-chat-with-your-gxp-data",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuousgpt-ai-powered-secure-gxp-data-retrieval",
+      "permanent": true
+    },
+    {
+      "source": "/blog/027-continuous-temperature-mapping-ctm-revolutionizing-gxp-temp-mapping",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuous-temperature-mapping-enhancing-gxp-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/027-continuous-temperature-mapping-ctm-revolutionizing-gxp-temp-mapping",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuous-temperature-mapping-enhancing-gxp-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/026-harnessing-the-power-of-generative-ai-a-pathway-to-organizational-transformation",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/driving-genai-adoption-organizational-transformation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/026-harnessing-the-power-of-generative-ai-a-pathway-to-organizational-transformation",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/driving-genai-adoption-organizational-transformation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/025-can-your-pm-really-do-this-part-iiii",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-ai-powered-predictive-maintenance-improves-efficiency",
+      "permanent": true
+    },
+    {
+      "source": "/blog/025-can-your-pm-really-do-this-part-iiii",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-ai-powered-predictive-maintenance-improves-efficiency",
+      "permanent": true
+    },
+    {
+      "source": "/blog/024-rise-of-ai-powered-chatbots",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-ai-powered-chatbots-are-transforming-customer-service",
+      "permanent": true
+    },
+    {
+      "source": "/blog/024-rise-of-ai-powered-chatbots",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-ai-powered-chatbots-are-transforming-customer-service",
+      "permanent": true
+    },
+    {
+      "source": "/blog/023-a-new-era-in-continuous-validation-with-ai-agents",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/project-manava-ai-driven-gxp-validation-test-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/023-a-new-era-in-continuous-validation-with-ai-agents",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/project-manava-ai-driven-gxp-validation-test-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/022-enhancing-laboratory-operations-a-case-study-on-xlm-continuous-validation-for-lims",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xlm-continuous-validation-lims-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/022-enhancing-laboratory-operations-a-case-study-on-xlm-continuous-validation-for-lims",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xlm-continuous-validation-lims-compliance",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
