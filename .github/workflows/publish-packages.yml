@@ -2,7 +2,7 @@ name: 📦 Publish Packages
 
 on:
   push:
-    branches: [staging] # Always trigger on staging pushes to ensure packages are up to date
+    branches: [main] # Only trigger on main branch pushes for production package releases
 
   workflow_dispatch: # Manual trigger
     inputs:
