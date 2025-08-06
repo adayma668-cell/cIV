@@ -199,6 +199,182 @@
       "permanent": true
     },
     {
+      "source": "/blog/054-ai-in-manufacturing-operations-challenges-and-opportunities",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-in-manufacturing-operations-challenges-opportunities",
+      "permanent": true
+    },
+    {
+      "source": "/blog/054-ai-in-manufacturing-operations-challenges-and-opportunities",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-in-manufacturing-operations-challenges-opportunities",
+      "permanent": true
+    },
+    {
+      "source": "/blog/053-bringing-continuous-intelligence-to-accelerate-industrial-intelligence-at-awc-2025",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/aveva-connect-accelerating-industrial-intelligence-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/053-bringing-continuous-intelligence-to-accelerate-industrial-intelligence-at-awc-2025",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/aveva-connect-accelerating-industrial-intelligence-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/052-navigating-the-complex-landscape-ai-challenges-and-risks",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousvalidation.com/blog/ai-challenges-risks-compliance-safety",
+      "permanent": true
+    },
+    {
+      "source": "/blog/052-navigating-the-complex-landscape-ai-challenges-and-risks",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousvalidation.com/blog/ai-challenges-risks-compliance-safety",
+      "permanent": true
+    },
+    {
+      "source": "/blog/051-our-sdlc-is-key-to-our-operational-excellence",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-xlms-world-class-sdlc-drives-operational-excellence",
+      "permanent": true
+    },
+    {
+      "source": "/blog/051-our-sdlc-is-key-to-our-operational-excellence",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-xlms-world-class-sdlc-drives-operational-excellence",
+      "permanent": true
+    },
+    {
+      "source": "/blog/050-operational-excellence-in-pharma-why-the-industry-lags-and-how-to-catch-up",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/why-pharma-lags-in-operational-excellence-and-how-to-fix-it",
+      "permanent": true
+    },
+    {
+      "source": "/blog/050-operational-excellence-in-pharma-why-the-industry-lags-and-how-to-catch-up",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/why-pharma-lags-in-operational-excellence-and-how-to-fix-it",
+      "permanent": true
+    },
+    {
+      "source": "/blog/049-breaking-the-myth-why-hybrid-ai-is-the-future-of-intelligent-systems",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/why-hybrid-ai-is-future-of-intelligent-systems-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/049-breaking-the-myth-why-hybrid-ai-is-the-future-of-intelligent-systems",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/why-hybrid-ai-is-future-of-intelligent-systems-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/048-superagency-in-the-workplace-empowering-people-unlock-ai-full-potential",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/unlocking-ais-potential-superagency-workplace",
+      "permanent": true
+    },
+    {
+      "source": "/blog/048-superagency-in-the-workplace-empowering-people-unlock-ai-full-potential",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/unlocking-ais-potential-superagency-workplace",
+      "permanent": true
+    },
+    {
+      "source": "/blog/047-continuous-environmental-monitoring-system-cems",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/revolutionize-environmental-monitoring-with-cems",
+      "permanent": true
+    },
+    {
+      "source": "/blog/047-continuous-environmental-monitoring-system-cems",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/revolutionize-environmental-monitoring-with-cems",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
