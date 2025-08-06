@@ -1101,6 +1101,182 @@
       "permanent": true
     },
     {
+      "source": "/blog/012-are-you-using-ai-to-code-better",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-codiumai-enhances-gxp-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/012-are-you-using-ai-to-code-better",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-codiumai-enhances-gxp-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/011-can-your-sm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuoussm-gxp-compliant-service-management-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/011-can-your-sm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/continuoussm-gxp-compliant-service-management-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/010-can-your-dm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-document-management-continuousdm-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/010-can-your-dm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/gxp-document-management-continuousdm-xlm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/009-can-your-alm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/streamline-gxp-software-validation-with-continuousalm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/009-can-your-alm-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/streamline-gxp-software-validation-with-continuousalm",
+      "permanent": true
+    },
+    {
+      "source": "/blog/008-cam-code-action-model-an-intelligent-code-generation-testing-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/code-action-model-genai-clinical-rule-coding",
+      "permanent": true
+    },
+    {
+      "source": "/blog/008-cam-code-action-model-an-intelligent-code-generation-testing-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/code-action-model-genai-clinical-rule-coding",
+      "permanent": true
+    },
+    {
+      "source": "/blog/007-document-action-model-dam-an-intelligent-gxp-document-generation-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/document-action-model-genai-gxp-document-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/007-document-action-model-dam-an-intelligent-gxp-document-generation-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/document-action-model-genai-gxp-document-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/validation-action-model-vam-an-intelligent-continuous-validation-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/validation-action-model-ai-gxp-validation-agent",
+      "permanent": true
+    },
+    {
+      "source": "/blog/validation-action-model-vam-an-intelligent-continuous-validation-agent",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/validation-action-model-ai-gxp-validation-agent",
+      "permanent": true
+    },
+    {
+      "source": "/blog/open-source-or-closed-source-for-ai-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/open-vs-closed-source-ai-best-development-approach",
+      "permanent": true
+    },
+    {
+      "source": "/blog/open-source-or-closed-source-for-ai-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/open-vs-closed-source-ai-best-development-approach",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
