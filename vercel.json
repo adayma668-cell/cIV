@@ -5,7 +5,7 @@
       "has": [
         {
           "type": "host",
-          "value": "continuousenvironmentalmonitoring.ai"
+          "value": "continuousvalidation.com"
         }
       ],
       "destination": "https://continuousvalidation.ai",
@@ -16,18 +16,216 @@
       "has": [
         {
           "type": "host",
-          "value": "www.continuousenvironmentalmonitoring.ai"
+          "value": "www.continuousvalidation.com"
         }
       ],
       "destination": "https://continuousvalidation.ai",
       "permanent": true
     },
     {
+      "source": "/solutions/platform",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/solutions/platform",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/solutions/managed-services",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/solutions/managed-services",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/solutions/consulting-services",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/solutions/consulting-services",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/use-cases/cloud-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/use-cases/cloud-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/use-cases/iaas-paas",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/use-cases/iaas-paas",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://continuousvalidation.ai",
+      "statusCode": 307
+    },
+    {
+      "source": "/continuous-data-integrity",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/services",
+      "statusCode": 307
+    },
+    {
+      "source": "/continuous-data-integrity",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/services",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap014-can-your-cmms-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/2ODI4J1jiVUahCgrKMiRPb",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap014-can-your-cmms-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/2ODI4J1jiVUahCgrKMiRPb",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap013-continuous-lifecycle-governance-for-ai-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/2XNgUPEBIAB0OIx3qSgSEf?si=vHKfnDtLTs6jomPaQl72dQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap013-continuous-lifecycle-governance-for-ai-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/2XNgUPEBIAB0OIx3qSgSEf?si=vHKfnDtLTs6jomPaQl72dQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap012-are-you-biotech-or-medtech-here-are-the-8-out-of-the-box-apps-that-can-run-your-company",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1eLFUVhVvlJNF6h6fGxX5u?si=GGvuN61-Q4m_CUbMX6ytmQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap012-are-you-biotech-or-medtech-here-are-the-8-out-of-the-box-apps-that-can-run-your-company",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1eLFUVhVvlJNF6h6fGxX5u?si=GGvuN61-Q4m_CUbMX6ytmQ",
+      "statusCode": 307
+    },
+    {
       "source": "/:path+",
       "has": [
         {
           "type": "host",
-          "value": "continuousenvironmentalmonitoring.ai"
+          "value": "continuousvalidation.com"
         }
       ],
       "destination": "https://www.continuousintelligence.ai/:path*",
@@ -38,7 +236,7 @@
       "has": [
         {
           "type": "host",
-          "value": "www.continuousenvironmentalmonitoring.ai"
+          "value": "www.continuousvalidation.com"
         }
       ],
       "destination": "https://www.continuousintelligence.ai/:path*",
