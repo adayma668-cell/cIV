@@ -331,6 +331,160 @@
       "statusCode": 307
     },
     {
+      "source": "/podcast/ap002-the-university-of-leeds-ai-system-called-optimise-that-can-identify-those-at-high-risk-for-heart-problems",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/6NvuGrmirHXS3cvg23ku0q?si=Akn7FcdFT6il8sLKg_azsg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap002-the-university-of-leeds-ai-system-called-optimise-that-can-identify-those-at-high-risk-for-heart-problems",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/6NvuGrmirHXS3cvg23ku0q?si=Akn7FcdFT6il8sLKg_azsg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap001-the-magic-of-continuouspdm-future-of-pms",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/7LS9OppilxK8u7jmpUQtwU?si=Z8oceRvBQ2WlqhzNvqes0g",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap001-the-magic-of-continuouspdm-future-of-pms",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/7LS9OppilxK8u7jmpUQtwU?si=Z8oceRvBQ2WlqhzNvqes0g",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap011-can-your-cdms-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/5pgSezNaOISTDRyFJwN8Fe?si=hlmZXsy-QyWA3guyou4Hwg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap011-can-your-cdms-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/5pgSezNaOISTDRyFJwN8Fe?si=hlmZXsy-QyWA3guyou4Hwg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap010-industrial-dataops-part-iii-dataops-continuous-predictive-maintenance-cpdm",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/32T1PZrvhJS0pzxKAoLoJ4?si=hBC2mDadT9O0Nb9OlBO2Fg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap010-industrial-dataops-part-iii-dataops-continuous-predictive-maintenance-cpdm",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/32T1PZrvhJS0pzxKAoLoJ4?si=hBC2mDadT9O0Nb9OlBO2Fg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap009-industrial-dataops-part-ii",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4coOFDK2Qpb4Xh3K7jeF6P?si=rGYSuVTfQYSIZBMLoJv0rQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap009-industrial-dataops-part-ii",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4coOFDK2Qpb4Xh3K7jeF6P?si=rGYSuVTfQYSIZBMLoJv0rQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap008-industrial-dataops-part-i",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4kSejDsNu7pzU2jb1N2XCI?si=emT7wQKoTrSiMxBkWVJwyg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap008-industrial-dataops-part-i",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4kSejDsNu7pzU2jb1N2XCI?si=emT7wQKoTrSiMxBkWVJwyg",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/cdi-continuous-data-integrity-platform-key-features",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4xJX13TFpc1To1SOlguCo4?si=e1MdjeWURrKjlZBkLRnR4Q",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/cdi-continuous-data-integrity-platform-key-features",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/4xJX13TFpc1To1SOlguCo4?si=e1MdjeWURrKjlZBkLRnR4Q",
+      "statusCode": 307
+    },
+    {
       "source": "/podcast",
       "has": [
         {
