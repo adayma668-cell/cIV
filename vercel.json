@@ -221,6 +221,138 @@
       "statusCode": 307
     },
     {
+      "source": "/podcast/ap007-is-your-plc-an-mtp-based-on-margo",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/5nDPa9jDWV3eSRxPXM0n5Q?si=SRdqqD9ATHOCgAJfjPIqaw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap007-is-your-plc-an-mtp-based-on-margo",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/5nDPa9jDWV3eSRxPXM0n5Q?si=SRdqqD9ATHOCgAJfjPIqaw",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap006-can-your-aiml-stack-do-this-predict-monitor-and-retrieve",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/6XIAwQGdRHivagD1akYi4I?si=RdredsFHSDGm9rCiIzappA",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap006-can-your-aiml-stack-do-this-predict-monitor-and-retrieve",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/6XIAwQGdRHivagD1akYi4I?si=RdredsFHSDGm9rCiIzappA",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap005-can-your-sdlc-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/0DsiJvmBx8U8y7yXZIj0kH?si=7o4xGwPVSHCQFDonnusY6w",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap005-can-your-sdlc-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/0DsiJvmBx8U8y7yXZIj0kH?si=7o4xGwPVSHCQFDonnusY6w",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap004-can-your-itom-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1nP871n8lSaSCuKAQL8Ify?si=pO7pBzj-RlmUmyuWc7mykQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap004-can-your-itom-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/1nP871n8lSaSCuKAQL8Ify?si=pO7pBzj-RlmUmyuWc7mykQ",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap003-what-is-cdi-the-nextgen-it-stack-for-life-sciences",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/3uu3r8P5Q4JA88AsUpuOBQ?si=uJglIC1URxiUnpXIJals4w",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast/ap003-what-is-cdi-the-nextgen-it-stack-for-life-sciences",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://open.spotify.com/episode/3uu3r8P5Q4JA88AsUpuOBQ?si=uJglIC1URxiUnpXIJals4w",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/continuoustv",
+      "statusCode": 307
+    },
+    {
+      "source": "/podcast",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/continuoustv",
+      "statusCode": 307
+    },
+    {
       "source": "/:path+",
       "has": [
         {
