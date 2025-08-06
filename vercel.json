@@ -551,6 +551,182 @@
       "permanent": true
     },
     {
+      "source": "/blog/037-can-your-cdms-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-transforms-cdms-clinical-data-management",
+      "permanent": true
+    },
+    {
+      "source": "/blog/037-can-your-cdms-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-transforms-cdms-clinical-data-management",
+      "permanent": true
+    },
+    {
+      "source": "/blog/036-industrial-dataops-part-3-dataops-continuous-predictive-maintenance-cpdm",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-industrial-dataops-enhances-predictive-maintenance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/036-industrial-dataops-part-3-dataops-continuous-predictive-maintenance-cpdm",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-industrial-dataops-enhances-predictive-maintenance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/035-industrial-dataops-part-ii",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-industrial-dataops-improves-data-security-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/035-industrial-dataops-part-ii",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/how-industrial-dataops-improves-data-security-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/034-industrial-dataops-part-i",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/industrial-dataops-real-time-insights-industry-4-0",
+      "permanent": true
+    },
+    {
+      "source": "/blog/034-industrial-dataops-part-i",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/industrial-dataops-real-time-insights-industry-4-0",
+      "permanent": true
+    },
+    {
+      "source": "/blog/033-is-your-plc-an-mtp-based-on-margo",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/is-your-plc-mtp-margo-enabled-for-better-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/033-is-your-plc-an-mtp-based-on-margo",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/is-your-plc-mtp-margo-enabled-for-better-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/032-can-your-ai/ml-stack-do-this-predict-monitor-and-retrieve",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-powered-predictive-maintenance-temperature-monitoring",
+      "permanent": true
+    },
+    {
+      "source": "/blog/032-can-your-ai/ml-stack-do-this-predict-monitor-and-retrieve",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/ai-powered-predictive-maintenance-temperature-monitoring",
+      "permanent": true
+    },
+    {
+      "source": "/blog/031-can-your-sdlc-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xlms-sdlc-optimizing-life-sciences-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/031-can-your-sdlc-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/xlms-sdlc-optimizing-life-sciences-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/030-can-your-itom-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/transform-your-itom-smart-incident-alarm-management",
+      "permanent": true
+    },
+    {
+      "source": "/blog/030-can-your-itom-do-this",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://www.continuousintelligence.ai/blog/transform-your-itom-smart-incident-alarm-management",
+      "permanent": true
+    },
+    {
       "source": "/solutions/platform",
       "has": [
         {
