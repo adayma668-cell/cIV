@@ -1981,6 +1981,17 @@
       "statusCode": 307
     },
     {
+      "source": "/meetings/nagesh-nama",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://meetings.hubspot.com/meetings/nagesh-nama?uuid=3b974b72-acf6-4469-93b9-e87be4789c30",
+      "statusCode": 302
+    },
+    {
       "source": "/:path+",
       "has": [
         {

@@ -85,7 +85,7 @@ function ClientTrustBadge() {
 function LogoCarousel() {
   const logos = [
     { name: 'AstraZeneca', logo: '/client logos/Astrzeneca.png' },
-    { name: 'AODOcs', logo: '/client logos/AODOcs.png' },
+    // { name: 'AODocs', logo: '/client logos/AODocs.webp' }, // TODO: Add AODocs logo
     { name: 'Battelle', logo: '/client logos/Battelle.png' },
     { name: 'Veeva', logo: '/client logos/veeva.png' },
     { name: 'Veloxis', logo: '/client logos/veloxis.png' },
