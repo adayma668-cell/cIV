@@ -9,20 +9,27 @@ const Footer: React.FC = () => {
 
   const offices = [
     {
-      location: 'USA',
-      address:
-        '10151 Deerwood Park, Blvd Bldg 200, Suite 250, Jacksonville, FL 32256, USA',
+      location: 'USA HEADQUARTERS',
+      address: [
+        '10151 Deerwood Park',
+        'Blvd Bldg 200, Suite 250',
+        'Jacksonville, FL 32256',
+        'USA',
+      ],
       phone: '+1 302-319-4827',
     },
     {
-      location: 'USA NORTHEAST',
-      address: '1055 Westlakes Drive, Suite 300, Berwyn, PA 19312, USA',
+      location: 'USA NORTHEAST LOCATION',
+      address: ['1055 Westlakes Drive', 'Suite 300', 'Berwyn, PA 19312', 'USA'],
       phone: '+1 484-238-6915',
     },
     {
-      location: 'INDIA',
-      address:
-        'H-1, Shrinivas, Bhramani Park Hirawadi Road, Panchvati, Nashik, Maharashtra, 422003,INDIA',
+      location: 'INDIA LOCATION',
+      address: [
+        'H-1, Shrinivas, Bhramani Park Hirawadi Road, Panchvati',
+        'Nashik, Maharashtra, 422003',
+        'INDIA',
+      ],
       phone: '+91 81049 82660',
     },
   ];
@@ -224,9 +231,11 @@ const Footer: React.FC = () => {
                         {office.location}
                       </h4>
                       <div className="space-y-2 text-sm flex-1">
-                        <p className="text-gray-600 leading-relaxed">
-                          {office.address}
-                        </p>
+                        <div className="text-gray-600 leading-relaxed">
+                          {office.address.map((line, index) => (
+                            <div key={index}>{line}</div>
+                          ))}
+                        </div>
                         <p className="text-gray-600">{office.phone}</p>
                       </div>
                     </div>

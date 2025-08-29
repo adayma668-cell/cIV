@@ -1992,6 +1992,17 @@
       "statusCode": 302
     },
     {
+      "source": "/meetings/geetesh-talajia",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.continuousvalidation.com"
+        }
+      ],
+      "destination": "https://meetings.hubspot.com/meetings/geetesh-talajia?uuid=12a1465a-2b50-46a7-87a5-1afc1945af19",
+      "statusCode": 302
+    },
+    {
       "source": "/:path+",
       "has": [
         {
