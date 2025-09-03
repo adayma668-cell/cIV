@@ -1,6 +1,30 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
+// Helper function to create response with CORS headers
+const createCORSResponse = (
+  data: Record<string, unknown>,
+  status: number = 200
+) => {
+  const response = NextResponse.json(data, { status });
+
+  // Add CORS headers
+  response.headers.set('Access-Control-Allow-Origin', '*');
+  response.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  response.headers.set(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization'
+  );
+  response.headers.set('Access-Control-Max-Age', '86400');
+
+  return response;
+};
+
+// Handle OPTIONS request for CORS preflight
+export async function OPTIONS() {
+  return createCORSResponse({}, 200);
+}
+
 export async function GET() {
   try {
     // Check environment variables
@@ -31,7 +55,7 @@ export async function GET() {
       await prisma.$disconnect();
     }
 
-    return NextResponse.json({
+    return createCORSResponse({
       status: 'API Working',
       timestamp: new Date().toISOString(),
       environment: envCheck,
@@ -45,13 +69,13 @@ export async function GET() {
       },
     });
   } catch (error) {
-    return NextResponse.json(
+    return createCORSResponse(
       {
         error: 'Debug endpoint failed',
         message: error instanceof Error ? error.message : 'Unknown error',
         stack: error instanceof Error ? error.stack : undefined,
       },
-      { status: 500 }
+      500
     );
   }
 }

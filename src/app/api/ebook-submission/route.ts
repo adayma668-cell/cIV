@@ -97,6 +97,31 @@ const getClientIP = (request: NextRequest): string => {
   return 'unknown';
 };
 
+// Helper function to create response with CORS headers
+
+const createCORSResponse = (
+  data: Record<string, unknown>,
+  status: number = 200
+) => {
+  const response = NextResponse.json(data, { status });
+
+  // Add CORS headers
+  response.headers.set('Access-Control-Allow-Origin', '*');
+  response.headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  response.headers.set(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization'
+  );
+  response.headers.set('Access-Control-Max-Age', '86400');
+
+  return response;
+};
+
+// Handle OPTIONS request for CORS preflight
+export async function OPTIONS() {
+  return createCORSResponse({}, 200);
+}
+
 export async function POST(request: NextRequest) {
   try {
     // Get client information for security
@@ -105,9 +130,9 @@ export async function POST(request: NextRequest) {
 
     // Check rate limiting
     if (!checkRateLimit(clientIP)) {
-      return NextResponse.json(
+      return createCORSResponse(
         { error: 'Too many requests. Please try again later.' },
-        { status: 429 }
+        429
       );
     }
 
@@ -116,10 +141,7 @@ export async function POST(request: NextRequest) {
 
     // Honeypot check - if website field is filled, it's likely a bot
     if (body.website && body.website.trim() !== '') {
-      return NextResponse.json(
-        { error: 'Invalid submission detected.' },
-        { status: 400 }
-      );
+      return createCORSResponse({ error: 'Invalid submission detected.' }, 400);
     }
 
     // Validate input data
@@ -139,9 +161,9 @@ export async function POST(request: NextRequest) {
 
     // Additional email validation
     if (!isValidEmail(sanitizedData.email)) {
-      return NextResponse.json(
+      return createCORSResponse(
         { error: 'Please provide a valid business email address.' },
-        { status: 400 }
+        400
       );
     }
 
@@ -193,12 +215,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({
+    return createCORSResponse({
       success: true,
       message: 'Thank you for your submission!',
       downloadUrl:
         'https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf',
       submissionId: submission.id,
+      isExisting: !!existingSubmission,
     });
   } catch (error) {
     // Enhanced error logging for debugging
@@ -219,7 +242,7 @@ export async function POST(request: NextRequest) {
 
     // Handle Zod validation errors
     if (error instanceof z.ZodError) {
-      return NextResponse.json(
+      return createCORSResponse(
         {
           error: 'Invalid form data.',
           details: error.issues.map(err => ({
@@ -227,27 +250,27 @@ export async function POST(request: NextRequest) {
             message: err.message,
           })),
         },
-        { status: 400 }
+        400
       );
     }
 
     // Handle Prisma unique constraint errors
     if (error instanceof Error && error.message.includes('Unique constraint')) {
-      return NextResponse.json(
+      return createCORSResponse(
         { error: 'An account with this email already exists.' },
-        { status: 409 }
+        409
       );
     }
 
     // Generic error response
-    return NextResponse.json(
+    return createCORSResponse(
       { error: 'An unexpected error occurred. Please try again.' },
-      { status: 500 }
+      500
     );
   }
 }
 
 // Handle other HTTP methods
 export async function GET() {
-  return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });
+  return createCORSResponse({ error: 'Method not allowed' }, 405);
 }
