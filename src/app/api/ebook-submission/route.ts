@@ -124,6 +124,21 @@ export async function OPTIONS() {
 
 export async function POST(request: NextRequest) {
   try {
+    // Runtime environment variable check
+    if (!process.env.DATABASE_URL) {
+      console.error('CRITICAL: DATABASE_URL environment variable is not set');
+      return createCORSResponse(
+        {
+          error: 'Database configuration error. Please contact support.',
+          debug:
+            process.env.NODE_ENV === 'development'
+              ? 'DATABASE_URL not found'
+              : undefined,
+        },
+        500
+      );
+    }
+
     // Get client information for security
     const clientIP = getClientIP(request);
     const userAgent = request.headers.get('user-agent') || 'unknown';
