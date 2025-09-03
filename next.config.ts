@@ -104,29 +104,17 @@ const bundleAnalyzer = withBundleAnalyzer({
 
 // Only apply Sentry in production to avoid development issues
 const config =
-  process.env.NODE_ENV === 'production'
-    ? withSentryConfig(
-        bundleAnalyzer(
-          withSentryConfig(nextConfig, {
-            org: 'xlm-continuous-intelligence',
-            project: 'javascript-nextjs',
-            silent: !process.env.CI,
-            widenClientFileUpload: true,
-            tunnelRoute: '/monitoring',
-            disableLogger: true,
-            automaticVercelMonitors: true,
-          })
-        ),
-        {
-          org: 'xlm-continuous-intelligence',
-          project: 'javascript-nextjs',
-          silent: !process.env.CI,
-          widenClientFileUpload: true,
-          tunnelRoute: '/monitoring',
-          disableLogger: true,
-          automaticVercelMonitors: true,
-        }
-      )
+  process.env.NODE_ENV === 'production' && process.env.SENTRY_AUTH_TOKEN
+    ? withSentryConfig(bundleAnalyzer(nextConfig), {
+        org: 'xlm-continuous-intelligence',
+        project: 'javascript-nextjs',
+        silent: true, // Always silent to avoid build warnings
+        widenClientFileUpload: true,
+        tunnelRoute: '/monitoring',
+        disableLogger: true,
+        automaticVercelMonitors: true,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+      })
     : bundleAnalyzer(nextConfig);
 
 export default config;
