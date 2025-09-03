@@ -201,10 +201,20 @@ export async function POST(request: NextRequest) {
       submissionId: submission.id,
     });
   } catch (error) {
-    // Log errors only in development, use proper error service in production
-    if (process.env.NODE_ENV === 'development') {
-      console.error('Ebook submission error:', error);
-    }
+    // Enhanced error logging for debugging
+    const errorInfo = {
+      message: error instanceof Error ? error.message : 'Unknown error',
+      stack: error instanceof Error ? error.stack : undefined,
+      name: error instanceof Error ? error.name : 'UnknownError',
+      timestamp: new Date().toISOString(),
+      environment: process.env.NODE_ENV,
+      hasDatabase: !!process.env.DATABASE_URL,
+      hasPrisma: !!prisma,
+    };
+
+    // Log errors in development and production for debugging
+    console.error('Ebook submission error:', errorInfo);
+
     // TODO: In production, send to error monitoring service (e.g., Sentry)
 
     // Handle Zod validation errors
