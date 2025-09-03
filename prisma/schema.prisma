@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model EbookSubmission {
+  id          String   @id @default(cuid())
+  fullName    String   @map("full_name")
+  email       String   @unique
+  phoneNumber String?  @map("phone_number")
+  useCase     String?  @map("use_case")
+  ipAddress   String?  @map("ip_address")
+  userAgent   String?  @map("user_agent")
+  source      String?  @default("website") // Track where the submission came from
+  isVerified  Boolean  @default(false) @map("is_verified") // For future email verification
+  downloadedAt DateTime? @map("downloaded_at") // Track when they actually downloaded
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("ebook_submissions")
+  @@index([email])
+  @@index([createdAt])
+  @@index([isVerified])
+}

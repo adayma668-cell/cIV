@@ -201,3 +201,5 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 *.lnk
+
+/src/generated/prisma

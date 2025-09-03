@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronDown, ChevronUp, Menu, X } from 'lucide-react';
 import { useGSAPHeader } from '@/hooks/useGSAPHeader';
+import { EbookDownloadForm } from '@/components/EbookDownloadForm';
 
 interface HeaderProps {
   announcementBarHeight: number;
@@ -13,6 +14,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [isEbookFormOpen, setIsEbookFormOpen] = useState(false);
   const { headerState, headerRef } = useGSAPHeader(announcementBarHeight);
 
   // Close mobile menu when window is resized to desktop
@@ -465,14 +467,12 @@ export function Header({ announcementBarHeight }: HeaderProps) {
 
             {/* Desktop CTA Buttons */}
             <div className="hidden md:flex items-center space-x-3 lg:space-x-4 xl:space-x-5">
-              <a
-                href="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setIsEbookFormOpen(true)}
                 className="inline-flex items-center bg-white backdrop-blur-sm border border-gray-300 text-black hover:bg-gray-50 hover:text-black px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 font-medium"
               >
                 Download E-book
-              </a>
+              </button>
               <a
                 href="https://www.continuousintelligence.ai/contact"
                 target="_blank"
@@ -645,14 +645,15 @@ export function Header({ announcementBarHeight }: HeaderProps) {
 
                 {/* Mobile CTA Buttons - Improved touch targets and spacing */}
                 <div className="pt-6 border-t border-gray-200 space-y-4">
-                  <a
-                    href="https://cdn.prod.website-files.com/6772727ca500299a8b9f1021/67d81afa8a267cb298423481_cIV%20e-book.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => {
+                      setIsEbookFormOpen(true);
+                      setIsMenuOpen(false); // Close mobile menu when opening form
+                    }}
                     className="w-full inline-flex items-center justify-center bg-white border-2 border-gray-300 text-black hover:bg-gray-50 hover:text-black active:bg-gray-100 py-4 text-lg rounded-full shadow-md hover:shadow-lg active:shadow-sm transition-all duration-200 ease-out font-semibold min-h-[56px]"
                   >
                     Download E-book
-                  </a>
+                  </button>
                   <a
                     href="https://www.continuousintelligence.ai/contact"
                     target="_blank"
@@ -667,6 +668,12 @@ export function Header({ announcementBarHeight }: HeaderProps) {
           )}
         </div>
       </div>
+
+      {/* Ebook Download Form Modal */}
+      <EbookDownloadForm
+        isOpen={isEbookFormOpen}
+        onClose={() => setIsEbookFormOpen(false)}
+      />
     </header>
   );
 }

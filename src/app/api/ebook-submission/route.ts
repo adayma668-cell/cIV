@@ -1,0 +1,243 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+import DOMPurify from 'isomorphic-dompurify';
+import validator from 'validator';
+
+// Rate limiting store (in production, use Redis or similar)
+const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
+
+// Input validation schema
+const submissionSchema = z.object({
+  fullName: z
+    .string()
+    .min(2, 'Full name must be at least 2 characters')
+    .max(100, 'Full name must be less than 100 characters')
+    .regex(/^[a-zA-Z\s\-'\.]+$/, 'Invalid characters in name'),
+  email: z
+    .string()
+    .email('Invalid email address')
+    .max(254, 'Email address is too long')
+    .refine(email => validator.isEmail(email), 'Invalid email format'),
+  phoneNumber: z
+    .string()
+    .optional()
+    .refine(phone => {
+      if (!phone || phone.trim() === '') return true;
+      // More lenient phone validation - just check for reasonable format
+      const cleanPhone = phone.replace(/[^\d+\-\s\(\)]/g, '');
+      return cleanPhone.length >= 7 && cleanPhone.length <= 20;
+    }, 'Invalid phone number format'),
+  useCase: z
+    .string()
+    .optional()
+    .refine(useCase => {
+      if (!useCase || useCase.trim() === '') return true;
+      return useCase.length <= 1000;
+    }, 'Use case is too long'),
+  // Honeypot field for bot detection
+  website: z.string().optional(),
+});
+
+// Security utility functions
+const sanitizeInput = (input: string): string => {
+  return DOMPurify.sanitize(input.trim(), {
+    ALLOWED_TAGS: [],
+    ALLOWED_ATTR: [],
+    FORBID_TAGS: ['script', 'object', 'embed', 'base', 'link'],
+  });
+};
+
+const isValidEmail = (email: string): boolean => {
+  // Check against disposable email domains
+  const disposableDomains = [
+    '10minutemail.com',
+    'tempmail.org',
+    'guerrillamail.com',
+    'mailinator.com',
+    'throwaway.email',
+  ];
+
+  const domain = email.split('@')[1]?.toLowerCase();
+  return !disposableDomains.includes(domain);
+};
+
+const checkRateLimit = (ip: string): boolean => {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000; // 15 minutes
+  const maxAttempts = 5;
+
+  const record = rateLimitStore.get(ip);
+
+  if (!record || now > record.resetTime) {
+    rateLimitStore.set(ip, { count: 1, resetTime: now + windowMs });
+    return true;
+  }
+
+  if (record.count >= maxAttempts) {
+    return false;
+  }
+
+  record.count++;
+  return true;
+};
+
+const getClientIP = (request: NextRequest): string => {
+  const forwarded = request.headers.get('x-forwarded-for');
+  const real = request.headers.get('x-real-ip');
+
+  if (forwarded) {
+    return forwarded.split(',')[0].trim();
+  }
+
+  if (real) {
+    return real.trim();
+  }
+
+  return 'unknown';
+};
+
+export async function POST(request: NextRequest) {
+  try {
+    // Get client information for security
+    const clientIP = getClientIP(request);
+    const userAgent = request.headers.get('user-agent') || 'unknown';
+
+    // Check rate limiting
+    if (!checkRateLimit(clientIP)) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
+    // Parse and validate request body
+    const body = await request.json();
+
+    // Honeypot check - if website field is filled, it's likely a bot
+    if (body.website && body.website.trim() !== '') {
+      return NextResponse.json(
+        { error: 'Invalid submission detected.' },
+        { status: 400 }
+      );
+    }
+
+    // Validate input data
+    const validatedData = submissionSchema.parse(body);
+
+    // Sanitize all string inputs
+    const sanitizedData = {
+      fullName: sanitizeInput(validatedData.fullName),
+      email: sanitizeInput(validatedData.email.toLowerCase()),
+      phoneNumber: validatedData.phoneNumber
+        ? sanitizeInput(validatedData.phoneNumber)
+        : null,
+      useCase: validatedData.useCase
+        ? sanitizeInput(validatedData.useCase)
+        : null,
+    };
+
+    // Additional email validation
+    if (!isValidEmail(sanitizedData.email)) {
+      return NextResponse.json(
+        { error: 'Please provide a valid business email address.' },
+        { status: 400 }
+      );
+    }
+
+    // Check for existing submission with same email
+    const existingSubmission = await prisma.ebookSubmission.findUnique({
+      where: { email: sanitizedData.email },
+    });
+
+    if (existingSubmission) {
+      // Update existing record with new information but don't create duplicate
+      await prisma.ebookSubmission.update({
+        where: { email: sanitizedData.email },
+        data: {
+          fullName: sanitizedData.fullName,
+          phoneNumber: sanitizedData.phoneNumber,
+          useCase: sanitizedData.useCase,
+          ipAddress: clientIP,
+          userAgent: userAgent,
+          updatedAt: new Date(),
+        },
+      });
+
+      return NextResponse.json({
+        success: true,
+        message: 'Information updated successfully.',
+        downloadUrl:
+          'https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf',
+        isExisting: true,
+      });
+    }
+
+    // Create new submission record
+    const submission = await prisma.ebookSubmission.create({
+      data: {
+        fullName: sanitizedData.fullName,
+        email: sanitizedData.email,
+        phoneNumber: sanitizedData.phoneNumber,
+        useCase: sanitizedData.useCase,
+        ipAddress: clientIP,
+        userAgent: userAgent,
+        source: 'website',
+      },
+    });
+
+    // Log successful submission only in development
+    if (process.env.NODE_ENV === 'development') {
+      console.log(
+        `New ebook submission: ${submission.id} - ${sanitizedData.email}`
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Thank you for your submission!',
+      downloadUrl:
+        'https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf',
+      submissionId: submission.id,
+    });
+  } catch (error) {
+    // Log errors only in development, use proper error service in production
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Ebook submission error:', error);
+    }
+    // TODO: In production, send to error monitoring service (e.g., Sentry)
+
+    // Handle Zod validation errors
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        {
+          error: 'Invalid form data.',
+          details: error.issues.map(err => ({
+            field: err.path.join('.'),
+            message: err.message,
+          })),
+        },
+        { status: 400 }
+      );
+    }
+
+    // Handle Prisma unique constraint errors
+    if (error instanceof Error && error.message.includes('Unique constraint')) {
+      return NextResponse.json(
+        { error: 'An account with this email already exists.' },
+        { status: 409 }
+      );
+    }
+
+    // Generic error response
+    return NextResponse.json(
+      { error: 'An unexpected error occurred. Please try again.' },
+      { status: 500 }
+    );
+  }
+}
+
+// Handle other HTTP methods
+export async function GET() {
+  return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });
+}

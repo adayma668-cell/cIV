@@ -16,8 +16,11 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to your error reporting service
-    console.error('Global error:', error);
+    // Log the error only in development
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Global error:', error);
+    }
+    // TODO: In production, send to error monitoring service (e.g., Sentry)
 
     // Track error in analytics
     if (typeof window !== 'undefined' && 'gtag' in window) {

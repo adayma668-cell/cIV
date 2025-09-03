@@ -11,18 +11,19 @@ const Footer: React.FC = () => {
     {
       location: 'USA',
       address:
-        '10151 Deerwood Park, Blvd Bldg 200, Suite 250, Jacksonville, FL 32256, USA',
+        '10151 Deerwood Park Boulevard, Suite 250, Building 200, Deerwood Park Center, Jacksonville',
       phone: '+1 302-319-4827',
     },
     {
       location: 'USA NORTHEAST',
-      address: '1055 Westlakes Drive, Suite 300, Berwyn, PA 19312, USA',
+      address:
+        '1055 Westlakes Drive, 3 Westlakes, Suite 300, Berwyn, Pennsylvania, USA',
       phone: '+1 484-238-6915',
     },
     {
       location: 'INDIA',
       address:
-        'H-1, Shrinivas, Bhramani Park Hirawadi Road, Panchvati, Nashik, Maharashtra, 422003,INDIA',
+        'H-1 Shrinivas, Bhramani Park, Hirawadi Road, Panchvati, Nashik, Maharashtra, 422003, INDIA',
       phone: '+91 81049 82660',
     },
   ];
