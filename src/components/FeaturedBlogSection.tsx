@@ -33,7 +33,7 @@ const FeaturedBlogSection: React.FC = () => {
       image:
         '/blog images/ Transform Validation with Continuous Intelligent Validation.png',
       slug: 'transform-validation-with-continuous-intelligent-validation',
-      url: 'https://www.continuousintelligence.ai/blog-post/transform-validation-with-continuous-intelligent-validation',
+      url: 'https://www.continuousintelligence.ai/blog/transform-validation-with-continuous-intelligent-validation',
       author: {
         name: 'Nagesh Nama',
         image: '/blog authors/Nagesh Nama.jpg',
@@ -50,7 +50,7 @@ const FeaturedBlogSection: React.FC = () => {
       image:
         '/blog images/Continuous Intelligent Validation (cIV) for Software Testing.png',
       slug: 'continuous-intelligent-validation-civ-software-testing',
-      url: 'https://www.continuousintelligence.ai/blog-post/continuous-intelligent-validation-civ-software-testing',
+      url: 'https://www.continuousintelligence.ai/blog/continuous-intelligent-validation-civ-software-testing',
       author: {
         name: 'Nagesh Nama',
         image: '/blog authors/Nagesh Nama.jpg',
