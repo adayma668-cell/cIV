@@ -33,18 +33,18 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
           <div className="flex items-center justify-center space-x-2 sm:space-x-3 text-center">
             <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-300 animate-pulse flex-shrink-0" />
             <span className="text-xs sm:text-sm font-medium text-white leading-tight">
-              ⚡ Transform GxP validation with AI! Vibe Validation: 80% faster,
-              100% compliant.
+              ⚡ Ready to Scale Smart Manufacturing? Start Your DataOps Journey
+              Today
             </span>
           </div>
           {/* Learn More Button */}
           <a
-            href="https://www.continuousintelligence.ai/blog-post/vibe-validation-future-ai-native-gxp-compliance"
+            href="https://www.forbes.com/councils/forbestechcouncil/2025/09/10/industrialdataops-for-manufacturing-a-practitioners-overview/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white"
           >
-            <span>Learn More</span>
+            <span>Discover how</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>

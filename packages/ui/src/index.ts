@@ -9,11 +9,11 @@ export {
   CardContent,
 } from './components/card';
 export { CustomCursor } from './components/custom-cursor';
-export { ParticleTextEffect } from './components/particle-text-effect';
+// export { ParticleTextEffect } from './components/particle-text-effect';
 
 // Layout Components
 export { AnnouncementBar } from './components/AnnouncementBar';
-export { default as SplashScreen } from './components/SplashScreen';
+// export { default as SplashScreen } from './components/SplashScreen';
 
 // Feature Components
 export { HeroSection } from './components/HeroSection';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import SplashScreen from '@/components/SplashScreen';
+// import SplashScreen from '@/components/SplashScreen';
 import CustomCursor from '@/components/ui/custom-cursor';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
@@ -15,21 +15,21 @@ import Footer from '@/components/Footer';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 
 // Static splash screen data
-const staticSplashData = {
-  brandName: 'cIV',
-  tagline: 'Continuous Intelligence Validation',
-  backgroundColor: '#000000',
-  textColor: '#ffffff',
-  animationSettings: {
-    duration: 12,
-  },
-  skipButton: {
-    show: false, // Disabled to prevent interference with particle animation
-    text: 'Skip',
-    position: 'top-right' as const,
-  },
-  isActive: true,
-};
+// const staticSplashData = {
+//   brandName: 'cIV',
+//   tagline: 'Continuous Intelligence Validation',
+//   backgroundColor: '#000000',
+//   textColor: '#ffffff',
+//   animationSettings: {
+//     duration: 12,
+//   },
+//   skipButton: {
+//     show: false, // Disabled to prevent interference with particle animation
+//     text: 'Skip',
+//     position: 'top-right' as const,
+//   },
+//   isActive: true,
+// };
 
 // Main Landing Page Component
 function LandingPageContent() {
@@ -158,36 +158,34 @@ function LandingPageContent() {
 }
 
 export default function HomePage() {
-  const [showSplash, setShowSplash] = useState(true);
+  // const [showSplash, setShowSplash] = useState(true);
 
-  useEffect(() => {
-    // If splash screen is disabled, skip it entirely
-    if (!staticSplashData.isActive) {
-      setShowSplash(false);
-    }
-  }, []);
+  // useEffect(() => {
+  //   // If splash screen is disabled, skip it entirely
+  //   if (!staticSplashData.isActive) {
+  //     setShowSplash(false);
+  //   }
+  // }, []);
 
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-  };
+  // const handleSplashComplete = () => {
+  //   setShowSplash(false);
+  // };
 
-  // Show landing page content if no splash or splash disabled
-  if (!showSplash) {
-    return <LandingPageContent />;
-  }
+  // Show landing page content directly (splash screen disabled)
+  return <LandingPageContent />;
 
-  return (
-    <>
-      {/* Splash Screen */}
-      {showSplash && staticSplashData.isActive && (
-        <SplashScreen
-          data={staticSplashData}
-          onComplete={handleSplashComplete}
-        />
-      )}
+  // return (
+  //   <>
+  //     {/* Splash Screen */}
+  //     {showSplash && staticSplashData.isActive && (
+  //       <SplashScreen
+  //         data={staticSplashData}
+  //         onComplete={handleSplashComplete}
+  //       />
+  //     )}
 
-      {/* Landing content */}
-      {!showSplash && <LandingPageContent />}
-    </>
-  );
+  //     {/* Landing content */}
+  //     {!showSplash && <LandingPageContent />}
+  //   </>
+  // );
 }
