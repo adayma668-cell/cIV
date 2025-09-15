@@ -13,6 +13,7 @@ import FeaturedBlogSection from '@/components/FeaturedBlogSection';
 import FAQSection from '@/components/FAQSection';
 import Footer from '@/components/Footer';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
+import { PopupModal } from '@/components/popup';
 
 // Static splash screen data
 // const staticSplashData = {
@@ -126,6 +127,7 @@ function LandingPageContent() {
 
       <main id="main-content" role="main">
         <HeroSection />
+        <PopupModal />
 
         <section aria-label="Our Services">
           <ServicesSection />
