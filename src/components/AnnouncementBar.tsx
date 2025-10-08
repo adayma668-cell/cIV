@@ -38,7 +38,7 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
           </div>
           {/* Learn More Button */}
           <a
-            href="https://www.forbes.com/councils/forbestechcouncil/2025/09/10/industrialdataops-for-manufacturing-a-practitioners-overview/"
+            href="https://www.continuousintelligence.ai/service/continuous-data-integrity-posture-management-cdipm"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white"

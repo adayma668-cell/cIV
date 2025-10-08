@@ -55,7 +55,7 @@ export function PopupModal({
     // Close popup and open Forbes article
     handleClose();
     window.open(
-      'https://www.forbes.com/councils/forbestechcouncil/2025/09/10/industrialdataops-for-manufacturing-a-practitioners-overview/',
+      'https://www.continuousintelligence.ai/service/continuous-data-integrity-posture-management-cdipm',
       '_blank'
     );
   };
