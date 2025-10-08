@@ -11,8 +11,9 @@ const Footer: React.FC = () => {
     {
       location: 'USA HEADQUARTERS',
       address: [
-        '10151 Deerwood Park',
-        'Blvd Bldg 200, Suite 250',
+        '10151 Deerwood Park Boulevard,', 
+        'Suite 250, Building 200,',
+        'Deerwood Park Center,',
         'Jacksonville, FL 32256',
         'USA',
       ],
@@ -20,76 +21,36 @@ const Footer: React.FC = () => {
     },
     {
       location: 'USA NORTHEAST LOCATION',
-      address: ['1055 Westlakes Drive', 'Suite 300', 'Berwyn, PA 19312', 'USA'],
+      address: ['1055 Westlakes Drive,',
+        '3 Westlakes,',
+        'Suite 300,',
+        'Berwyn, Pennsylvania, USA'],
       phone: '+1 484-238-6915',
     },
     {
-      location: 'INDIA LOCATION',
+      location: 'NASHIK',
       address: [
-        'H-1, Shrinivas, Bhramani Park Hirawadi Road, Panchvati',
-        'Nashik, Maharashtra, 422003',
+        '411, 4th Floor Regus,',
+        'Uttam Towers,',
+        'Sharanpur Link Road,',
+        'Nashik, Maharashtra 422005',
+        'INDIA', 
+      ],
+      phone: '+91 81049 82660',
+    },
+    {
+      location: 'MUMBAI',
+      address: [
+        'A-2003, Hiranandani Regent Hills,',
+        'Cliff Ave, Hiranandani Gardens,',
+        'Powai, Mumbai,',
+        'Maharashtra 400076',
         'INDIA',
       ],
       phone: '+91 81049 82660',
     },
   ];
 
-  const usefulLinks: Array<{
-    title: string;
-    links: Array<string | { text: string; url: string }>;
-  }> = [
-    {
-      title: 'Company',
-      links: [
-        { text: 'About', url: 'https://www.continuousintelligence.ai/about' },
-        {
-          text: 'Partners',
-          url: 'https://www.continuousintelligence.ai/partners',
-        },
-        {
-          text: 'Terms & Conditions',
-          url: 'https://www.continuousintelligence.ai/terms-and-condition',
-        },
-        {
-          text: 'Privacy and Policies',
-          url: 'https://www.continuousintelligence.ai/privacy-and-policy',
-        },
-      ],
-    },
-    {
-      title: 'Resources',
-      links: [
-        {
-          text: 'Success Stories',
-          url: 'https://www.continuousintelligence.ai/success-stories',
-        },
-        {
-          text: 'Trust Center',
-          url: 'https://www.continuousintelligence.ai/trust-center',
-        },
-        {
-          text: 'Careers',
-          url: 'https://www.continuousintelligence.ai/careers',
-        },
-        { text: 'FAQs', url: 'https://www.continuousintelligence.ai/faqs' },
-      ],
-    },
-    {
-      title: '',
-      links: [
-        { text: 'Events', url: 'https://www.continuousintelligence.ai/event' },
-        { text: 'Blogs', url: 'https://www.continuousintelligence.ai/blog' },
-        {
-          text: 'Press Releases',
-          url: 'https://www.continuousintelligence.ai/press-release',
-        },
-        {
-          text: 'ContinuousTV',
-          url: 'https://www.continuousintelligence.ai/continuoustv',
-        },
-      ],
-    },
-  ];
 
   return (
     <>
@@ -123,7 +84,7 @@ const Footer: React.FC = () => {
         {/* Main Footer Content */}
         <div className="relative z-10">
           {/* Top Section */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
             {/* Header with Logo and Social */}
             <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-12 pb-8">
               <div className="mb-6 lg:mb-0">
@@ -217,68 +178,184 @@ const Footer: React.FC = () => {
               </div>
             </div>
 
-            {/* Main Footer Content */}
-            <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 lg:gap-8">
-              {/* Get In Touch - 3 Offices */}
-              <div className="lg:col-span-3 flex flex-col">
+            {/* Main Footer Content - Matching screenshot layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              {/* Left Side - Get In Touch with 2x2 Office Grid */}
+              <div className="lg:col-span-7">
                 <h3 className="text-xl font-bold text-gray-900 mb-6">
-                  Get In Touch
+                  Get in touch
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
+                {/* 2x2 Grid for Offices */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                   {offices.map((office, index) => (
-                    <div key={index} className="space-y-3 flex flex-col">
-                      <h4 className="font-semibold text-gray-800 text-sm">
+                    <div key={index} className="space-y-2">
+                      <h4 className="font-semibold text-gray-900 text-sm uppercase tracking-wide">
                         {office.location}
                       </h4>
-                      <div className="space-y-2 text-sm flex-1">
+                      <div className="space-y-1 text-sm">
                         <div className="text-gray-600 leading-relaxed">
-                          {office.address.map((line, index) => (
-                            <div key={index}>{line}</div>
+                          {office.address.map((line, lineIndex) => (
+                            <div key={lineIndex}>{line}</div>
                           ))}
                         </div>
-                        <p className="text-gray-600">{office.phone}</p>
+                        <p className="text-gray-600 font-medium pt-1">{office.phone}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Useful Links Columns - Mobile optimized layout */}
-              <div className="lg:col-span-3 space-y-6">
-                {/* Mobile: Company and Resources side by side */}
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
-                  {usefulLinks.map((column, index) => (
-                    <div key={index} className="flex flex-col">
-                      {column.title && (
-                        <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-3 lg:mb-6">
-                          {column.title}
-                        </h3>
-                      )}
-                      {!column.title && (
-                        <div className="h-[calc(1.125rem*1.5+0.75rem)] lg:h-[calc(1.25rem*1.5+1.5rem)]"></div>
-                      )}
-                      <ul className="space-y-2 lg:space-y-4 flex-1">
-                        {column.links.map((link, linkIndex) => (
-                          <li key={linkIndex}>
-                            <a
-                              href={typeof link === 'object' ? link.url : '#'}
-                              target={
-                                typeof link === 'object' ? '_blank' : undefined
-                              }
-                              rel={
-                                typeof link === 'object'
-                                  ? 'noopener noreferrer'
-                                  : undefined
-                              }
-                              className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm block py-0.5 lg:py-1 leading-tight lg:leading-normal"
-                            >
-                              {typeof link === 'object' ? link.text : link}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+              {/* Right Side - Company, Resources, and More Columns (3 columns) */}
+              <div className="lg:col-span-5">
+                {/* Add invisible heading to match left side spacing */}
+                <div className="h-[calc(1.22rem*1.5)] mb-6"></div>
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                  {/* Company Column */}
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-4">
+                      Company
+                    </h3>
+                    <ul className="space-y-3">
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/about"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          About
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/partners"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Partners
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/terms-and-condition"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Terms & Conditions
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/privacy-and-policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Privacy and Policies
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Resources Column */}
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-4">
+                      Resources
+                    </h3>
+                    <ul className="space-y-3">
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/success-stories"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Success Stories
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/trust-center"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Trust Center
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/careers"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Careers
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/faqs"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          FAQs
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* More Column */}
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-4">
+                      More
+                    </h3>
+                    <ul className="space-y-3">
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/event"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Events
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/blog"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Blogs
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/press-release"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          Press Releases
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.continuousintelligence.ai/continuoustv"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-600 hover:text-gray-900 transition-colors duration-200 text-sm"
+                        >
+                          ContinuousTV
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>

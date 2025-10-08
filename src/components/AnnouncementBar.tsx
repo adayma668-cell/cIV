@@ -33,8 +33,7 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
           <div className="flex items-center justify-center space-x-2 sm:space-x-3 text-center">
             <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-300 animate-pulse flex-shrink-0" />
             <span className="text-xs sm:text-sm font-medium text-white leading-tight">
-              ⚡ Ready to Scale Smart Manufacturing? Start Your DataOps Journey
-              Today
+              Scale AI Safely with Trusted Data. Explore cDIPM Solutions
             </span>
           </div>
           {/* Learn More Button */}
@@ -44,7 +43,7 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
             rel="noopener noreferrer"
             className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white"
           >
-            <span>Discover how</span>
+            <span>Learn More</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
