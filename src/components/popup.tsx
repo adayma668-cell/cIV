@@ -16,7 +16,7 @@ export function PopupModal({
   isOpen: controlledIsOpen,
   onClose: controlledOnClose,
   autoShow = true,
-  delay = 10000,
+  delay = 5000,
 }: PopupModalProps) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [hasBeenShown, setHasBeenShown] = useState(false);
