@@ -115,7 +115,7 @@ export function PopupModal({
                 {/* Main Heading */}
                 <div className="mt-8 mb-3">
                   <h2 className="text-3xl font-bold text-gray-900 dark:text-white leading-tight">
-                    Continuous Data Integrity<br />Posture Management (cDIPM)
+                    Continuous Data Integrity Posture Management (cDIPM)
                   </h2>
                 </div>
 
