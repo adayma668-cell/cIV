@@ -205,7 +205,7 @@ export async function POST(request: NextRequest) {
         success: true,
         message: 'Information updated successfully.',
         downloadUrl:
-          'https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf',
+          'https://cdn.prod.website-files.com/6772727ca500299a8b9f1021/68ed05743d4163849e5ee8f6_cIV%20e-book%20Version%202.pdf',
         isExisting: true,
       });
     }

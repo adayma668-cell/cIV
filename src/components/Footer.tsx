@@ -14,7 +14,7 @@ const Footer: React.FC = () => {
         '10151 Deerwood Park Boulevard,', 
         'Suite 250, Building 200,',
         'Deerwood Park Center,',
-        'Jacksonville, FL 32256',
+        'Jacksonville, FL - 32256',
         'USA',
       ],
       phone: '+1 302-319-4827',
@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
       location: 'India Office - Mumbai',
       address: [
         'Teloz Spaces, AJ House,',
-        '1st floor, Suite 6 -11,',
+        '1st floor, Suite 6 - 11,',
         'Marol Maroshi Rd, Gamdevi,',
         'Andheri (E), Mumbai - 400059',
       ],

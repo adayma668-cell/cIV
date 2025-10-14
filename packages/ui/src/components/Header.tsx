@@ -466,7 +466,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
             {/* Desktop CTA Buttons */}
             <div className="hidden md:flex items-center space-x-3 lg:space-x-4 xl:space-x-5">
               <a
-                href="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6883658d557a124398b44f28_cIV%20e-book%20Version%202.pdf"
+                href="https://cdn.prod.website-files.com/6772727ca500299a8b9f1021/68ed05743d4163849e5ee8f6_cIV%20e-book%20Version%202.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center bg-white backdrop-blur-sm border border-gray-300 text-black hover:bg-gray-50 hover:text-black px-5 lg:px-6 xl:px-7 py-2.5 lg:py-3 text-sm lg:text-base rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ease-out transform active:scale-95 font-medium"
