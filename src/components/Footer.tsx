@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
       location: 'India Office - Nashik',
       address: [
         'Regus - Uttam Towers,',
-        '411-412, 4th Floor,',
+        '411 - 412, 4th Floor,',
         'Sharanpur Link Rd.,',
         'Nashik - 422005', 
         ],
@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
       location: 'India Office - Mumbai',
       address: [
         'Teloz Spaces, AJ House,',
-        '1st floor, Suite 6-11,',
+        '1st floor, Suite 6 -11,',
         'Marol Maroshi Rd, Gamdevi,',
         'Andheri (E), Mumbai - 400059',
       ],

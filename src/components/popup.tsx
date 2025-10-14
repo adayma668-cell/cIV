@@ -188,7 +188,7 @@ export function PopupModal({
                     onClick={handleCTA}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-900 dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-100 text-white dark:text-gray-900 font-semibold text-sm rounded-xl transition-all duration-300 shadow-md hover:shadow-lg group"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-[#06C284] dark:bg-white hover:bg-[#013599] dark:hover:bg-gray-100 text-white dark:text-gray-900 font-semibold text-sm rounded-full transition-all duration-300 shadow-md hover:shadow-lg group"
                   >
                     <span>Explore Solutions</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
