@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import WebVitals from '@/components/WebVitals';
-import GoogleAnalytics from '@/components/GoogleAnalytics';
-import ApolloTracking from '@/components/ApolloTracking';
+import { ApolloTracking } from '@/components/ApolloTracking';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -242,14 +241,7 @@ export default function RootLayout({
         suppressHydrationWarning={true}
       >
         {/* Tracking Scripts */}
-        {process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID && (
-          <GoogleAnalytics
-            measurementId={process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID}
-          />
-        )}
-        {process.env.NEXT_PUBLIC_APOLLO_APP_ID && (
-          <ApolloTracking appId={process.env.NEXT_PUBLIC_APOLLO_APP_ID} />
-        )}
+        <ApolloTracking />
 
         {/* Analytics and Performance Monitoring */}
         <WebVitals />

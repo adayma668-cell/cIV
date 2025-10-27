@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 
-export function Analytics() {
+export function ApolloTracking() {
   return (
     <>
       {/* Google Analytics 4 (GA4) */}
