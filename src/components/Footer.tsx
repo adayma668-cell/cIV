@@ -14,8 +14,7 @@ const Footer: React.FC = () => {
         '10151 Deerwood Park Boulevard,', 
         'Suite 250, Building 200,',
         'Deerwood Park Center,',
-        'Jacksonville, FL - 32256',
-        'USA',
+        'Jacksonville, FL - 32256, USA'
       ],
       phone: '+1 302-319-4827',
     },
