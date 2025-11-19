@@ -2,24 +2,28 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight, Shield, CheckCircle2, Zap } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { X } from 'lucide-react';
 
 interface PopupModalProps {
   isOpen?: boolean;
   onClose?: () => void;
   autoShow?: boolean;
   delay?: number;
+  imageUrl?: string;
+  linkUrl?: string;
 }
 
 export function PopupModal({
   isOpen: controlledIsOpen,
   onClose: controlledOnClose,
   autoShow = true,
-  delay = 5000,
+  delay = 2000,
+  imageUrl = 'https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6915d764da58fe5b33177078_Bhargavji%20and%20Jitendraji%20announcement.png',
+  linkUrl = 'https://www.linkedin.com/posts/nageshnama_thrilled-to-welcome-two-exceptional-leaders-activity-7395173697499852800-lenE/?utm_source=share&utm_medium=member_desktop',
 }: PopupModalProps) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [hasBeenShown, setHasBeenShown] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   // Use controlled state if provided, otherwise use internal state
   const isOpen =
@@ -51,13 +55,16 @@ export function PopupModal({
     onClose();
   };
 
-  const handleCTA = () => {
-    // Close popup and open Forbes article
-    handleClose();
-    window.open(
-      'https://www.continuousintelligence.ai/service/continuous-data-integrity-posture-management-cdipm',
-      '_blank'
-    );
+  const handleImageClick = () => {
+    // Open link in new tab
+    window.open(linkUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  // Handle backdrop click
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      handleClose();
+    }
   };
 
   return (
@@ -69,139 +76,73 @@ export function PopupModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.3 }}
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
-            onClick={handleClose}
+            onClick={handleBackdropClick}
           />
 
-          {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            onClick={e => e.stopPropagation()}
+          {/* Modal Container */}
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8"
+            onClick={handleBackdropClick}
           >
-            <Card className="relative max-w-md w-full mx-auto bg-gradient-to-br from-[#F5F5F0] to-white dark:from-gray-900 dark:to-gray-800 border-0 overflow-hidden rounded-3xl shadow-lg">
-              {/* Decorative background shapes - similar to the image */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-yellow-100/30 to-orange-100/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-100/20 to-blue-100/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
-
-              {/* Special Offer Badge */}
-              <div className="absolute top-6 left-6 z-10">
-                <motion.div
-                  initial={{ scale: 0, rotate: -10 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: 0.1, type: "spring" }}
-                  className="px-3 py-1.5 bg-gradient-to-r from-orange-200 to-orange-100 dark:from-orange-800 dark:to-orange-700 rounded-lg shadow-sm"
-                >
-                  <span className="text-xs font-semibold text-gray-800 dark:text-white">
-                    Compliance Solution
-                  </span>
-                </motion.div>
-              </div>
-
-              {/* Close Button - Simple and Clean */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="relative w-full max-w-[90vw] sm:max-w-[85vw] md:max-w-[75vw] lg:max-w-[65vw] xl:max-w-[55vw] 2xl:max-w-[50vw]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button - Floating Above Image */}
               <button
                 onClick={handleClose}
-                className="absolute top-6 right-6 z-20 p-1.5 rounded-lg hover:bg-gray-200/50 dark:hover:bg-gray-700/50 transition-colors duration-200"
+                className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 z-20 p-2 sm:p-2.5 rounded-full bg-white/95 hover:bg-white dark:bg-gray-900/95 dark:hover:bg-gray-900 shadow-lg hover:shadow-xl transition-all duration-200 group"
                 aria-label="Close popup"
               >
-                <X className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                <X className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700 dark:text-gray-300 group-hover:rotate-90 transition-transform duration-300" />
               </button>
 
-              <CardContent className="relative p-8 z-10">
-                {/* Main Heading */}
-                <div className="mt-8 mb-3">
-                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white leading-tight">
-                    Continuous Data Integrity Posture Management (cDIPM)
-                  </h2>
-                </div>
-
-                {/* Subheading */}
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-                  Turn compliance into competitive advantage with AI-powered validation.
-                </p>
-
-                {/* How it works section */}
-                <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">
-                    Key Features:
-                  </h3>
-                  
-                  <div className="space-y-3">
-                    {/* Feature 1 */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 }}
-                      className="flex items-start gap-3"
-                    >
-                      <div className="flex-shrink-0 mt-0.5">
-                        <Shield className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-                      </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        Achieve <span className="font-semibold text-gray-900 dark:text-white">ALCOA+ validation at scale</span> with automated compliance
-                      </p>
-                    </motion.div>
-
-                    {/* Feature 2 */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 }}
-                      className="flex items-start gap-3"
-                    >
-                      <div className="flex-shrink-0 mt-0.5">
-                        <Zap className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-                      </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        Powered by <span className="font-semibold text-gray-900 dark:text-white">AI-driven monitoring</span> for real-time insights
-                      </p>
-                    </motion.div>
-
-                    {/* Feature 3 */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.4 }}
-                      className="flex items-start gap-3"
-                    >
-                      <div className="flex-shrink-0 mt-0.5">
-                        <CheckCircle2 className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-                      </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        Reduce audit time with <span className="font-semibold text-gray-900 dark:text-white">automated documentation</span>
-                      </p>
-                    </motion.div>
+              {/* Image Card */}
+              <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-2xl">
+                {/* Clickable Image Container */}
+                <button
+                  onClick={handleImageClick}
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                  className="relative block w-full cursor-pointer transition-all duration-300 ease-out"
+                  style={{
+                    transform: isHovered ? 'scale(1.01)' : 'scale(1)',
+                  }}
+                >
+                  {/* Image */}
+                  <div className="relative w-full h-auto">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imageUrl}
+                      alt="xLM Partnership Leaders Announcement"
+                      className="w-full h-auto object-cover rounded-xl sm:rounded-2xl"
+                      style={{
+                        display: 'block',
+                        maxHeight: '70vh',
+                        opacity: isHovered ? 0.95 : 1,
+                        transition: 'opacity 0.3s ease',
+                      }}
+                    />
                   </div>
-                </div>
 
-                {/* CTA Section - Similar to "Your invite link" */}
-                <div className="mt-6">
-                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
-                    Learn more about cDIPM:
-                  </h3>
-                  
-                  <motion.button
-                    onClick={handleCTA}
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-[#06C284] dark:bg-white hover:bg-[#013599] dark:hover:bg-gray-100 text-white dark:text-gray-900 font-semibold text-sm rounded-full transition-all duration-300 shadow-md hover:shadow-lg group"
-                  >
-                    <span>Explore Solutions</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </motion.button>
-                </div>
-
-                {/* Footer text */}
-                <p className="text-xs text-gray-500 dark:text-gray-500 mt-4 text-center">
-                  Transform your compliance strategy with enterprise-grade data integrity
-                </p>
-              </CardContent>
-            </Card>
-          </motion.div>
+                  {/* Hover Overlay - Subtle */}
+                  {isHovered && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent rounded-xl sm:rounded-2xl pointer-events-none"
+                    />
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>
