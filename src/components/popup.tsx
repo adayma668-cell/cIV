@@ -4,12 +4,32 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
+/**
+ * Popup Modal Component
+ *
+ * Displays an announcement modal showcasing xLM's AI Application Development Center
+ * in Nashik, Maharashtra. Features:
+ * - Auto-shows after a delay (default 2 seconds)
+ * - Session-based display (once per visit)
+ * - Clickable image that links to company information
+ * - Smooth animations with Framer Motion
+ * - Responsive design with hover effects
+ *
+ * Current Announcement: "xLM launches AI Application Development Center" in Nashik, Maharashtra
+ * with the tagline "Innovate with us"
+ */
 interface PopupModalProps {
+  /** Controlled state for opening/closing the modal */
   isOpen?: boolean;
+  /** Callback function when modal is closed */
   onClose?: () => void;
+  /** Whether to automatically show the popup after delay */
   autoShow?: boolean;
+  /** Delay in milliseconds before auto-showing (default: 2000ms) */
   delay?: number;
+  /** URL of the image to display (default: '/popup_image.png') */
   imageUrl?: string;
+  /** URL to navigate to when image is clicked (default: company about page) */
   linkUrl?: string;
 }
 
@@ -18,8 +38,8 @@ export function PopupModal({
   onClose: controlledOnClose,
   autoShow = true,
   delay = 2000,
-  imageUrl = 'https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6915d764da58fe5b33177078_Bhargavji%20and%20Jitendraji%20announcement.png',
-  linkUrl = 'https://www.linkedin.com/posts/nageshnama_thrilled-to-welcome-two-exceptional-leaders-activity-7395173697499852800-lenE/?utm_source=share&utm_medium=member_desktop',
+  imageUrl = '/popup_image.png',
+  linkUrl = 'https://www.continuousintelligence.ai/about',
 }: PopupModalProps) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [hasBeenShown, setHasBeenShown] = useState(false);
@@ -120,7 +140,7 @@ export function PopupModal({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imageUrl}
-                      alt="xLM Partnership Leaders Announcement"
+                      alt="xLM launches AI Application Development Center in Nashik, Maharashtra - Innovate with us"
                       className="w-full h-auto object-cover rounded-xl sm:rounded-2xl"
                       style={{
                         display: 'block',

@@ -28,23 +28,23 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
             : 'max-w-none px-4 sm:px-6 lg:px-8 xl:px-10'
         }`}
       >
-        <div className="flex flex-col sm:flex-row items-center justify-center py-2.5 sm:py-3 gap-2 sm:gap-3">
+        <div className="flex items-center justify-start sm:justify-center py-2.5 sm:py-3 gap-2 sm:gap-3">
+          {/* Emoji */}
+          <span className="text-yellow-300 text-sm sm:text-base flex-shrink-0">✨</span>
+          
           {/* Announcement Content */}
-          <div className="flex items-center justify-center space-x-2 sm:space-x-3 text-center">
-            <span className="text-yellow-300 text-sm sm:text-base flex-shrink-0">⚡</span>
-            <span className="text-xs sm:text-sm font-medium text-white leading-tight">
-              Meet xLM&apos;s New Partnership Leaders – Dr. Joshi & Jitendra
-              Rathod!
-            </span>
-          </div>
-          {/* Discover How Button */}
+          <span className="text-xs sm:text-sm font-medium text-white leading-tight text-left sm:text-center flex-1 min-w-0">
+            We&apos;ve opened our Nashik AI Application Development Hub—driving the future of intelligent compliance!
+          </span>
+          
+          {/* Learn More Button */}
           <a
-            href="https://www.linkedin.com/posts/nageshnama_thrilled-to-welcome-two-exceptional-leaders-activity-7395173697499852800-lenE/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADLzZYwBExNnO5beiJwwJBFmIyG651das4Y"
+            href="https://www.linkedin.com/posts/nageshnama_announcing-the-launch-of-our-new-ai-application-ugcPost-7397595023304974336-NEEu/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAe2o0BFR7vhnjH-LXMbX2_0Ozgj2iSDdE"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white"
+            className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white whitespace-nowrap"
           >
-            <span>Discover how</span>
+            <span>Learn more</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
