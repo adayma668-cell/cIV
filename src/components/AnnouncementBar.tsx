@@ -28,23 +28,20 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
             : 'max-w-none px-4 sm:px-6 lg:px-8 xl:px-10'
         }`}
       >
-        <div className="flex items-center justify-start sm:justify-center py-2.5 sm:py-3 gap-2 sm:gap-3">
-          {/* Emoji */}
-          <span className="text-yellow-300 text-sm sm:text-base flex-shrink-0">✨</span>
-          
+        <div className="flex items-center justify-center py-2.5 sm:py-3 gap-3">
           {/* Announcement Content */}
-          <span className="text-xs sm:text-sm font-medium text-white leading-tight text-left sm:text-center flex-1 min-w-0">
-            We&apos;ve opened our Nashik AI Application Development Hub—driving the future of intelligent compliance!
+          <span className="text-xs sm:text-sm font-medium text-white leading-tight text-center flex-1 sm:flex-none">
+            🔴 Upcoming Live Event: Bringing AI & IIoT into Environmental Monitoring. Dec 11 @ 2:00 PM EST.
           </span>
           
-          {/* Learn More Button */}
+          {/* Reserve Spot Button */}
           <a
-            href="https://www.linkedin.com/posts/nageshnama_announcing-the-launch-of-our-new-ai-application-ugcPost-7397595023304974336-NEEu/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAe2o0BFR7vhnjH-LXMbX2_0Ozgj2iSDdE"
+            href="https://www.linkedin.com/events/revolutionizinggxpcompliancewit7389686964033257472/theater/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white whitespace-nowrap"
           >
-            <span>Learn more</span>
+            <span>Reserve Spot</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
