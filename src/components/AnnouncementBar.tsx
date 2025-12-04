@@ -36,7 +36,7 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
           
           {/* Reserve Spot Button */}
           <a
-            href="https://www.linkedin.com/events/revolutionizinggxpcompliancewit7389686964033257472/theater/"
+            href="https://continuousintelligence.online/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white whitespace-nowrap"

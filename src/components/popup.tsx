@@ -286,7 +286,7 @@ export function PopupModal({
 
                   {/* Button */}
                   <a
-                    href="https://www.linkedin.com/events/revolutionizinggxpcompliancewit7389686964033257472/theater/"
+                    href="https://continuousintelligence.online/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex justify-center items-center bg-[#1a1a1a] text-white px-10 py-3.5 min-w-[200px] rounded-full font-bold text-[15px] transition-all duration-300 hover:-translate-y-1 hover:bg-black hover:shadow-xl shadow-md mx-auto md:mx-0 w-full md:w-auto"
