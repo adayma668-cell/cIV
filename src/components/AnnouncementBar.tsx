@@ -31,17 +31,17 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
         <div className="flex items-center justify-center py-2.5 sm:py-3 gap-3">
           {/* Announcement Content */}
           <span className="text-xs sm:text-sm font-medium text-white leading-tight text-center flex-1 sm:flex-none">
-            🔴 Upcoming Live Event: Bringing AI & IIoT into Environmental Monitoring. Dec 11 @ 2:00 PM EST.
+          🏆 Featured in Forbes: CEO Nagesh Nama breaks down the seismic shift of &quot;Annex 22&quot; in Pharma AI.
           </span>
           
           {/* Reserve Spot Button */}
           <a
-            href="https://continuousintelligence.online/"
+            href="https://www.forbes.com/councils/forbestechcouncil/2025/12/02/annex-22-why-ai-regulation-in-pharma-manufacturing-matters-more-than-ever/?utm_campaign=Social%20Member%20Articles&utm_content=360324967&utm_medium=social&utm_source=linkedin&hss_channel=lcp-11075183"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-1 text-xs sm:text-sm font-semibold hover:text-yellow-300 transition-colors duration-200 ease-out flex-shrink-0 text-white whitespace-nowrap"
           >
-            <span>Reserve Spot</span>
+            <span>Read Now</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
