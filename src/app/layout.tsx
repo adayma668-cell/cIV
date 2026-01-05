@@ -5,6 +5,7 @@ import WebVitals from '@/components/WebVitals';
 import { ApolloTracking } from '@/components/ApolloTracking';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
+import Script from 'next/script';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -248,6 +249,7 @@ export default function RootLayout({
         <SpeedInsights />
         <Analytics />
         {children}
+        <Script src="https://cdn.jotfor.ms/agent/embedjs/019b8564ff417a04802079073db0329c22b2/embed.js" />
       </body>
     </html>
   );
