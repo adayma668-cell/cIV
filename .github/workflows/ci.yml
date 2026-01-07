@@ -169,10 +169,6 @@ jobs:
           # NextAuth Configuration
           NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
           NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
-          
-          # Analytics (optional - using defaults if not set)
-          NEXT_PUBLIC_GA4_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_GA4_MEASUREMENT_ID || 'G-239LVXTJFE' }}
-          NEXT_PUBLIC_APOLLO_APP_ID: ${{ secrets.NEXT_PUBLIC_APOLLO_APP_ID || '68cc6c05ed9891001de61f2b' }}
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
