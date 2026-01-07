@@ -97,6 +97,19 @@ jobs:
       - name: Commit and push formatting changes
         if: steps.format-check.outcome == 'failure' && steps.verify-changed-files.outputs.changed == 'true'
         run: |
+          # Check if we're on a protected branch (staging or main)
+          BRANCH_NAME="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+          
+          if [[ "$BRANCH_NAME" == "staging" ]] || [[ "$BRANCH_NAME" == "main" ]]; then
+            echo "⚠️  Running on protected branch: $BRANCH_NAME"
+            echo "⚠️  Cannot auto-commit formatting changes to protected branches"
+            echo "⚠️  Please format your code locally before pushing:"
+            echo "    npm run format"
+            echo ""
+            echo "❌ Formatting check failed on protected branch"
+            exit 1
+          fi
+          
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           
