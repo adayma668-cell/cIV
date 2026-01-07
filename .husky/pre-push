@@ -1,0 +1,50 @@
+# Check if we should skip (can be set as environment variable)
+if [ "$SKIP_ACT" = "true" ]; then
+  echo "ℹ️  SKIP_ACT is set to true - skipping local validation"
+  exit 0
+fi
+
+# Skip pre-push hook in CI environments (GitHub Actions, Vercel, etc.)
+if [ "$CI" = "true" ] || [ "$GITHUB_ACTIONS" = "true" ] || [ "$VERCEL" = "1" ]; then
+  echo "ℹ️  Running in CI environment - skipping pre-push hook"
+  exit 0
+fi
+
+# Get current branch name
+CURRENT_BRANCH=$(git branch --show-current)
+
+# Only run act for development and main branches (not staging)
+if [ "$CURRENT_BRANCH" != "development" ] && [ "$CURRENT_BRANCH" != "main" ]; then
+  echo "ℹ️  Current branch: $CURRENT_BRANCH"
+  echo "ℹ️  Skipping local validation (only runs on 'development' and 'main' branches)"
+  exit 0
+fi
+
+echo "📋 Current branch: $CURRENT_BRANCH"
+echo "🚀 Running local GitHub Actions check with act..."
+
+if ! command -v act &> /dev/null; then
+    echo "❌ 'act' is not installed. Please install it to run checks locally."
+    echo "Visit https://github.com/nektos/act for installation instructions."
+    echo ""
+    echo "To bypass this check (not recommended), run: git push --no-verify"
+    echo ""
+    echo "⚠️  Continuing without local validation..."
+    exit 0
+fi
+
+# Run CI workflow locally
+# We use --reuse to reuse containers, speeding up subsequent runs
+# We target ci.yml specifically
+act push -W .github/workflows/ci.yml --reuse
+
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+    echo "❌ Local GitHub Actions failed. Please fix the issues above."
+    echo "You can bypass this check with: git push --no-verify"
+    exit 1
+fi
+
+echo "✅ Local checks passed."
+

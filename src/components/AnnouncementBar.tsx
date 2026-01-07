@@ -33,7 +33,7 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
           <span className="text-xs sm:text-sm font-medium text-white leading-tight text-center flex-1 sm:flex-none">
             ✓ GDPR | ISO 27001 | SOC 2 Type II — Discover our new Trust Center
           </span>
-          
+
           {/* Explore Button */}
           <a
             href="https://www.continuousintelligence.ai/trust-center"

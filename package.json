@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prepare": "husky || true",
     "dev": "next dev",
     "validate-env": "node scripts/validate-env.js",
     "prebuild": "npm run validate-env",
@@ -64,10 +65,12 @@
     "zod": "^4.1.5"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
     "@commitlint/cli": "^19.6.0",
     "@commitlint/config-conventional": "^19.6.0",
     "@eslint/eslintrc": "^3",
     "@next/bundle-analyzer": "^15.4.1",
+    "@octokit/rest": "^21.0.2",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",
@@ -82,6 +85,7 @@
     "eslint": "^9.32.0",
     "eslint-config-next": "15.3.5",
     "eslint-config-prettier": "^10.1.5",
+    "husky": "^9.1.7",
     "prettier": "^3.6.2",
     "semantic-release": "^25.0.2",
     "tailwindcss": "^4",
