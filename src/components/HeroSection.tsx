@@ -326,11 +326,13 @@ export function HeroSection() {
                   >
                     {/* Continuous shimmer effect */}
                     <div className="absolute inset-0 -translate-x-full group-hover/extended:animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent z-0" />
-                    
+
                     {/* Pulse animation ring */}
                     <div className="absolute inset-0 rounded-full border-2 border-[#06C285]/30 animate-pulse z-0" />
 
-                    <span className="relative z-10 text-white/90 group-hover/extended:text-white transition-colors">Watch Full Extended Demo</span>
+                    <span className="relative z-10 text-white/90 group-hover/extended:text-white transition-colors">
+                      Watch Full Extended Demo
+                    </span>
                     <ArrowRight className="relative z-10 w-3 h-3 sm:w-4 sm:h-4 text-white/90 group-hover/extended:text-white transition-transform duration-300 group-hover/extended:translate-x-1" />
                   </button>
                 </div>

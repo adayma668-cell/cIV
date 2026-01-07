@@ -61,7 +61,12 @@ const ModalContent = memo(
 
 ModalContent.displayName = 'ModalContent';
 
-export function VideoModal({ isOpen, onClose, videoId, startTime }: VideoModalProps) {
+export function VideoModal({
+  isOpen,
+  onClose,
+  videoId,
+  startTime,
+}: VideoModalProps) {
   const [mounted, setMounted] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -78,30 +83,27 @@ export function VideoModal({ isOpen, onClose, videoId, startTime }: VideoModalPr
   }, []);
 
   // Accessibility: Focus trap implementation
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Tab') {
-        const modalElement = modalRef.current;
-        if (!modalElement) return;
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Tab') {
+      const modalElement = modalRef.current;
+      if (!modalElement) return;
 
-        const focusableElements = modalElement.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
+      const focusableElements = modalElement.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
 
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
 
-        if (e.shiftKey && document.activeElement === firstElement) {
-          e.preventDefault();
-          lastElement?.focus();
-        } else if (!e.shiftKey && document.activeElement === lastElement) {
-          e.preventDefault();
-          firstElement?.focus();
-        }
+      if (e.shiftKey && document.activeElement === firstElement) {
+        e.preventDefault();
+        lastElement?.focus();
+      } else if (!e.shiftKey && document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement?.focus();
       }
-    },
-    []
-  );
+    }
+  }, []);
 
   useEffect(() => {
     setMounted(true);
