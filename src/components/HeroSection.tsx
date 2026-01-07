@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Image from 'next/image';
 import { Play, ArrowRight } from 'lucide-react';
 import { useSectionParallax } from '@/hooks/useParallax';
@@ -159,14 +159,44 @@ export function HeroSection() {
     isOpen: false,
     videoId: '',
   });
+  const [isVideoTransitioning, setIsVideoTransitioning] = useState(false);
 
-  const openVideo = (videoId: string, startTime?: number) => {
-    setVideoConfig({
-      isOpen: true,
-      videoId,
-      startTime,
-    });
-  };
+  // Prevent race conditions with functional state updates and transition lock
+  const openVideo = useCallback(
+    (videoId: string, startTime?: number) => {
+      if (isVideoTransitioning) return; // Prevent rapid clicks
+
+      setIsVideoTransitioning(true);
+
+      setVideoConfig(prev => ({
+        ...prev,
+        isOpen: true,
+        videoId,
+        startTime,
+      }));
+
+      // Reset transition lock after animation completes
+      setTimeout(() => {
+        setIsVideoTransitioning(false);
+      }, 300); // Match animation duration
+    },
+    [isVideoTransitioning]
+  );
+
+  const closeVideo = useCallback(() => {
+    if (isVideoTransitioning) return;
+
+    setIsVideoTransitioning(true);
+
+    setVideoConfig(prev => ({
+      ...prev,
+      isOpen: false,
+    }));
+
+    setTimeout(() => {
+      setIsVideoTransitioning(false);
+    }, 300);
+  }, [isVideoTransitioning]);
 
   return (
     <section
@@ -314,7 +344,7 @@ export function HeroSection() {
           {/* Video Modal */}
           <VideoModal
             isOpen={videoConfig.isOpen}
-            onClose={() => setVideoConfig(prev => ({ ...prev, isOpen: false }))}
+            onClose={closeVideo}
             videoId={videoConfig.videoId}
             startTime={videoConfig.startTime}
           />
