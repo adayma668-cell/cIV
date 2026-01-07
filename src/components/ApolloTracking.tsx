@@ -7,13 +7,13 @@ export function ApolloTracking() {
     <>
       {/* Google Analytics 4 (GA4) */}
       <Script
-        src='https://www.googletagmanager.com/gtag/js?id=G-239LVXTJFE'
-        strategy='afterInteractive'
-        id='ga4-script'
+        src="https://www.googletagmanager.com/gtag/js?id=G-239LVXTJFE"
+        strategy="afterInteractive"
+        id="ga4-script"
       />
       <Script
-        id='ga4-init'
-        strategy='afterInteractive'
+        id="ga4-init"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
   window.dataLayer = window.dataLayer || [];
@@ -27,8 +27,8 @@ export function ApolloTracking() {
 
       {/* Apollo Tracking Script */}
       <Script
-        id='apollo-init'
-        strategy='afterInteractive'
+        id="apollo-init"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             function initApollo(){

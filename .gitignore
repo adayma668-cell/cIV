@@ -95,6 +95,9 @@ Desktop.ini
 tmp/
 temp/
 
+# Local documentation (not committed to repo)
+temp-docs/
+
 # Optional npm cache directory
 .npm
 
