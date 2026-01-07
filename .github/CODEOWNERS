@@ -1,0 +1,37 @@
+# Global code owners for cIV Project
+# Replace @AbhishekShuklaxLM with actual GitHub usernames
+
+* @AbhishekShuklaxLM
+
+# Specific directories
+/.github/ @AbhishekShuklaxLM
+/src/components/ @AbhishekShuklaxLM  
+/src/app/ @AbhishekShuklaxLM
+/public/ @AbhishekShuklaxLM
+/packages/ @AbhishekShuklaxLM
+
+# Configuration files
+package.json @AbhishekShuklaxLM
+*.config.js @AbhishekShuklaxLM
+*.config.ts @AbhishekShuklaxLM
+*.config.mjs @AbhishekShuklaxLM
+.env* @AbhishekShuklaxLM
+tsconfig.json @AbhishekShuklaxLM
+
+# Database and Prisma
+/prisma/ @AbhishekShuklaxLM
+DATABASE_SETUP.md @AbhishekShuklaxLM
+
+# Documentation
+README.md @AbhishekShuklaxLM
+*.md @AbhishekShuklaxLM
+
+# Workflows and CI
+/.github/workflows/ @AbhishekShuklaxLM
+
+# Scripts
+/scripts/ @AbhishekShuklaxLM
+
+# Deployment
+vercel.json @AbhishekShuklaxLM
+

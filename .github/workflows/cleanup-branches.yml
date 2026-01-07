@@ -1,0 +1,55 @@
+name: Cleanup Feature Branches
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - development
+
+permissions:
+  contents: write
+
+jobs:
+  delete-branch:
+    name: Delete Merged Feature Branch
+    runs-on: ubuntu-latest
+    if: |
+      github.event.pull_request.merged == true && 
+      (startsWith(github.head_ref, 'feature/') || 
+       startsWith(github.head_ref, 'fix/') || 
+       startsWith(github.head_ref, 'bugfix/') ||
+       startsWith(github.head_ref, 'docs/') ||
+       startsWith(github.head_ref, 'refactor/') ||
+       startsWith(github.head_ref, 'test/'))
+    steps:
+      - name: Delete feature branch
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const branchName = context.payload.pull_request.head.ref;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            console.log(`🗑️  Deleting merged branch: ${branchName}`);
+
+            try {
+              await github.rest.git.deleteRef({
+                owner,
+                repo,
+                ref: `heads/${branchName}`,
+              });
+              console.log(`✅ Successfully deleted branch: ${branchName}`);
+              
+              // Post comment on PR
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: context.payload.pull_request.number,
+                body: `🎉 Branch \`${branchName}\` has been automatically deleted after merge. Thank you for keeping our repository clean!`
+              });
+            } catch (error) {
+              console.error(`❌ Failed to delete branch: ${error.message}`);
+              // Don't fail the workflow if branch deletion fails
+            }
+
