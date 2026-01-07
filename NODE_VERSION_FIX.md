@@ -5,6 +5,7 @@
 CI was failing with two errors:
 
 ### 1. Unsupported Engine Error
+
 ```
 npm warn EBADENGINE Unsupported engine {
   package: '@semantic-release/npm@13.1.3',
@@ -14,6 +15,7 @@ npm warn EBADENGINE Unsupported engine {
 ```
 
 ### 2. Lock File Out of Sync
+
 ```
 npm error Missing: @anthropic-ai/sdk@0.32.1 from lock file
 npm error Missing: @octokit/rest@21.1.1 from lock file
@@ -39,11 +41,13 @@ npm error Missing: @octokit/rest@21.1.1 from lock file
 ### 1. Updated Node.js Version in All Workflows
 
 **Files Changed:**
+
 - `.github/workflows/ci.yml` - All 6 jobs updated to Node 22
 - `.github/workflows/ai-review.yml` - Updated to Node 22
 - `.github/workflows/release.yml` - Updated to Node 22
 
 **Before:**
+
 ```yaml
 - name: Setup Node.js
   uses: actions/setup-node@v4
@@ -53,6 +57,7 @@ npm error Missing: @octokit/rest@21.1.1 from lock file
 ```
 
 **After:**
+
 ```yaml
 - name: Setup Node.js
   uses: actions/setup-node@v4
@@ -64,11 +69,13 @@ npm error Missing: @octokit/rest@21.1.1 from lock file
 ### 2. Updated package-lock.json
 
 **Command Run:**
+
 ```bash
 npm install
 ```
 
 **Result:**
+
 - Added 34 packages
 - Removed 2 packages
 - Total packages: 1,336
@@ -137,6 +144,7 @@ npm ci  # Now works without errors
 ### Update Your Node.js Version
 
 #### Using nvm (recommended):
+
 ```bash
 nvm install 22
 nvm use 22
@@ -144,12 +152,14 @@ nvm alias default 22
 ```
 
 #### Using Homebrew (macOS):
+
 ```bash
 brew install node@22
 brew link --overwrite node@22
 ```
 
 #### Using Official Installer:
+
 Download from https://nodejs.org/ (LTS version)
 
 ### Verify Installation
@@ -178,7 +188,7 @@ npm install
 ### If Local Build Fails
 
 1. **Update Node**: Use Node 22 or higher
-2. **Clean Install**: 
+2. **Clean Install**:
    ```bash
    rm -rf node_modules package-lock.json
    npm install
@@ -194,6 +204,7 @@ This fix is part of PR #5: **Implement Comprehensive Git Workflow Improvements**
 **Commit:** `fix(ci): update Node.js version to 22 and sync package-lock.json`
 
 **Files Changed:**
+
 - `.github/workflows/ci.yml`
 - `.github/workflows/ai-review.yml`
 - `.github/workflows/release.yml`
@@ -226,4 +237,3 @@ When updating packages that require newer Node versions:
 **Fixed**: January 7, 2026  
 **Commit**: `102cea0`  
 **Status**: ✅ Resolved
-

@@ -184,13 +184,16 @@ function createReviewChunks(files) {
 
   for (const file of sortedFiles) {
     const contextInfo = extractContextualInfo(file);
-    const fileSize = contextInfo.fullContent ? contextInfo.fullContent.length : file.size;
+    const fileSize = contextInfo.fullContent
+      ? contextInfo.fullContent.length
+      : file.size;
 
     // Start new chunk if:
     // 1. Current chunk would be too large
     // 2. Already have MAX_FILES_PER_CHUNK files
     if (
-      (currentChunkSize + fileSize > MAX_CHUNK_SIZE && currentChunk.length > 0) ||
+      (currentChunkSize + fileSize > MAX_CHUNK_SIZE &&
+        currentChunk.length > 0) ||
       currentChunk.length >= CONFIG.MAX_FILES_PER_CHUNK
     ) {
       chunks.push(currentChunk);
@@ -217,7 +220,10 @@ function createReviewChunks(files) {
  */
 function generateChunkPrompt(filesInChunk, chunkIndex, totalChunks) {
   const fileDescriptions = filesInChunk
-    .map(f => `- **${f.path}** (Priority: ${getPriorityLabel(f.priority)}, ${f.context.summary})`)
+    .map(
+      f =>
+        `- **${f.path}** (Priority: ${getPriorityLabel(f.priority)}, ${f.context.summary})`
+    )
     .join('\n');
 
   let prompt = `You are an expert Senior Software Engineer and Security Architect reviewing code in 2026.
@@ -331,14 +337,19 @@ async function reviewChunk(anthropic, filesInChunk, chunkIndex, totalChunks) {
     const review = message.content[0].text;
 
     // Update metrics
-    metrics.tokensUsed += message.usage.input_tokens + message.usage.output_tokens;
+    metrics.tokensUsed +=
+      message.usage.input_tokens + message.usage.output_tokens;
     metrics.filesReviewed += filesInChunk.length;
     metrics.reviewChunks++;
 
     // Check if response was truncated
     if (message.stop_reason === 'max_tokens') {
-      console.warn(`⚠️  WARNING: Response truncated for chunk ${chunkIndex + 1}`);
-      console.warn(`   Consider reducing MAX_FILES_PER_CHUNK or increasing MAX_OUTPUT_TOKENS`);
+      console.warn(
+        `⚠️  WARNING: Response truncated for chunk ${chunkIndex + 1}`
+      );
+      console.warn(
+        `   Consider reducing MAX_FILES_PER_CHUNK or increasing MAX_OUTPUT_TOKENS`
+      );
     }
 
     return {
@@ -473,7 +484,9 @@ async function main() {
 
   if (chunks.length > 10) {
     console.warn(`\n⚠️  WARNING: ${chunks.length} chunks detected!`);
-    console.warn(`   This is a very large change. Consider breaking into smaller PRs.`);
+    console.warn(
+      `   This is a very large change. Consider breaking into smaller PRs.`
+    );
     console.warn(`   Review quality may degrade with such large changesets.\n`);
   }
 
@@ -512,7 +525,9 @@ async function main() {
 
   // Post to GitHub if in CI
   if (process.env.ACT === 'true') {
-    console.log('\n✅ Review completed (running in act - skipping GitHub comment)');
+    console.log(
+      '\n✅ Review completed (running in act - skipping GitHub comment)'
+    );
     return;
   }
 
@@ -549,10 +564,14 @@ async function main() {
 
   // Print final metrics
   console.log('\n📊 Final Metrics:');
-  console.log(`   - Files reviewed: ${metrics.filesReviewed}/${metrics.totalFiles}`);
+  console.log(
+    `   - Files reviewed: ${metrics.filesReviewed}/${metrics.totalFiles}`
+  );
   console.log(`   - Tokens used: ${metrics.tokensUsed.toLocaleString()}`);
   console.log(`   - Review chunks: ${metrics.reviewChunks}`);
-  console.log(`   - Duration: ${((Date.now() - metrics.startTime) / 1000).toFixed(2)}s`);
+  console.log(
+    `   - Duration: ${((Date.now() - metrics.startTime) / 1000).toFixed(2)}s`
+  );
   console.log('\n✅ Enhanced AI Review Complete!\n');
 }
 
@@ -560,4 +579,3 @@ main().catch(error => {
   console.error('❌ Fatal error:', error);
   process.exit(1);
 });
-

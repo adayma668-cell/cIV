@@ -18,10 +18,12 @@ The AI code review workflow **did not exist** in the `cIV` project. It was only 
 ### 1. AI Review Workflow (`.github/workflows/ai-review.yml`)
 
 **Triggers on:**
+
 - Pull requests to `development`, `staging`, `main`
 - Direct pushes to `development`, `staging`, `main`
 
 **Features:**
+
 - Claude 4.5 Sonnet AI analysis
 - Priority-based file review (security files first)
 - Chunked processing (handles large PRs)
@@ -31,6 +33,7 @@ The AI code review workflow **did not exist** in the `cIV` project. It was only 
 ### 2. AI Reviewer Script (`scripts/ai-reviewer.js`)
 
 **Reviews for:**
+
 - 🔒 Security vulnerabilities (OWASP Top 10, SQL injection, XSS, CSRF)
 - 🐛 Logic errors (race conditions, null pointers, edge cases)
 - ⚡ Performance issues (re-renders, memory leaks, N+1 queries)
@@ -40,6 +43,7 @@ The AI code review workflow **did not exist** in the `cIV` project. It was only 
 ### 3. Dependencies
 
 Added to `package.json`:
+
 - `@anthropic-ai/sdk` - For Claude AI integration
 - `@octokit/rest` - For GitHub API interactions
 
@@ -50,11 +54,13 @@ Added to `package.json`:
 ### ❌ `update-wiki-release.yml`
 
 **Why removed:**
+
 - The `cIV` repository does not have a GitHub Wiki enabled
 - Workflow would fail on every release
 - No wiki pages exist to update
 
 **If you need this later:**
+
 1. Enable Wiki in GitHub Settings
 2. Create required wiki pages
 3. Re-add the workflow
@@ -84,12 +90,14 @@ npm install
 ## How It Works
 
 ### Pull Request Flow:
+
 1. PR opened/updated → Workflow triggers
 2. Generates diff between branches
 3. Claude analyzes changes
 4. Posts review as PR comment
 
 ### Push Flow:
+
 1. Push to branch → Workflow triggers
 2. Generates diff from previous commit
 3. Claude analyzes changes
@@ -100,6 +108,7 @@ npm install
 ## Cost Estimate
 
 **Claude 4.5 Sonnet Pricing:**
+
 - Small PR (5 files): ~$0.10 - $0.20
 - Medium PR (20 files): ~$0.50 - $1.00
 - Large PR (50 files): ~$2.00 - $5.00
@@ -125,11 +134,13 @@ node scripts/ai-reviewer.js test.diff
 ## Troubleshooting
 
 **AI review not running?**
+
 - Check `ANTHROPIC_API_KEY` is set in GitHub Secrets
 - Verify workflow triggers on correct branches
 - Check Actions tab for workflow logs
 
 **No comments appearing?**
+
 - Verify workflow has proper permissions
 - Check script output in workflow logs
 - Ensure `GITHUB_TOKEN` is available
@@ -147,4 +158,3 @@ node scripts/ai-reviewer.js test.diff
 
 **Created**: January 7, 2026  
 **Commit**: `feat(ci): add AI code review workflow`
-
