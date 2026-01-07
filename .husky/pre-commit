@@ -1,0 +1,24 @@
+# Skip pre-commit hook in CI environments (GitHub Actions, Vercel, etc.)
+if [ "$CI" = "true" ] || [ "$GITHUB_ACTIONS" = "true" ] || [ "$VERCEL" = "1" ]; then
+  echo "ℹ️  Running in CI environment - skipping pre-commit hook"
+  exit 0
+fi
+
+echo "🔒 Running secret detection..."
+
+# Run custom secret check script
+node scripts/check-secrets.js
+
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ Secret detection failed! Please fix the issues above."
+  echo "💡 Tip: Use environment variables instead of hardcoding secrets."
+  exit 1
+fi
+
+echo "✅ Secret detection passed!"
+echo ""
+echo "🧪 Running lint and type check..."
+
+npm run lint && npm run typecheck
+
