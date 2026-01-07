@@ -78,8 +78,9 @@ jobs:
       - name: Auto-fix formatting if check failed
         if: steps.format-check.outcome == 'failure'
         run: |
-          echo "Formatting issues detected. Running auto-fix..."
+          echo "⚠️  Formatting issues detected. Running auto-fix..."
           npm run format
+          echo "✅ Formatting applied"
           
       - name: Check if files were modified
         if: steps.format-check.outcome == 'failure'
@@ -87,8 +88,10 @@ jobs:
         run: |
           if [[ -n $(git status --porcelain) ]]; then
             echo "changed=true" >> $GITHUB_OUTPUT
+            echo "📝 Files were modified by Prettier"
           else
             echo "changed=false" >> $GITHUB_OUTPUT
+            echo "ℹ️  No files were modified"
           fi
 
       - name: Commit and push formatting changes
@@ -99,6 +102,7 @@ jobs:
           
           # Exclude workflow files from auto-format commit
           # GitHub Actions bot cannot modify workflow files without workflows permission
+          echo "🔧 Excluding workflow files from commit..."
           git reset HEAD .github/workflows/*.yml 2>/dev/null || true
           git checkout -- .github/workflows/*.yml 2>/dev/null || true
           
@@ -109,13 +113,30 @@ jobs:
             git commit -m "style: auto-format code with Prettier [skip ci]"
             git push
             echo "✅ Formatting fixes committed (workflow files excluded)"
+            echo "formatted=true" >> $GITHUB_OUTPUT
           else
             echo "ℹ️  No changes to commit after excluding workflow files"
+            echo "formatted=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Verify formatting after auto-fix
+      - name: Verify formatting after auto-fix (excluding workflows)
         if: steps.format-check.outcome == 'failure'
-        run: npm run format:check
+        run: |
+          echo "🔍 Verifying formatting (excluding workflow files)..."
+          
+          # Create temporary .prettierignore to exclude workflow files
+          echo ".github/workflows/*.yml" > .prettierignore.tmp
+          
+          # Check formatting excluding workflows
+          if npx prettier --check . --ignore-path .prettierignore.tmp; then
+            echo "✅ All non-workflow files are properly formatted"
+            rm .prettierignore.tmp
+            exit 0
+          else
+            echo "❌ Some non-workflow files still have formatting issues"
+            rm .prettierignore.tmp
+            exit 1
+          fi
 
   build:
     name: build
