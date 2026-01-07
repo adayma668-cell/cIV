@@ -52,4 +52,3 @@ jobs:
               console.error(`❌ Failed to delete branch: ${error.message}`);
               // Don't fail the workflow if branch deletion fails
             }
-
