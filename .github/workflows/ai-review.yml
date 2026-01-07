@@ -14,7 +14,7 @@ on:
       - main
 
 permissions:
-  contents: write  # Required for posting commit comments
+  contents: write # Required for posting commit comments
   pull-requests: write
   issues: write
   statuses: write
@@ -78,4 +78,3 @@ jobs:
             // for both PRs and commits to handle the logic in one place.
             // This step is kept if we want to add any fallback logging.
             console.log('Review completed. Comments handled by AI reviewer script.');
-

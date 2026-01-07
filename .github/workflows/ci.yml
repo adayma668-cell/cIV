@@ -81,7 +81,7 @@ jobs:
           echo "⚠️  Formatting issues detected. Running auto-fix..."
           npm run format
           echo "✅ Formatting applied"
-          
+
       - name: Check if files were modified
         if: steps.format-check.outcome == 'failure'
         id: verify-changed-files
@@ -97,17 +97,30 @@ jobs:
       - name: Commit and push formatting changes
         if: steps.format-check.outcome == 'failure' && steps.verify-changed-files.outputs.changed == 'true'
         run: |
+          # Check if we're on a protected branch (staging or main)
+          BRANCH_NAME="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+
+          if [[ "$BRANCH_NAME" == "staging" ]] || [[ "$BRANCH_NAME" == "main" ]]; then
+            echo "⚠️  Running on protected branch: $BRANCH_NAME"
+            echo "⚠️  Cannot auto-commit formatting changes to protected branches"
+            echo "⚠️  Please format your code locally before pushing:"
+            echo "    npm run format"
+            echo ""
+            echo "❌ Formatting check failed on protected branch"
+            exit 1
+          fi
+
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          
+
           # Exclude workflow files from auto-format commit
           # GitHub Actions bot cannot modify workflow files without workflows permission
           echo "🔧 Excluding workflow files from commit..."
           git reset HEAD .github/workflows/*.yml 2>/dev/null || true
           git checkout -- .github/workflows/*.yml 2>/dev/null || true
-          
+
           git add .
-          
+
           # Only commit if there are still changes after excluding workflows
           if ! git diff --quiet --cached; then
             git commit -m "style: auto-format code with Prettier [skip ci]"
@@ -123,10 +136,10 @@ jobs:
         if: steps.format-check.outcome == 'failure'
         run: |
           echo "🔍 Verifying formatting (excluding workflow files)..."
-          
+
           # Create temporary .prettierignore to exclude workflow files
           echo ".github/workflows/*.yml" > .prettierignore.tmp
-          
+
           # Check formatting excluding workflows
           if npx prettier --check . --ignore-path .prettierignore.tmp; then
             echo "✅ All non-workflow files are properly formatted"
@@ -160,12 +173,12 @@ jobs:
           # Database Configuration
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DIRECT_URL: ${{ secrets.DIRECT_URL }}
-          
+
           # Supabase Configuration
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          
+
           # NextAuth Configuration
           NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
           NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
@@ -222,12 +235,12 @@ jobs:
           # Database Configuration
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DIRECT_URL: ${{ secrets.DIRECT_URL }}
-          
+
           # Supabase Configuration
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          
+
           # NextAuth Configuration
           NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
           NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
