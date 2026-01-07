@@ -46,9 +46,11 @@ Related to #(issue_number)
 Add screenshots to help explain your changes.
 
 ### Before:
+
 <!-- Add screenshot -->
 
 ### After:
+
 <!-- Add screenshot -->
 
 ## 🎯 Focus Areas for Reviewers
@@ -77,4 +79,3 @@ Add any additional information that would be helpful for reviewers.
 - [ ] Branch is up to date with base branch
 - [ ] Documentation updated if needed
 - [ ] CHANGELOG.md updated (if applicable)
-

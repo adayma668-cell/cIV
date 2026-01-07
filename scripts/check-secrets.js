@@ -25,7 +25,8 @@ const colors = {
 const SECRET_PATTERNS = [
   {
     name: 'Generic API Key',
-    pattern: /(?:api[_-]?key|apikey|api[_-]?token)\s*[:=]\s*['"]?([a-zA-Z0-9_\-]{20,})['"]?/gi,
+    pattern:
+      /(?:api[_-]?key|apikey|api[_-]?token)\s*[:=]\s*['"]?([a-zA-Z0-9_\-]{20,})['"]?/gi,
     severity: 'HIGH',
   },
   {
@@ -35,7 +36,8 @@ const SECRET_PATTERNS = [
   },
   {
     name: 'AWS Secret Key',
-    pattern: /aws[_-]?secret[_-]?access[_-]?key\s*[:=]\s*['"]?([a-zA-Z0-9/+=]{40})['"]?/gi,
+    pattern:
+      /aws[_-]?secret[_-]?access[_-]?key\s*[:=]\s*['"]?([a-zA-Z0-9/+=]{40})['"]?/gi,
     severity: 'CRITICAL',
   },
   {
@@ -55,17 +57,20 @@ const SECRET_PATTERNS = [
   },
   {
     name: 'Supabase Keys',
-    pattern: /(?:supabase[_-]?(?:service[_-]?role[_-]?)?key)\s*[:=]\s*['"]([^'"]{20,})['"](?!\s*\/\/\s*placeholder|test|example)/gi,
+    pattern:
+      /(?:supabase[_-]?(?:service[_-]?role[_-]?)?key)\s*[:=]\s*['"]([^'"]{20,})['"](?!\s*\/\/\s*placeholder|test|example)/gi,
     severity: 'CRITICAL',
   },
   {
     name: 'Database Connection String',
-    pattern: /(?:DATABASE_URL|DIRECT_URL)\s*=\s*['"]?(?:postgresql|postgres):\/\/[^:]+:[^@]+@[^\s'"]+['"]?/gi,
+    pattern:
+      /(?:DATABASE_URL|DIRECT_URL)\s*=\s*['"]?(?:postgresql|postgres):\/\/[^:]+:[^@]+@[^\s'"]+['"]?/gi,
     severity: 'CRITICAL',
   },
   {
     name: 'Generic Secret/Token',
-    pattern: /(?:secret|token|password|passwd|pwd)\s*[:=]\s*['"]([^'"]{8,})['"](?!\s*\/\/\s*placeholder|test|example|dummy)/gi,
+    pattern:
+      /(?:secret|token|password|passwd|pwd)\s*[:=]\s*['"]([^'"]{8,})['"](?!\s*\/\/\s*placeholder|test|example|dummy)/gi,
     severity: 'MEDIUM',
   },
   {
@@ -192,7 +197,10 @@ function scanFileContent(filePath, content) {
       // Get the matched text (redact if it's a full secret)
       let matchedText = match[0];
       if (matchedText.length > 50) {
-        matchedText = matchedText.substring(0, 20) + '...[REDACTED]...' + matchedText.slice(-10);
+        matchedText =
+          matchedText.substring(0, 20) +
+          '...[REDACTED]...' +
+          matchedText.slice(-10);
       }
 
       findings.push({
@@ -212,16 +220,22 @@ function scanFileContent(filePath, content) {
  * Main function
  */
 function main() {
-  console.log(`\n${colors.cyan}🔒 Running Custom Secret Detection for cIV...${colors.reset}\n`);
+  console.log(
+    `\n${colors.cyan}🔒 Running Custom Secret Detection for cIV...${colors.reset}\n`
+  );
 
   const stagedFiles = getStagedFiles();
 
   if (stagedFiles.length === 0) {
-    console.log(`${colors.yellow}⚠️  No staged files to check${colors.reset}\n`);
+    console.log(
+      `${colors.yellow}⚠️  No staged files to check${colors.reset}\n`
+    );
     return 0;
   }
 
-  console.log(`${colors.blue}📝 Scanning ${stagedFiles.length} staged file(s)...${colors.reset}\n`);
+  console.log(
+    `${colors.blue}📝 Scanning ${stagedFiles.length} staged file(s)...${colors.reset}\n`
+  );
 
   let hasErrors = false;
   let hasCritical = false;
@@ -232,10 +246,14 @@ function main() {
   if (forbiddenFiles.length > 0) {
     hasErrors = true;
     hasCritical = true;
-    console.log(`${colors.red}❌ CRITICAL: Forbidden files detected!${colors.reset}\n`);
+    console.log(
+      `${colors.red}❌ CRITICAL: Forbidden files detected!${colors.reset}\n`
+    );
     forbiddenFiles.forEach(file => {
       console.log(`   ${colors.red}✗${colors.reset} ${file}`);
-      console.log(`     ${colors.yellow}⚠️  This file should NEVER be committed!${colors.reset}\n`);
+      console.log(
+        `     ${colors.yellow}⚠️  This file should NEVER be committed!${colors.reset}\n`
+      );
     });
   }
 
@@ -288,26 +306,36 @@ function main() {
     };
 
     if (critical.length > 0) {
-      console.log(`${colors.red}🚨 CRITICAL Issues (${critical.length}):${colors.reset}\n`);
+      console.log(
+        `${colors.red}🚨 CRITICAL Issues (${critical.length}):${colors.reset}\n`
+      );
       printFindings(critical, colors.red);
     }
 
     if (high.length > 0) {
-      console.log(`${colors.magenta}⚠️  HIGH Priority Issues (${high.length}):${colors.reset}\n`);
+      console.log(
+        `${colors.magenta}⚠️  HIGH Priority Issues (${high.length}):${colors.reset}\n`
+      );
       printFindings(high, colors.magenta);
     }
 
     if (medium.length > 0) {
-      console.log(`${colors.yellow}⚡ MEDIUM Priority Issues (${medium.length}):${colors.reset}\n`);
+      console.log(
+        `${colors.yellow}⚡ MEDIUM Priority Issues (${medium.length}):${colors.reset}\n`
+      );
       printFindings(medium, colors.yellow);
     }
   }
 
   // Final summary
   if (hasErrors) {
-    console.log(`\n${colors.red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`);
+    console.log(
+      `\n${colors.red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`
+    );
     console.log(`${colors.red}❌ SECRET DETECTION FAILED${colors.reset}`);
-    console.log(`${colors.red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}\n`);
+    console.log(
+      `${colors.red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}\n`
+    );
     console.log(
       `${colors.yellow}⚠️  Please review and fix the issues above before committing.${colors.reset}`
     );
@@ -315,18 +343,28 @@ function main() {
       `${colors.yellow}⚠️  Remove any hardcoded secrets and use environment variables instead.${colors.reset}\n`
     );
     console.log(`${colors.cyan}💡 Tips:${colors.reset}`);
-    console.log(`   • Use .env files for secrets (they should be in .gitignore)`);
-    console.log(`   • Use environment variables in CI/CD (GitHub Secrets, Vercel Env Vars)`);
+    console.log(
+      `   • Use .env files for secrets (they should be in .gitignore)`
+    );
+    console.log(
+      `   • Use environment variables in CI/CD (GitHub Secrets, Vercel Env Vars)`
+    );
     console.log(`   • Never commit API keys, passwords, or tokens`);
-    console.log(`   • Use secret management tools (Doppler, Vault, AWS Secrets Manager)\n`);
+    console.log(
+      `   • Use secret management tools (Doppler, Vault, AWS Secrets Manager)\n`
+    );
 
     if (hasCritical) {
-      console.log(`${colors.red}🚨 CRITICAL secrets detected! Aborting commit.${colors.reset}\n`);
+      console.log(
+        `${colors.red}🚨 CRITICAL secrets detected! Aborting commit.${colors.reset}\n`
+      );
     }
 
     return 1;
   } else {
-    console.log(`${colors.green}✅ No secrets detected in staged files!${colors.reset}\n`);
+    console.log(
+      `${colors.green}✅ No secrets detected in staged files!${colors.reset}\n`
+    );
     return 0;
   }
 }
@@ -334,4 +372,3 @@ function main() {
 // Run the script
 const exitCode = main();
 process.exit(exitCode);
-
