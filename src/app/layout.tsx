@@ -259,7 +259,6 @@ export default function RootLayout({
         <SpeedInsights />
         <Analytics />
         {children}
-        <Script src="https://cdn.jotfor.ms/agent/embedjs/019b8564ff417a04802079073db0329c22b2/embed.js" />
       </body>
     </html>
   );
