@@ -2,18 +2,17 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Shield, Lock, CheckCircle, Key, ArrowRight } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 /**
- * Trust Center Popup Modal Component
+ * cIGA Popup Modal Component
  *
- * Displays the Trust Center announcement with floating security icons.
+ * Displays the cIGA product announcement modal.
  * Features:
  * - Auto-shows after a delay (default 2 seconds)
  * - Session-based display (once per visit)
- * - Responsive design with elegant styling
- * - Animated floating security icons
+ * - Responsive design with animated decorative elements
  * - Hover effects and smooth animations
  */
 interface PopupModalProps {
@@ -42,8 +41,11 @@ export function PopupModal({
   const onClose = controlledOnClose || (() => setInternalIsOpen(false));
 
   useEffect(() => {
+    // SSR safety check
+    if (typeof window === 'undefined') return;
+
     // Check if popup has been shown before (sessionStorage for once per visit)
-    const popupShown = sessionStorage.getItem('popup-shown');
+    const popupShown = sessionStorage.getItem('ciga-popup-shown');
 
     if (
       !popupShown &&
@@ -60,9 +62,27 @@ export function PopupModal({
     }
   }, [autoShow, delay, hasBeenShown, controlledIsOpen]);
 
+  // ESC key handler
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    if (isOpen) {
+      document.addEventListener('keydown', handleEsc);
+      // Prevent body scroll when modal is open
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.removeEventListener('keydown', handleEsc);
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
   const handleClose = () => {
     // Mark popup as shown in sessionStorage (once per visit)
-    sessionStorage.setItem('popup-shown', 'true');
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('ciga-popup-shown', 'true');
+    }
     onClose();
   };
 
@@ -77,75 +97,186 @@ export function PopupModal({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Custom Styles for floating icon animations */}
+          {/* Custom Styles for animations */}
           <style jsx global>{`
-            @keyframes trust-popup-float-1 {
-              0%,
-              100% {
-                transform: translateY(0px) rotate(-3deg);
+            @keyframes ciga-gradientMove {
+              0% {
+                background-position: 0% 0%;
               }
               50% {
-                transform: translateY(-15px) rotate(3deg);
+                background-position: 100% 100%;
+              }
+              100% {
+                background-position: 0% 0%;
               }
             }
 
-            @keyframes trust-popup-float-2 {
-              0%,
-              100% {
-                transform: translateY(0px) rotate(2deg);
+            @keyframes ciga-shimmer {
+              0% {
+                left: -100%;
               }
               50% {
-                transform: translateY(-12px) rotate(-2deg);
+                left: 100%;
+              }
+              100% {
+                left: 100%;
               }
             }
 
-            @keyframes trust-popup-float-3 {
+            @keyframes ciga-pulseShape {
               0%,
               100% {
-                transform: translateY(0px) rotate(-1deg);
+                opacity: 0.9;
+                transform: rotate(-12deg) scale(1);
               }
               50% {
-                transform: translateY(-10px) rotate(1deg);
+                opacity: 0.85;
+                transform: rotate(-12deg) scale(1.02);
               }
             }
 
-            @keyframes trust-popup-float-4 {
+            @keyframes ciga-bounceCircle {
               0%,
               100% {
-                transform: translateY(0px) rotate(1deg);
+                transform: scale(1);
+              }
+              25% {
+                transform: scale(1.03);
               }
               50% {
-                transform: translateY(-8px) rotate(-1deg);
+                transform: scale(0.98);
+              }
+              75% {
+                transform: scale(1.02);
               }
             }
 
-            .trust-popup-floating-icon {
+            @keyframes ciga-bounceGreen {
+              0%,
+              100% {
+                transform: rotate(45deg) scale(1) translateY(0px);
+                opacity: 0.4;
+              }
+              50% {
+                transform: rotate(45deg) scale(1.08) translateY(-10px);
+                opacity: 0.35;
+              }
+            }
+
+            @keyframes ciga-floatPlus1 {
+              0%,
+              100% {
+                transform: translateY(0px) rotate(0deg);
+              }
+              50% {
+                transform: translateY(-10px) rotate(5deg);
+              }
+            }
+
+            @keyframes ciga-floatPlus2 {
+              0%,
+              100% {
+                transform: translateY(0px) rotate(0deg);
+              }
+              50% {
+                transform: translateY(-15px) rotate(-5deg);
+              }
+            }
+
+            @keyframes ciga-floatLayers {
+              0%,
+              100% {
+                transform: translateY(0px);
+              }
+              50% {
+                transform: translateY(-8px);
+              }
+            }
+
+            @keyframes ciga-floatLines {
+              0%,
+              100% {
+                transform: translateY(0px) rotate(0deg);
+              }
+              50% {
+                transform: translateY(-5px) rotate(2deg);
+              }
+            }
+
+            @keyframes ciga-floatTag {
+              0%,
+              100% {
+                transform: rotate(-6deg) translateY(0px);
+              }
+              50% {
+                transform: rotate(-6deg) translateY(-6px);
+              }
+            }
+
+            @keyframes ciga-floatDots {
+              0%,
+              100% {
+                transform: translateY(0px);
+              }
+              50% {
+                transform: translateY(-4px);
+              }
+            }
+
+            .ciga-shimmer-gradient::after {
+              content: '';
               position: absolute;
-              z-index: 20;
-              transition: transform 0.3s ease;
+              top: 0;
+              left: -100%;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+              );
+              animation: ciga-shimmer 4s ease-in-out infinite;
             }
 
-            .trust-popup-floating-icon:hover {
-              transform: scale(1.1) !important;
+            .ciga-animate-pulse-shape {
+              animation: ciga-pulseShape 6s ease-in-out infinite;
             }
 
-            .trust-popup-icon-shield {
-              animation: trust-popup-float-1 6s ease-in-out infinite;
+            .ciga-animate-bounce-green {
+              animation: ciga-bounceGreen 6s ease-in-out infinite;
             }
 
-            .trust-popup-icon-lock {
-              animation: trust-popup-float-2 5s ease-in-out infinite;
-              animation-delay: 1s;
+            .ciga-animate-bounce-circle {
+              animation: ciga-bounceCircle 5s ease-in-out infinite;
             }
 
-            .trust-popup-icon-badge {
-              animation: trust-popup-float-3 7s ease-in-out infinite;
-              animation-delay: 2s;
+            .ciga-animate-float-plus1 {
+              animation: ciga-floatPlus1 3s ease-in-out infinite;
             }
 
-            .trust-popup-icon-key {
-              animation: trust-popup-float-4 6.5s ease-in-out infinite;
-              animation-delay: 0.5s;
+            .ciga-animate-float-plus2 {
+              animation: ciga-floatPlus2 4s ease-in-out infinite;
+            }
+
+            .ciga-animate-float-layers {
+              animation: ciga-floatLayers 5s ease-in-out infinite;
+            }
+
+            .ciga-animate-float-lines {
+              animation: ciga-floatLines 4s ease-in-out infinite;
+            }
+
+            .ciga-animate-float-tag {
+              animation: ciga-floatTag 3.5s ease-in-out infinite;
+            }
+
+            .ciga-animate-float-dots {
+              animation: ciga-floatDots 4s ease-in-out infinite;
+            }
+
+            .ciga-animate-gradient {
+              animation: ciga-gradientMove 8s ease-in-out infinite;
             }
           `}</style>
 
@@ -157,6 +288,9 @@ export function PopupModal({
             transition={{ duration: 0.3 }}
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 overflow-y-auto"
             onClick={handleBackdropClick}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ciga-modal-title"
           >
             {/* Modal Container */}
             <div
@@ -171,131 +305,191 @@ export function PopupModal({
                   duration: 0.4,
                   ease: [0.25, 0.8, 0.25, 1],
                 }}
-                className="relative w-full max-w-[700px] rounded-3xl overflow-hidden flex flex-col md:flex-row border border-white/60 my-auto shadow-[0_25px_50px_-12px_rgba(13,28,18,0.25)]"
-                style={{
-                  background: `radial-gradient(ellipse at center, #ffffff 0%, #f0fdf4 40%, #dbeafe 70%, #eff6ff 100%)`,
-                }}
+                className="relative w-full max-w-[1200px] min-h-[450px] bg-[#003296] overflow-hidden rounded-3xl flex flex-col my-auto transition-transform duration-400 hover:-translate-y-1"
                 onClick={e => e.stopPropagation()}
               >
                 {/* Close Button */}
                 <button
                   onClick={handleClose}
-                  className="absolute top-3 right-3 z-30 p-2 rounded-full hover:bg-white/80 text-gray-600 hover:text-gray-900 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="absolute top-4 right-4 z-30 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all duration-200 backdrop-blur-sm"
                   aria-label="Close popup"
                 >
                   <X className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
 
-                {/* Left Side (Character + Floating Icons) */}
-                <div className="relative w-full md:w-[40%] min-h-[200px] md:min-h-[533px] flex items-center justify-center overflow-hidden rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
-                  {/* Floating Shield Icon */}
-                  <div className="trust-popup-floating-icon trust-popup-icon-shield top-[15px] md:top-[35px] left-[15px] md:left-[25px]">
-                    <div className="w-9 h-9 md:w-[58px] md:h-[58px] bg-[#0d1c12] rounded-xl md:rounded-[18px] flex items-center justify-center shadow-[0_15px_30px_-5px_rgba(13,28,18,0.15)] border-3 md:border-4 border-white rotate-[-6deg]">
-                      <Shield className="w-5 h-5 md:w-7 md:h-7 text-[#0df259]" />
-                    </div>
-                  </div>
+                {/* Background Decorative Elements */}
+                {/* Primary Shape */}
+                <div
+                  className="absolute -top-[10%] -left-[25%] w-1/2 h-[120%] bg-[rgba(6,194,134,0.6)] z-0 overflow-hidden ciga-animate-pulse-shape ciga-shimmer-gradient"
+                  style={{
+                    borderRadius: '43% 57% 68% 32% / 37% 51% 49% 63%',
+                  }}
+                />
 
-                  {/* Floating Lock Icon */}
-                  <div className="trust-popup-floating-icon trust-popup-icon-lock top-[15px] md:top-[65px] right-[15px] md:right-[25px]">
-                    <div className="w-8 h-8 md:w-12 md:h-12 bg-white rounded-[10px] md:rounded-xl flex items-center justify-center shadow-[0_15px_30px_-5px_rgba(13,28,18,0.15)] border border-[#dcfce7] rotate-[12deg]">
-                      <div className="p-1.5 md:p-[7px] bg-[#f0fdf4] rounded-md md:rounded-lg">
-                        <Lock className="w-4 h-4 md:w-[21px] md:h-[21px] text-[#0bc94a]" />
-                      </div>
-                    </div>
-                  </div>
+                {/* Secondary Shape */}
+                <div
+                  className="absolute -bottom-[15%] -right-[10%] w-[40%] h-1/2 bg-[rgba(6,194,134,0.4)] z-0 ciga-animate-bounce-green"
+                  style={{
+                    borderRadius: '43% 57% 68% 32% / 37% 51% 49% 63%',
+                    transform: 'rotate(45deg)',
+                  }}
+                />
 
-                  {/* Floating Badge Icon */}
-                  <div className="trust-popup-floating-icon trust-popup-icon-badge bottom-[15px] md:bottom-[85px] left-[15px] md:left-[22px]">
-                    <div className="w-[30px] h-[30px] md:w-[42px] md:h-[42px] bg-white rounded-xl flex items-center justify-center shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] border border-gray-100">
-                      <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-[#0bc94a]" />
-                    </div>
-                  </div>
+                {/* Circle Outline */}
+                <div className="absolute top-1/4 right-1/4 w-24 h-24 border-[15px] border-white/5 rounded-full z-0 ciga-animate-bounce-circle" />
 
-                  {/* Floating Key Icon */}
-                  <div className="trust-popup-floating-icon trust-popup-icon-key bottom-[15px] md:bottom-[105px] right-[15px] md:right-[22px]">
-                    <div className="w-7 h-7 md:w-9 md:h-9 bg-[#0d1c12] rounded-lg md:rounded-[10px] flex items-center justify-center shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] border-2 border-white/50 rotate-[-12deg]">
-                      <Key className="w-3.5 h-3.5 md:w-[18px] md:h-[18px] text-white" />
-                    </div>
-                  </div>
+                {/* Pattern Dots */}
+                <div
+                  className="absolute inset-0 z-0 opacity-30"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)',
+                    backgroundSize: '20px 20px',
+                  }}
+                />
 
-                  {/* Character Image */}
-                  <div className="relative z-10 w-[95%] h-[95%] flex items-center justify-center pointer-events-none">
-                    <Image
-                      src="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6954f93ed8f8b5ed61e35bb6_lock.png"
-                      alt="Friendly professional character introducing trust center"
-                      width={300}
-                      height={480}
-                      className="w-auto h-[160px] md:h-[480px] object-contain drop-shadow-[0_25px_25px_rgba(0,0,0,0.15)]"
-                      priority
+                {/* Animated Gradient Overlay */}
+                <div
+                  className="absolute inset-0 z-0 ciga-animate-gradient"
+                  style={{
+                    background:
+                      'repeating-linear-gradient(45deg, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 2px, transparent 2px, transparent 10px)',
+                    backgroundSize: '200% 200%',
+                  }}
+                />
+
+                {/* Decorative Plus Signs */}
+                <span className="absolute top-12 right-[30%] text-white/20 text-3xl select-none ciga-animate-float-plus1">
+                  +
+                </span>
+                <span className="absolute bottom-12 left-[30%] text-white/20 text-3xl select-none ciga-animate-float-plus2">
+                  +
+                </span>
+
+                {/* Diagonal Lines Decoration */}
+                <div className="absolute bottom-6 left-6 w-14 h-14 overflow-hidden opacity-10 ciga-animate-float-lines hidden md:block">
+                  <div
+                    className="w-full h-full"
+                    style={{
+                      background:
+                        'repeating-linear-gradient(45deg, white, white 2px, transparent 2px, transparent 10px)',
+                    }}
+                  />
+                </div>
+
+                {/* Layers Icon Decoration */}
+                <div className="absolute bottom-0 right-0 p-5 z-0 opacity-10 ciga-animate-float-layers">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="white"
+                    className="w-[60px] h-[60px] md:w-[100px] md:h-[100px]"
+                  >
+                    <path
+                      d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                      stroke="white"
+                      strokeWidth="1.5"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
+                  </svg>
+                </div>
+
+                {/* Header with Logo */}
+                <div className="relative z-20 flex justify-between items-center p-4 md:p-5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="#003296"
+                        className="w-[18px] h-[18px]"
+                      >
+                        <path d="M12 2.5c-3.9 3.9-5.5 8.1-5.5 12 0 1.3.2 2.5.5 3.5l2-1v3.5c.8.3 1.9.5 3 .5s2.2-.2 3-.5V17l2 1c.3-1 .5-2.2.5-3.5 0-3.9-1.6-8.1-5.5-12zm0 11.5c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM7 22l-2-2 1.5-1.5L8 20v2H7zm10 0l2-2-1.5-1.5L16 20v2h1z" />
+                      </svg>
+                    </div>
+                    <span className="text-white font-extrabold text-base tracking-tight">
+                      cIGA
+                    </span>
                   </div>
                 </div>
 
-                {/* Right Side (Content) */}
-                <div className="flex-1 p-6 md:p-8 flex flex-col justify-center relative z-20">
-                  {/* Badge */}
-                  <div className="flex justify-center md:justify-start mb-3 md:mb-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f0fdf4] border border-[#22c55e]/60 shadow-sm text-[9px] md:text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#0d1c12] hover:bg-[#dcfce7] transition-colors cursor-default">
-                      <Shield className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#0bc94a]" />
-                      New Trust Center
-                    </span>
-                  </div>
-
-                  {/* Heading */}
-                  <h2 className="text-[20px] md:text-[32px] font-extrabold text-[#0d1c12] leading-[1.1] mb-3 md:mb-4 text-center md:text-left tracking-tight">
-                    Safety First.{' '}
-                    <span
-                      className="bg-gradient-to-r from-[#0bc94a] to-[#4ade80] bg-clip-text text-transparent"
-                      style={{
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                      }}
-                    >
-                      Creativity Always.
-                    </span>
-                  </h2>
-
-                  {/* Description */}
-                  <p className="text-[13px] md:text-sm text-gray-600 leading-[1.6] mb-5 md:mb-6 text-center md:text-left font-medium">
-                    We believe your best work happens when you feel secure.
-                    Explore our centralized hub for privacy, security, and
-                    compliance designed to support enterprise and regulatory
-                    requirements.
-                  </p>
-
-                  {/* Features Grid */}
-                  <div className="grid grid-cols-2 gap-2 md:gap-2.5 mb-5 md:mb-6">
-                    {[
-                      'GDPR Compliant',
-                      'ISO 27001',
-                      'SOC 2 Type II',
-                      'Encrypted Data',
-                    ].map(feature => (
-                      <div
-                        key={feature}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100 hover:border-[#bbf7d0] hover:bg-[#f0fdf4]/30 transition-all"
-                      >
-                        <div className="flex-shrink-0 w-5 h-5 md:w-6 md:h-6 rounded-md bg-white border border-gray-100 flex items-center justify-center shadow-sm">
-                          <CheckCircle className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#0bc94a]" />
+                {/* Main Content */}
+                <div className="relative z-10 flex flex-col md:flex-row flex-1 pb-6">
+                  {/* Left Side - Icon Circle */}
+                  <div className="w-full md:w-[40%] flex items-center justify-center p-4 min-h-[160px]">
+                    <div className="relative">
+                      <div className="w-28 h-28 md:w-48 md:h-48 border-[2px] md:border-[3px] border-white/20 rounded-full flex items-center justify-center relative ciga-animate-bounce-circle">
+                        <div
+                          className="absolute inset-[6px] md:inset-[10px] bg-[#06c286] flex items-center justify-center text-white overflow-hidden ciga-shimmer-gradient"
+                          style={{
+                            borderRadius: '43% 57% 68% 32% / 37% 51% 49% 63%',
+                            boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.25)',
+                          }}
+                        >
+                          <Image
+                            src="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/6964f24c977a413c855507c8_xLM%27s%20Applications%20Logo%20Final%20Version%20%20(2).png"
+                            alt="cIGA Logo"
+                            width={144}
+                            height={144}
+                            className="w-[72px] h-[72px] md:w-36 md:h-36 object-contain"
+                          />
                         </div>
-                        <span className="text-[11px] md:text-xs font-bold text-[#0d1c12]">
-                          {feature}
-                        </span>
+
+                        {/* Enterprise Tag */}
+                        <div className="absolute -top-1 -right-2 md:-top-1 md:-right-3 bg-white/10 backdrop-blur-xl px-2 py-1 md:px-3 md:py-1.5 rounded-md border border-white/20 ciga-animate-float-tag">
+                          <span className="text-white font-bold text-[8px] md:text-[10px] uppercase tracking-tight">
+                            Enterprise Ready
+                          </span>
+                        </div>
                       </div>
-                    ))}
+                    </div>
                   </div>
 
-                  {/* CTA Button */}
-                  <div className="flex justify-center md:justify-start">
-                    <a
-                      href="https://www.continuousintelligence.ai/trust-center"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0df259] hover:bg-[#0bc94a] text-[#0d1c12] text-[13px] md:text-sm font-bold rounded-lg transition-all duration-300 shadow-[0_10px_15px_-3px_rgba(187,247,208,1)] hover:shadow-[0_10px_15px_-3px_rgba(134,239,172,1)] hover:-translate-y-0.5 w-full md:w-auto"
-                    >
-                      Explore Trust Center
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </a>
+                  {/* Right Side - Text Content */}
+                  <div className="w-full md:w-[60%] flex flex-col justify-center p-4 md:p-5 md:pl-2 md:pr-8 gap-4 text-center md:text-left">
+                    {/* Title Section */}
+                    <div className="flex flex-col gap-2">
+                      <h2
+                        id="ciga-modal-title"
+                        className="text-white text-xl md:text-[2.5rem] font-extrabold leading-tight tracking-tight"
+                      >
+                        INTRODUCING{' '}
+                        <span className="text-[#06c286]">cIGA</span>
+                      </h2>
+                      <h3 className="text-[#06c286] text-xs md:text-[1.4rem] font-bold tracking-[0.1em] md:tracking-[0.15em] uppercase">
+                        The Future of GxP AUDITING
+                      </h3>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-white/80 text-sm md:text-[1.2rem] max-w-full leading-relaxed">
+                      Revolutionize your vendor Audits with our dynamic
+                      AI-driven platform. Scale faster, audit smarter, and
+                      maintain ironclad GxP standards effortlessly with AI
+                      automation.
+                    </p>
+
+                    {/* Button Section */}
+                    <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4 pt-2">
+                      <a
+                        href="https://www.continuousintelligence.ai/service/continuous-intelligent-gxp-audits-ciga"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-[#06c286] text-white px-6 py-3 md:px-7 md:py-3 rounded-full font-extrabold text-xs md:text-sm tracking-wider transition-all duration-300 hover:bg-[#10b981] hover:scale-105 shadow-[0_10px_15px_-3px_rgba(6,194,134,0.2)]"
+                      >
+                        Explore cIGA
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </div>
+
+                    {/* Progress Dots */}
+                    <div className="flex items-center justify-center md:justify-start gap-2 opacity-40 ciga-animate-float-dots">
+                      <div className="w-8 md:w-10 h-1 bg-[#06c286] rounded-full" />
+                      <div className="w-2 md:w-2.5 h-1 bg-white/30 rounded-full" />
+                      <div className="w-2 md:w-2.5 h-1 bg-white/30 rounded-full" />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -308,7 +502,7 @@ export function PopupModal({
 }
 
 // Hook for manual popup control
-export function usePopupModal() {
+export function useCigaPopupModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   const openPopup = () => setIsOpen(true);
