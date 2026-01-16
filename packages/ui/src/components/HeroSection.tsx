@@ -104,7 +104,7 @@ function LogoCarousel() {
     { name: 'SCA Pharmaceuticals', logo: '/client logos/sca pharma.webp' },
     { name: 'TrialSpark', logo: '/client logos/Trialspark.webp' },
     { name: 'Nestle', logo: '/client logos/Nestle_logo.png' },
-
+    { name: 'Hyland', logo: '/client logos/hyland.png' },
   ];
 
   // Duplicate logos for seamless infinite scroll

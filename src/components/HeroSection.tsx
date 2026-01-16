@@ -103,6 +103,7 @@ function LogoCarousel() {
     { name: 'Romark', logo: '/client logos/Romark.webp' },
     { name: 'SCA Pharmaceuticals', logo: '/client logos/sca pharma.webp' },
     { name: 'TrialSpark', logo: '/client logos/Trialspark.webp' },
+    { name: 'Hyland', logo: '/client logos/hyland.png' },
   ];
 
   // Duplicate logos for seamless infinite scroll
