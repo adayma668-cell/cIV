@@ -101,10 +101,14 @@ export function PopupModal({
           <style jsx global>{`
             @keyframes linkedin-event-grid-move {
               0% {
-                background-position: 0 0, 0 0;
+                background-position:
+                  0 0,
+                  0 0;
               }
               100% {
-                background-position: 60px 60px, 60px 60px;
+                background-position:
+                  60px 60px,
+                  60px 60px;
               }
             }
 
@@ -397,10 +401,11 @@ export function PopupModal({
                   {/* Description */}
                   <p className="max-w-[500px] text-xs sm:text-sm md:text-base leading-relaxed text-gray-500 mb-2 sm:mb-3">
                     Join industry leaders to explore how AI is transforming GxP
-                    environments with <strong className="text-gray-700">Bob Buhlmann</strong>{' '}
+                    environments with{' '}
+                    <strong className="text-gray-700">Bob Buhlmann</strong>{' '}
                     (AstraZeneca) and{' '}
-                    <strong className="text-gray-700">Nagesh Nama</strong> (xLM-Continuous
-                    Intelligence).
+                    <strong className="text-gray-700">Nagesh Nama</strong>{' '}
+                    (xLM-Continuous Intelligence).
                   </p>
 
                   {/* Event Details */}
