@@ -4,37 +4,22 @@
  * Environment Variable Validation Script
  * This script validates that all required environment variables are present
  * before building the application.
- *
- * In CI environments (GitHub Actions), database URLs are optional during build
- * since Next.js doesn't need database connection at build time - only at runtime.
  */
 
-// Check if we're in a CI build environment
-const isCIBuild =
-  process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true';
+// Skip validation in CI environments (GitHub Actions, etc.)
+if (process.env.CI === 'true') {
+  console.log('⏭️  Skipping environment validation in CI environment');
+  process.exit(0);
+}
 
-// Runtime-only variables (not needed for build in CI)
-const runtimeOnlyVars = ['DATABASE_URL', 'DIRECT_URL'];
-
-// Required for all environments (including CI build)
-const requiredEnvVars = [];
+const requiredEnvVars = ['DATABASE_URL', 'DIRECT_URL'];
 
 const optionalEnvVars = [
   'NEXT_PUBLIC_SUPABASE_URL',
   'NEXT_PUBLIC_SUPABASE_ANON_KEY',
-  // Database URLs are optional during CI build, required at runtime
-  ...(isCIBuild ? runtimeOnlyVars : []),
 ];
 
-// In non-CI environments (local dev, Vercel production), require database URLs
-if (!isCIBuild) {
-  requiredEnvVars.push(...runtimeOnlyVars);
-}
-
 console.log('🔍 Validating environment variables...');
-if (isCIBuild) {
-  console.log('ℹ️  CI Build detected - skipping database URL validation');
-}
 
 let hasErrors = false;
 
@@ -82,33 +67,15 @@ if (hasErrors) {
   console.error(
     '💥 Environment validation failed! Missing required variables.'
   );
-  if (isCIBuild) {
-    console.error(
-      '\n📖 For CI builds, ensure required public environment variables are set in GitHub Secrets.'
-    );
-    console.error(
-      '   Database URLs (DATABASE_URL, DIRECT_URL) are only required at runtime.'
-    );
-  } else {
-    console.error(
-      '\n📖 Please add the missing environment variables to your project:'
-    );
-    console.error('   - For local development: Add to .env file');
-    console.error('   - For Vercel deployment:');
-    console.error('     1. Go to your Vercel project dashboard');
-    console.error('     2. Settings → Environment Variables');
-    console.error('     3. Add the missing variables');
-    console.error('     4. Redeploy your application');
-  }
+  console.error(
+    '\n📖 Please add the missing environment variables to your Vercel project:'
+  );
+  console.error('   1. Go to your Vercel project dashboard');
+  console.error('   2. Settings → Environment Variables');
+  console.error('   3. Add the missing variables');
+  console.error('   4. Redeploy your application');
   process.exit(1);
 } else {
-  if (isCIBuild) {
-    console.log('✅ CI build validation passed!');
-    console.log(
-      'ℹ️  Note: Database URLs will be validated at runtime in production.'
-    );
-  } else {
-    console.log('✅ All required environment variables are present!');
-  }
+  console.log('✅ All required environment variables are present!');
   process.exit(0);
 }
