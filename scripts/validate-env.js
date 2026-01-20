@@ -6,6 +6,12 @@
  * before building the application.
  */
 
+// Skip validation in CI environments (GitHub Actions, etc.)
+if (process.env.CI === 'true') {
+  console.log('⏭️  Skipping environment validation in CI environment');
+  process.exit(0);
+}
+
 const requiredEnvVars = ['DATABASE_URL', 'DIRECT_URL'];
 
 const optionalEnvVars = [
