@@ -11,19 +11,21 @@ const Footer: React.FC = () => {
     {
       location: 'USA HEADQUARTERS',
       address: [
-        '10151 Deerwood Park Boulevard,', 
+        '10151 Deerwood Park Boulevard,',
         'Suite 250, Building 200,',
         'Deerwood Park Center,',
-        'Jacksonville, FL - 32256, USA'
+        'Jacksonville, FL - 32256, USA',
       ],
       phone: '+1 302-319-4827',
     },
     {
       location: 'USA NORTHEAST LOCATION',
-      address: ['1055 Westlakes Drive,',
+      address: [
+        '1055 Westlakes Drive,',
         '3 Westlakes,',
         'Suite 300,',
-        'Berwyn, Pennsylvania, USA'],
+        'Berwyn, Pennsylvania, USA',
+      ],
       phone: '+1 484-238-6915',
     },
     {
@@ -32,8 +34,8 @@ const Footer: React.FC = () => {
         'Regus - Uttam Towers,',
         '411 - 412, 4th Floor,',
         'Sharanpur Link Rd.,',
-        'Nashik - 422005', 
-        ],
+        'Nashik - 422005',
+      ],
       phone: '+91 81049 82660',
     },
     {
@@ -47,7 +49,6 @@ const Footer: React.FC = () => {
       phone: '+91 81049 82660',
     },
   ];
-
 
   return (
     <>
@@ -195,7 +196,9 @@ const Footer: React.FC = () => {
                             <div key={lineIndex}>{line}</div>
                           ))}
                         </div>
-                        <p className="text-gray-600 font-medium pt-1">{office.phone}</p>
+                        <p className="text-gray-600 font-medium pt-1">
+                          {office.phone}
+                        </p>
                       </div>
                     </div>
                   ))}
@@ -363,7 +366,8 @@ const Footer: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0">
                 <p className="text-gray-600 text-sm">
-                  Copyright © {new Date().getFullYear()} xLM, LLC. All rights reserved.
+                  Copyright © {new Date().getFullYear()} xLM, LLC. All rights
+                  reserved.
                 </p>
               </div>
             </div>
