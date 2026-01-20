@@ -1,0 +1,164 @@
+name: Enforce Git Flow
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches:
+      - development
+      - staging
+      - main
+
+permissions:
+  pull-requests: write
+  issues: write
+  statuses: write
+
+jobs:
+  validate-flow:
+    name: Validate Git Flow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Branch Flow
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const baseBranch = context.payload.pull_request.base.ref;
+            const headBranch = context.payload.pull_request.head.ref;
+            const prNumber = context.payload.pull_request.number;
+
+            console.log(`PR #${prNumber}: ${headBranch} → ${baseBranch}`);
+
+            // Define valid flows
+            const validFlows = {
+              'development': ['feature/', 'fix/', 'hotfix/', 'bugfix/', 'docs/', 'refactor/', 'test/'],
+              'staging': ['development'],
+              'main': ['staging', 'hotfix/']
+            };
+
+            let isValid = false;
+            let errorMessage = '';
+
+            // Check if the flow is valid
+            if (baseBranch === 'development') {
+              // Feature/fix branches can merge to development
+              isValid = validFlows.development.some(prefix => headBranch.startsWith(prefix));
+              if (!isValid) {
+                errorMessage = `❌ **Invalid Git Flow Detected**\n\n` +
+                  `You are trying to merge \`${headBranch}\` → \`${baseBranch}\`\n\n` +
+                  `**Allowed flows to \`development\`:**\n` +
+                  `- \`feature/*\` → \`development\` (New features)\n` +
+                  `- \`fix/*\` or \`bugfix/*\` → \`development\` (Bug fixes)\n` +
+                  `- \`hotfix/*\` → \`development\` (Emergency fixes)\n` +
+                  `- \`docs/*\` → \`development\` (Documentation)\n` +
+                  `- \`refactor/*\` → \`development\` (Code refactoring)\n` +
+                  `- \`test/*\` → \`development\` (Test changes)\n\n` +
+                  `**Please:**\n` +
+                  `1. Close this PR\n` +
+                  `2. Create a new branch with proper naming (e.g., \`feature/your-feature\`)\n` +
+                  `3. Open a new PR from that branch\n\n` +
+                  `**Examples:**\n` +
+                  `\`\`\`bash\n` +
+                  `git checkout -b feature/add-user-auth\n` +
+                  `git checkout -b fix/login-button-bug\n` +
+                  `git checkout -b docs/update-readme\n` +
+                  `\`\`\``;
+              }
+            } else if (baseBranch === 'staging') {
+              // Only development can merge to staging
+              isValid = headBranch === 'development';
+              if (!isValid) {
+                errorMessage = `❌ **Invalid Git Flow Detected**\n\n` +
+                  `You are trying to merge \`${headBranch}\` → \`${baseBranch}\`\n\n` +
+                  `**Correct Git Flow:**\n` +
+                  `\`\`\`\n` +
+                  `feature/* → development → staging → main\n` +
+                  `\`\`\`\n\n` +
+                  `**Only \`development\` can be merged to \`staging\`**\n\n` +
+                  `This ensures all changes are:\n` +
+                  `1. ✅ Tested in development first\n` +
+                  `2. ✅ Reviewed and approved\n` +
+                  `3. ✅ Ready for QA/staging testing\n\n` +
+                  `**Please:**\n` +
+                  `1. Close this PR\n` +
+                  `2. Merge your changes to \`development\` first\n` +
+                  `3. Then create PR: \`development\` → \`staging\``;
+              }
+            } else if (baseBranch === 'main') {
+              // Only staging or hotfix can merge to main
+              isValid = headBranch === 'staging' || headBranch.startsWith('hotfix/');
+              if (!isValid) {
+                errorMessage = `❌ **Invalid Git Flow Detected**\n\n` +
+                  `You are trying to merge \`${headBranch}\` → \`${baseBranch}\`\n\n` +
+                  `**Correct Git Flow:**\n` +
+                  `\`\`\`\n` +
+                  `feature/* → development → staging → main\n` +
+                  `         (or hotfix/* → main for emergencies)\n` +
+                  `\`\`\`\n\n` +
+                  `**Only \`staging\` or \`hotfix/*\` can be merged to \`main\`**\n\n` +
+                  `This ensures:\n` +
+                  `1. ✅ All features are tested in development\n` +
+                  `2. ✅ QA testing is completed in staging\n` +
+                  `3. ✅ Production deployments are stable\n\n` +
+                  `**Please:**\n` +
+                  `1. Close this PR\n` +
+                  `2. Follow the proper flow:\n` +
+                  `   - Merge to \`development\` first\n` +
+                  `   - Then merge \`development\` → \`staging\`\n` +
+                  `   - Finally merge \`staging\` → \`main\`\n\n` +
+                  `**For emergency fixes only:**\n` +
+                  `\`\`\`bash\n` +
+                  `git checkout -b hotfix/critical-bug\n` +
+                  `# Make your fix\n` +
+                  `# Then create PR: hotfix/critical-bug → main\n` +
+                  `\`\`\``;
+              }
+            }
+
+            if (!isValid) {
+              // Post comment explaining the issue
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body: errorMessage
+              });
+              
+              // Add label
+              try {
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: prNumber,
+                  labels: ['invalid-git-flow']
+                });
+              } catch (error) {
+                console.log('Note: Could not add label (label may not exist yet)');
+              }
+              
+              // Set commit status to failure
+              await github.rest.repos.createCommitStatus({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                sha: context.payload.pull_request.head.sha,
+                state: 'failure',
+                context: 'Git Flow Validation',
+                description: 'Invalid branch flow - see PR comments',
+                target_url: `https://github.com/${context.repo.owner}/${context.repo.repo}/pull/${prNumber}`
+              });
+              
+              console.error(errorMessage);
+              core.setFailed('Invalid Git Flow - PR violates branch protection rules');
+            } else {
+              // Valid flow - set success status
+              await github.rest.repos.createCommitStatus({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                sha: context.payload.pull_request.head.sha,
+                state: 'success',
+                context: 'Git Flow Validation',
+                description: 'Valid branch flow ✓'
+              });
+              
+              console.log(`✅ Valid flow: ${headBranch} → ${baseBranch}`);
+            }
