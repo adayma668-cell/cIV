@@ -35,8 +35,13 @@ fi
 
 # Run CI workflow locally
 # We use --reuse to reuse containers, speeding up subsequent runs
-# We target ci.yml specifically
-act push -W .github/workflows/ci.yml --reuse
+# We skip build and bundle-analysis jobs that require secrets (DATABASE_URL, etc.)
+# These will be validated in the actual CI pipeline
+act push -W .github/workflows/ci.yml --reuse \
+  -j lint \
+  -j typecheck \
+  -j "format-check" \
+  -j test
 
 EXIT_CODE=$?
 
