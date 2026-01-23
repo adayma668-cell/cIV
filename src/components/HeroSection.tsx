@@ -1,7 +1,10 @@
 'use client';
 
+import { useState, useCallback } from 'react';
 import Image from 'next/image';
+import { Play, ArrowRight } from 'lucide-react';
 import { useSectionParallax } from '@/hooks/useParallax';
+import { VideoModal } from '@/components/VideoModal';
 
 // Component for the rectangle with corner squares (outlined)
 function RectangleText({
@@ -149,6 +152,52 @@ function LogoCarousel() {
 
 export function HeroSection() {
   const parallaxRef = useSectionParallax('hero');
+  const [videoConfig, setVideoConfig] = useState<{
+    isOpen: boolean;
+    videoId: string;
+    startTime?: number;
+  }>({
+    isOpen: false,
+    videoId: '',
+  });
+  const [isVideoTransitioning, setIsVideoTransitioning] = useState(false);
+
+  // Prevent race conditions with functional state updates and transition lock
+  const openVideo = useCallback(
+    (videoId: string, startTime?: number) => {
+      if (isVideoTransitioning) return; // Prevent rapid clicks
+
+      setIsVideoTransitioning(true);
+
+      setVideoConfig(prev => ({
+        ...prev,
+        isOpen: true,
+        videoId,
+        startTime,
+      }));
+
+      // Reset transition lock after animation completes
+      setTimeout(() => {
+        setIsVideoTransitioning(false);
+      }, 300); // Match animation duration
+    },
+    [isVideoTransitioning]
+  );
+
+  const closeVideo = useCallback(() => {
+    if (isVideoTransitioning) return;
+
+    setIsVideoTransitioning(true);
+
+    setVideoConfig(prev => ({
+      ...prev,
+      isOpen: false,
+    }));
+
+    setTimeout(() => {
+      setIsVideoTransitioning(false);
+    }, 300);
+  }, [isVideoTransitioning]);
 
   return (
     <section
@@ -226,22 +275,82 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* Hero Image */}
+          {/* Hero Image with Video Overlay */}
           <div className="relative max-w-5xl mx-auto z-10 px-4 sm:px-0">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer">
+              {/* Hero Image */}
               <Image
                 src="/section images/hero_image.png"
                 alt="AI-Powered GxP Validation Platform"
                 width={1200}
                 height={800}
-                className="w-full h-auto"
+                className="w-full h-auto transition-all duration-300 group-hover:scale-105"
                 priority
               />
+
+              {/* Blur Overlay */}
+              <div
+                className="absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-all duration-300 group-hover:bg-black/50 group-hover:backdrop-blur-[3px]"
+                onClick={() => openVideo('YMdtzY9CTf0')}
+              >
+                {/* Play Button */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <button
+                    onClick={e => {
+                      e.stopPropagation();
+                      openVideo('YMdtzY9CTf0');
+                    }}
+                    className="group/play flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 bg-white/90 backdrop-blur-sm rounded-full shadow-2xl transition-all duration-300 hover:bg-white hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-white/50"
+                    aria-label="Play video"
+                  >
+                    <Play
+                      className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 text-[#06C285] ml-1 transition-transform duration-300 group-hover/play:scale-110"
+                      fill="currentColor"
+                    />
+                  </button>
+                </div>
+
+                {/* Video Titles Container */}
+                <div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 w-full text-center px-4 flex flex-col items-center gap-3">
+                  {/* Main Title */}
+                  <span className="text-white text-sm sm:text-base md:text-lg font-semibold bg-black/30 backdrop-blur-sm px-4 sm:px-6 py-2 sm:py-3 rounded-full border border-white/20 transition-all duration-300 group-hover:bg-black/40 group-hover:border-white/30 inline-block shadow-lg">
+                    cIV AI Agent Execute Test Scripts Autonomously
+                  </span>
+
+                  {/* Extended Version Link */}
+                  <button
+                    onClick={e => {
+                      e.stopPropagation();
+                      openVideo('_gLFBXtVV_E', 141);
+                    }}
+                    className="group/extended relative flex items-center justify-center gap-2 text-white text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/30 hover:border-[#06C285]/50 transition-all duration-300 shadow-[0_0_20px_rgba(6,194,133,0.3)] hover:shadow-[0_0_30px_rgba(6,194,133,0.5)] hover:-translate-y-0.5 overflow-hidden"
+                  >
+                    {/* Continuous shimmer effect */}
+                    <div className="absolute inset-0 -translate-x-full group-hover/extended:animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent z-0" />
+
+                    {/* Pulse animation ring */}
+                    <div className="absolute inset-0 rounded-full border-2 border-[#06C285]/30 animate-pulse z-0" />
+
+                    <span className="relative z-10 text-white/90 group-hover/extended:text-white transition-colors">
+                      Watch Full Extended Demo
+                    </span>
+                    <ArrowRight className="relative z-10 w-3 h-3 sm:w-4 sm:h-4 text-white/90 group-hover/extended:text-white transition-transform duration-300 group-hover/extended:translate-x-1" />
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* Logo Carousel */}
             <LogoCarousel />
           </div>
+
+          {/* Video Modal */}
+          <VideoModal
+            isOpen={videoConfig.isOpen}
+            onClose={closeVideo}
+            videoId={videoConfig.videoId}
+            startTime={videoConfig.startTime}
+          />
         </div>
       </div>
     </section>

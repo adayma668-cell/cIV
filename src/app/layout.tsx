@@ -5,6 +5,7 @@ import WebVitals from '@/components/WebVitals';
 import { ApolloTracking } from '@/components/ApolloTracking';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
+import Script from 'next/script';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -241,6 +242,16 @@ export default function RootLayout({
         suppressHydrationWarning={true}
       >
         {/* Tracking Scripts */}
+        <Script
+          id="aisdr-tracking"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              !function(g,d){try{if(g['aisdr-l0bx2-cngfd-ipcyj-onpmh-y37yt'])return void console.warn("AISDR script already included for l0bx2-cngfd-ipcyj-onpmh-y37yt");var a={q:[]};["load","track","identify"].forEach(function(m){a[m]=function(){a.q.push([m,Array.prototype.slice.call(arguments)])}});g['aisdr-l0bx2-cngfd-ipcyj-onpmh-y37yt']=a;if(!a.loaded){var s=d.createElement("script");s.type="text/javascript";s.async=!0;s.src="https://api.aisdr.com/scripts/main.l0bx2-cngfd-ipcyj-onpmh-y37yt.js";var f=d.getElementsByTagName("script")[0];f.parentNode.insertBefore(s,f);a.loaded=!0;console.log("AISDR tracking script loaded successfully.")}}catch(e){console.error("Error initializing AISDR script:",e)}}(window,document);
+              window["aisdr-l0bx2-cngfd-ipcyj-onpmh-y37yt"].load("l0bx2-cngfd-ipcyj-onpmh-y37yt");
+            `,
+          }}
+        />
         <ApolloTracking />
 
         {/* Analytics and Performance Monitoring */}
