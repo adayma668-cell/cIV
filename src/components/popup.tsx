@@ -3,17 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import Image from 'next/image';
 
 /**
- * Fast Company Feature Popup Modal Component
+ * Forbes Feature Popup Modal Component
  *
- * Displays the Fast Company article announcement modal.
+ * Displays the Forbes article announcement modal.
  * Features:
  * - Auto-shows after a delay (default 2 seconds)
  * - Session-based display (once per visit)
- * - Responsive design with animated decorative elements
+ * - Responsive design with animated decorative blobs
  * - Hover effects and smooth animations
+ * - Left portrait + right content layout (stacks on mobile)
  */
 interface PopupModalProps {
   /** Controlled state for opening/closing the modal */
@@ -45,7 +45,7 @@ export function PopupModal({
     if (typeof window === 'undefined') return;
 
     // Check if popup has been shown before (sessionStorage for once per visit)
-    const popupShown = sessionStorage.getItem('fastcompany-popup-shown');
+    const popupShown = sessionStorage.getItem('forbes-popup-shown');
 
     if (
       !popupShown &&
@@ -81,7 +81,7 @@ export function PopupModal({
   const handleClose = () => {
     // Mark popup as shown in sessionStorage (once per visit)
     if (typeof window !== 'undefined') {
-      sessionStorage.setItem('fastcompany-popup-shown', 'true');
+      sessionStorage.setItem('forbes-popup-shown', 'true');
     }
     onClose();
   };
@@ -97,62 +97,435 @@ export function PopupModal({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Custom Styles for animations */}
+          {/* Popup Styles */}
           <style jsx global>{`
-            @keyframes fc-gradient-shift {
-              0% {
-                background-position: 0% 50%;
-              }
-              50% {
-                background-position: 100% 50%;
-              }
-              100% {
-                background-position: 0% 50%;
-              }
+            /* ========== SIZE CONTROL PARAMETERS ========== */
+            .gen-popup-card {
+              --gen-popup-width: 100%;
+              --gen-popup-max-width: 896px;
+              --gen-popup-scale: 1;
+            }
+            /* ============================================== */
+
+            .gen-popup-card * {
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;
             }
 
-            @keyframes fc-trace-anim {
-              0% {
-                stroke-dashoffset: 1200;
-              }
-              100% {
-                stroke-dashoffset: 0;
-              }
+            /* Main Card Container */
+            .gen-popup-card {
+              position: relative;
+              width: var(--gen-popup-width);
+              max-width: var(--gen-popup-max-width);
+              transform: scale(var(--gen-popup-scale));
+              transform-origin: center center;
+              background: #ffffff;
+              border-radius: 20px;
+              overflow: hidden;
+              box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+              font-family: 'Inter', sans-serif;
+              border: 1px solid rgba(255, 255, 255, 0.2);
+              display: flex;
+              flex-direction: row;
             }
 
-            @keyframes fc-float {
+            /* Left Column - Portrait */
+            .gen-popup-portrait {
+              width: 40%;
+              position: relative;
+              min-height: 320px;
+              overflow: hidden;
+              flex-shrink: 0;
+            }
+
+            .gen-popup-portrait-overlay {
+              position: absolute;
+              inset: 0;
+              background: rgba(43, 140, 238, 0.1);
+              mix-blend-mode: multiply;
+              z-index: 10;
+            }
+
+            .gen-popup-portrait-img {
+              position: absolute;
+              inset: 0;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              filter: grayscale(20%);
+            }
+
+            .gen-popup-portrait-label {
+              position: absolute;
+              bottom: 24px;
+              left: 24px;
+              z-index: 20;
+              color: #ffffff;
+            }
+
+            .gen-popup-portrait-dots {
+              display: flex;
+              gap: 4px;
+              margin-bottom: 8px;
+              opacity: 0.6;
+            }
+
+            .gen-popup-portrait-dot {
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: #ffffff;
+            }
+
+            .gen-popup-portrait-text {
+              font-size: 11px;
+              font-weight: 700;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              opacity: 0.8;
+            }
+
+            /* Right Column - Content */
+            .gen-popup-content {
+              width: 60%;
+              padding: 36px 40px;
+              position: relative;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              background: linear-gradient(
+                135deg,
+                #e0f2f1 0%,
+                #e0f7fa 50%,
+                #e3f2fd 100%
+              );
+              overflow: hidden;
+            }
+
+            /* Animated Blobs */
+            .gen-popup-blob {
+              position: absolute;
+              filter: blur(60px);
+              z-index: 0;
+              opacity: 0.6;
+              border-radius: 50%;
+              animation: gen-popup-blob-float 8s ease-in-out infinite;
+            }
+
+            .gen-popup-blob-1 {
+              width: 300px;
+              height: 300px;
+              background: #b2f2bb;
+              top: -50px;
+              left: -50px;
+              animation-delay: 0s;
+            }
+
+            .gen-popup-blob-2 {
+              width: 400px;
+              height: 400px;
+              background: #81d4fa;
+              bottom: -100px;
+              right: -50px;
+              animation-delay: 2s;
+            }
+
+            .gen-popup-blob-3 {
+              width: 250px;
+              height: 250px;
+              background: #80cbc4;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              animation-delay: 4s;
+            }
+
+            @keyframes gen-popup-blob-float {
               0%,
               100% {
-                transform: translateY(0);
+                transform: translate(0, 0) scale(1);
               }
-              50% {
-                transform: translateY(-10px);
+              33% {
+                transform: translate(10px, -10px) scale(1.05);
+              }
+              66% {
+                transform: translate(-5px, 5px) scale(0.95);
               }
             }
 
-            .fc-gradient-bg {
-              background: linear-gradient(
-                -45deg,
-                #f3e8ff,
-                #e0e7ff,
-                #ffffff,
-                #ede9fe
-              );
-              background-size: 400% 400%;
-              animation: fc-gradient-shift 15s ease infinite;
+            .gen-popup-blob-3 {
+              animation-name: gen-popup-blob-float-center;
             }
 
-            .fc-trace {
-              fill: none;
-              stroke: #8b5cf6;
-              stroke-width: 1;
-              stroke-dasharray: 600;
-              stroke-dashoffset: 600;
-              animation: fc-trace-anim 10s linear infinite;
+            @keyframes gen-popup-blob-float-center {
+              0%,
+              100% {
+                transform: translate(-50%, -50%) scale(1);
+              }
+              33% {
+                transform: translate(-45%, -55%) scale(1.05);
+              }
+              66% {
+                transform: translate(-55%, -45%) scale(0.95);
+              }
             }
 
-            .fc-float {
-              animation: fc-float 6s infinite ease-in-out;
+            /* Quote Decoration */
+            .gen-popup-quote-decor {
+              position: absolute;
+              top: 24px;
+              right: 24px;
+              font-size: 100px;
+              line-height: 1;
+              font-family: Georgia, serif;
+              color: rgba(0, 77, 77, 0.05);
+              pointer-events: none;
+              user-select: none;
+            }
+
+            /* Content Inner */
+            .gen-popup-inner {
+              position: relative;
+              z-index: 10;
+              text-align: left;
+            }
+
+            /* Forbes Branding */
+            .gen-popup-brand {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin-bottom: 16px;
+            }
+
+            .gen-popup-brand-name {
+              color: #004d4d;
+              font-weight: 900;
+              letter-spacing: -0.05em;
+              font-size: 22px;
+            }
+
+            .gen-popup-brand-divider {
+              height: 14px;
+              width: 1px;
+              background: rgba(0, 77, 77, 0.2);
+            }
+
+            .gen-popup-brand-tag {
+              font-size: 10px;
+              font-weight: 700;
+              color: rgba(0, 77, 77, 0.6);
+              text-transform: uppercase;
+              letter-spacing: 0.2em;
+            }
+
+            /* Title */
+            .gen-popup-title {
+              color: #004d4d;
+              font-size: 28px;
+              font-weight: 700;
+              line-height: 1.2;
+              margin-bottom: 12px;
+              letter-spacing: -0.02em;
+            }
+
+            /* Subtitle */
+            .gen-popup-subtitle {
+              color: rgba(0, 77, 77, 0.8);
+              font-size: 16px;
+              font-weight: 600;
+              margin-bottom: 16px;
+            }
+
+            /* Body Text */
+            .gen-popup-body {
+              margin-bottom: 24px;
+            }
+
+            .gen-popup-text {
+              color: rgba(0, 77, 77, 0.7);
+              font-size: 14px;
+              line-height: 1.6;
+              margin-bottom: 12px;
+            }
+
+            .gen-popup-text:last-child {
+              margin-bottom: 0;
+            }
+
+            /* CTA Button */
+            .gen-popup-cta-wrapper {
+              display: flex;
+              justify-content: center;
+              width: 100%;
+            }
+
+            .gen-popup-cta {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+              background: #10b981;
+              color: #ffffff;
+              padding: 14px 28px;
+              border-radius: 9999px;
+              text-decoration: none;
+              font-weight: 700;
+              font-size: 15px;
+              letter-spacing: 0.025em;
+              transition: all 0.3s ease;
+              box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+              border: none;
+              cursor: pointer;
+            }
+
+            .gen-popup-cta:hover {
+              background: #059669;
+              transform: translateY(-2px);
+              box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+            }
+
+            .gen-popup-cta:active {
+              transform: scale(0.95);
+            }
+
+            /* Decorative Dots */
+            .gen-popup-dots {
+              position: absolute;
+              bottom: -16px;
+              right: -16px;
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              gap: 8px;
+              opacity: 0.1;
+            }
+
+            .gen-popup-dot {
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: #004d4d;
+            }
+
+            /* ========== RESPONSIVE - MOBILE ONLY (phones) ========== */
+            @media (max-width: 600px) {
+              .gen-popup-card {
+                flex-direction: column;
+                --gen-popup-scale: 1;
+              }
+
+              /* Portrait - smaller height */
+              .gen-popup-portrait {
+                width: 100%;
+                min-height: auto;
+                aspect-ratio: 1 / 1;
+              }
+
+              .gen-popup-portrait-img {
+                object-position: center 30%;
+              }
+
+              .gen-popup-portrait-label {
+                bottom: 10px;
+                left: 10px;
+              }
+
+              .gen-popup-portrait-dot {
+                width: 4px;
+                height: 4px;
+              }
+
+              .gen-popup-portrait-text {
+                font-size: 8px;
+              }
+
+              /* Content - center aligned, compact */
+              .gen-popup-content {
+                width: 100%;
+                padding: 16px 14px;
+              }
+
+              .gen-popup-inner {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              }
+
+              .gen-popup-brand {
+                justify-content: center;
+                margin-bottom: 10px;
+              }
+
+              .gen-popup-brand-name {
+                font-size: 18px;
+              }
+
+              .gen-popup-brand-divider {
+                height: 12px;
+              }
+
+              .gen-popup-brand-tag {
+                font-size: 8px;
+              }
+
+              .gen-popup-title {
+                font-size: 20px;
+                margin-bottom: 6px;
+              }
+
+              .gen-popup-subtitle {
+                font-size: 13px;
+                margin-bottom: 10px;
+              }
+
+              .gen-popup-body {
+                max-width: 100%;
+                margin-bottom: 14px;
+              }
+
+              .gen-popup-text {
+                font-size: 11px;
+                line-height: 1.5;
+              }
+
+              .gen-popup-cta-wrapper {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+              }
+
+              .gen-popup-cta {
+                padding: 10px 20px;
+                font-size: 13px;
+              }
+
+              .gen-popup-quote-decor {
+                font-size: 40px;
+                top: 6px;
+                right: 12px;
+              }
+
+              .gen-popup-blob-1 {
+                width: 120px;
+                height: 120px;
+              }
+
+              .gen-popup-blob-2 {
+                width: 150px;
+                height: 150px;
+              }
+
+              .gen-popup-blob-3 {
+                width: 100px;
+                height: 100px;
+              }
+
+              .gen-popup-dots {
+                display: none;
+              }
             }
           `}</style>
 
@@ -166,7 +539,7 @@ export function PopupModal({
             onClick={handleBackdropClick}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="fc-popup-modal-title"
+            aria-labelledby="forbes-popup-modal-title"
           >
             {/* Modal Container */}
             <div
@@ -181,171 +554,107 @@ export function PopupModal({
                   duration: 0.4,
                   ease: [0.25, 0.8, 0.25, 1],
                 }}
-                className="fc-gradient-bg relative w-full max-w-[900px] rounded-[40px] overflow-hidden shadow-[0_30px_80px_-20px_rgba(139,92,246,0.15)] border border-white/80"
+                className="relative w-full max-w-[896px]"
                 onClick={e => e.stopPropagation()}
               >
                 {/* Close Button */}
                 <button
                   onClick={handleClose}
-                  className="absolute top-4 right-4 z-30 p-2 rounded-full bg-black/10 hover:bg-black/20 text-gray-700 transition-all duration-200 backdrop-blur-sm"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-black/10 hover:bg-black/20 text-gray-700 transition-all duration-200 backdrop-blur-sm"
                   aria-label="Close popup"
                 >
                   <X className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
 
-                {/* Border Tracing Pills - Background Canvas */}
-                <div className="absolute inset-0 pointer-events-none">
-                  {/* Pill 1 */}
-                  <svg
-                    className="absolute w-[400px] -top-[50px] -left-[100px] rotate-[-35deg] opacity-50"
-                    viewBox="0 0 400 60"
-                  >
-                    <rect
-                      x="1"
-                      y="1"
-                      width="398"
-                      height="58"
-                      rx="29"
-                      className="fc-trace"
+                {/* Popup Card Content */}
+                <div className="gen-popup-card">
+                  {/* Left Column: Portrait */}
+                  <div className="gen-popup-portrait">
+                    <div className="gen-popup-portrait-overlay" />
+                    <img
+                      src="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/698c21028a177f544e02ac02_CEOimg.png"
+                      alt="CEO Portrait"
+                      className="gen-popup-portrait-img"
                     />
-                  </svg>
-
-                  {/* Pill 2 */}
-                  <svg
-                    className="absolute w-[300px] -bottom-[20px] left-[10%] rotate-[-35deg] opacity-50"
-                    viewBox="0 0 300 80"
-                  >
-                    <rect
-                      x="1"
-                      y="1"
-                      width="298"
-                      height="78"
-                      rx="39"
-                      className="fc-trace"
-                    />
-                  </svg>
-
-                  {/* Pill 3 */}
-                  <svg
-                    className="absolute w-[200px] top-[15%] right-[10%] rotate-[-35deg] opacity-50"
-                    viewBox="0 0 200 40"
-                  >
-                    <rect
-                      x="1"
-                      y="1"
-                      width="198"
-                      height="38"
-                      rx="19"
-                      className="fc-trace"
-                    />
-                  </svg>
-
-                  {/* Pill 4 */}
-                  <svg
-                    className="absolute w-[450px] bottom-[20%] -right-[150px] rotate-[-35deg] opacity-50"
-                    viewBox="0 0 450 100"
-                  >
-                    <rect
-                      x="1"
-                      y="1"
-                      width="448"
-                      height="98"
-                      rx="49"
-                      className="fc-trace"
-                    />
-                  </svg>
-
-                  {/* Pill 5 */}
-                  <svg
-                    className="absolute w-[250px] top-[45%] -left-[60px] rotate-[-35deg] opacity-50"
-                    viewBox="0 0 250 50"
-                  >
-                    <rect
-                      x="1"
-                      y="1"
-                      width="248"
-                      height="48"
-                      rx="24"
-                      className="fc-trace"
-                    />
-                  </svg>
-
-                  {/* Pill 6 */}
-                  <svg
-                    className="absolute w-[350px] -top-[20px] right-[20%] rotate-[-35deg] opacity-30"
-                    viewBox="0 0 350 70"
-                  >
-                    <rect
-                      x="1"
-                      y="1"
-                      width="348"
-                      height="68"
-                      rx="34"
-                      className="fc-trace"
-                    />
-                  </svg>
-                </div>
-
-                {/* Content Layout */}
-                <div className="relative z-10 flex flex-col md:flex-row items-center p-6 sm:p-8 md:p-10 gap-6 md:gap-8">
-                  {/* Left Section - Content */}
-                  <div className="flex-[1.3] text-center md:text-left order-2 md:order-1">
-                    {/* Chip/Tag */}
-                    <div className="inline-block px-4 py-2 bg-violet-500/[0.08] text-violet-600 rounded-full text-[11px] font-extrabold tracking-[0.08em] uppercase mb-5">
-                      Featured in Fast Company
+                    <div className="gen-popup-portrait-label">
+                      <div className="gen-popup-portrait-dots">
+                        <div className="gen-popup-portrait-dot" />
+                        <div className="gen-popup-portrait-dot" />
+                        <div className="gen-popup-portrait-dot" />
+                      </div>
+                      <p className="gen-popup-portrait-text">
+                        Leadership Feature
+                      </p>
                     </div>
-
-                    {/* Title */}
-                    <h2
-                      id="fc-popup-modal-title"
-                      className="text-gray-900 text-2xl sm:text-3xl md:text-4xl font-extrabold leading-[1.1] mb-4 tracking-[-0.02em]"
-                    >
-                      🎉 Our CEO Featured in Fast Company
-                    </h2>
-
-                    {/* Description */}
-                    <p className="text-gray-600 text-sm md:text-[15px] leading-relaxed mb-6">
-                      Nagesh Nama shares how AI agents are transforming
-                      pharmaceutical compliance—cutting validation timelines
-                      from weeks to hours while reducing costs by 90%.
-                    </p>
-
-                    {/* CTA Button */}
-                    <a
-                      href="https://www.fastcompany.com/91475687/how-pharma-can-transform-compliance"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 bg-violet-600 text-white px-7 py-4 rounded-full font-bold text-sm transition-all duration-300 shadow-[0_10px_25px_rgba(124,58,237,0.25)] hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-[0_15px_35px_rgba(124,58,237,0.4)] group"
-                    >
-                      <span>Read the Article</span>
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="transition-transform duration-300 group-hover:translate-x-1"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                      </svg>
-                    </a>
                   </div>
 
-                  {/* Right Section - Visual */}
-                  <div className="flex-[0.7] flex justify-center order-1 md:order-2">
-                    <div className="fc-float w-[150px] h-[150px] md:w-[200px] md:h-[200px] rounded-full overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.03)] border border-gray-200 flex-shrink-0">
-                      <Image
-                        src="https://cdn.prod.website-files.com/6772727ca500299a8b9f0feb/697c48c36e5fe570c52768a4_popimg.png"
-                        alt="AI Validation"
-                        width={200}
-                        height={200}
-                        className="w-full h-full object-cover"
-                        priority
-                      />
+                  {/* Right Column: Content */}
+                  <div className="gen-popup-content">
+                    {/* Animated Blobs */}
+                    <div className="gen-popup-blob gen-popup-blob-1" />
+                    <div className="gen-popup-blob gen-popup-blob-2" />
+                    <div className="gen-popup-blob gen-popup-blob-3" />
+
+                    {/* Quote Decoration */}
+                    <div className="gen-popup-quote-decor">&ldquo;</div>
+
+                    {/* Content Inner */}
+                    <div className="gen-popup-inner">
+                      {/* Forbes Branding */}
+                      <div className="gen-popup-brand">
+                        <span className="gen-popup-brand-name">Forbes</span>
+                        <div className="gen-popup-brand-divider" />
+                        <span className="gen-popup-brand-tag">Exclusive</span>
+                      </div>
+
+                      {/* Title */}
+                      <h2
+                        id="forbes-popup-modal-title"
+                        className="gen-popup-title"
+                      >
+                        Our CEO Featured on Forbes
+                      </h2>
+
+                      {/* Subtitle */}
+                      <p className="gen-popup-subtitle">
+                        The Frontier QA Organization: Governing The Army Of
+                        Agents In Pharma
+                      </p>
+
+                      {/* Body */}
+                      <div className="gen-popup-body">
+                        <p className="gen-popup-text">
+                          In this Forbes Technology Council article, our CEO
+                          outlines a human‑led, AI‑operated pharma QA model
+                          where organizers govern specialized agents using Annex
+                          22–aligned controls and continuous validation to boost
+                          speed, quality and inspection‑ready audit trails.
+                        </p>
+                      </div>
+
+                      {/* CTA Button */}
+                      <div className="gen-popup-cta-wrapper">
+                        <a
+                          href="https://www.forbes.com/councils/forbestechcouncil/2026/02/06/the-frontier-qa-organization-governing-the-army-of-agents-in-pharma/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gen-popup-cta"
+                        >
+                          Read the Article
+                        </a>
+                      </div>
+
+                      {/* Decorative Dots */}
+                      <div className="gen-popup-dots">
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                        <div className="gen-popup-dot" />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -359,7 +668,7 @@ export function PopupModal({
 }
 
 // Hook for manual popup control
-export function useFastCompanyPopup() {
+export function useForbesPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
   const openPopup = () => setIsOpen(true);
@@ -373,5 +682,6 @@ export function useFastCompanyPopup() {
 }
 
 // Aliases for backwards compatibility
-export const useLinkedInEventPopup = useFastCompanyPopup;
-export const useCigaPopupModal = useFastCompanyPopup;
+export const useFastCompanyPopup = useForbesPopup;
+export const useLinkedInEventPopup = useForbesPopup;
+export const useCigaPopupModal = useForbesPopup;
