@@ -31,18 +31,18 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center py-2.5 sm:py-3 gap-1.5 sm:gap-3">
           {/* Announcement Content */}
           <span className="text-xs sm:text-sm font-medium text-white leading-tight text-center">
-            🚀 Our CEO, Nagesh Nama, is featured in Forbes with his article &quot;The
-            Frontier QA Organization: Governing The Army Of Agents In Pharma.&quot;
+            🎙️ Our CEO, Nagesh Nama discusses AI innovation and emerging trends
+            on Microsoft Reactor’s AI Agents Podcast.
           </span>
 
           {/* Register Button */}
           <a
-            href="https://www.forbes.com/councils/forbestechcouncil/2026/02/06/the-frontier-qa-organization-governing-the-army-of-agents-in-pharma/"
+            href="https://www.youtube.com/watch?v=27CmBBOGUnM"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1 px-4 py-1.5 sm:py-1 bg-white/20 hover:bg-white/30 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-200 ease-out whitespace-nowrap"
           >
-            <span>Read the Article!</span>
+            <span>Watch Now!</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
