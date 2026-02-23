@@ -31,7 +31,8 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center py-2.5 sm:py-3 gap-1.5 sm:gap-3">
           {/* Announcement Content */}
           <span className="text-xs sm:text-sm font-medium text-white leading-tight text-center">
-          🎙️ Our CEO, Nagesh Nama discusses AI innovation and emerging trends on Microsoft Reactor’s AI Agents Podcast.
+            🎙️ Our CEO, Nagesh Nama discusses AI innovation and emerging trends
+            on Microsoft Reactor’s AI Agents Podcast.
           </span>
 
           {/* Register Button */}

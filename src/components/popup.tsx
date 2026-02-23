@@ -223,7 +223,9 @@ export function PopupModal({
               font-size: 0.875rem;
               border-radius: 9999px;
               text-decoration: none;
-              transition: background 0.3s ease, color 0.3s ease;
+              transition:
+                background 0.3s ease,
+                color 0.3s ease;
             }
 
             .vid-popup-cta:hover {
@@ -233,15 +235,30 @@ export function PopupModal({
 
             /* ===== 4 SECOND HOLD + SMOOTH FADE ANIMATIONS (desktop only) ===== */
             @keyframes vid-popup-textFade {
-              0%   { color: white; }
-              80%  { color: white; }
-              100% { color: black; }
+              0% {
+                color: white;
+              }
+              80% {
+                color: white;
+              }
+              100% {
+                color: black;
+              }
             }
 
             @keyframes vid-popup-bgFade {
-              0%   { background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(6px); }
-              80%  { background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(6px); }
-              100% { background: rgba(0, 0, 0, 0);    backdrop-filter: blur(0px); }
+              0% {
+                background: rgba(0, 0, 0, 0.25);
+                backdrop-filter: blur(6px);
+              }
+              80% {
+                background: rgba(0, 0, 0, 0.25);
+                backdrop-filter: blur(6px);
+              }
+              100% {
+                background: rgba(0, 0, 0, 0);
+                backdrop-filter: blur(0px);
+              }
             }
 
             /* ========== RESPONSIVE - MOBILE & TABLET ========== */
