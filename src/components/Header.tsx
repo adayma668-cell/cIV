@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ChevronDown, ChevronUp, Menu, X } from 'lucide-react';
 import { useGSAPHeader } from '@/hooks/useGSAPHeader';
 import { EbookDownloadForm } from '@/components/EbookDownloadForm';
@@ -114,6 +115,7 @@ export function Header({ announcementBarHeight }: HeaderProps) {
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
+              {/* About Link */}
               <a
                 href="https://www.continuousintelligence.ai/about"
                 target="_blank"
@@ -127,6 +129,19 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 About
                 <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
               </a>
+
+              {/* Use Case Link */}
+              <Link
+                href="/usecase"
+                className={`font-medium transition-all duration-200 ease-out relative group ${
+                  isStickyState || isTransitioningState
+                    ? 'text-gray-800 hover:text-gray-900'
+                    : 'text-gray-800 hover:text-gray-900'
+                }`}
+              >
+                Use Cases
+                <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+              </Link>
               <a
                 href="https://www.continuousintelligence.ai/services"
                 target="_blank"
@@ -514,14 +529,25 @@ export function Header({ announcementBarHeight }: HeaderProps) {
           {isMenuOpen && (
             <div className="md:hidden border-t border-gray-200 animate-in slide-in-from-top-2 duration-200 ease-out overflow-y-auto max-h-[calc(100vh-80px)]">
               <div className="py-4 px-4 space-y-2">
+                {/* About Link */}
                 <a
                   href="https://www.continuousintelligence.ai/about"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => setIsMenuOpen(false)}
                   className="block text-gray-700 hover:text-gray-900 active:text-purple-600 font-medium text-base py-2.5 px-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
                 >
                   About
                 </a>
+
+                {/* Use Case Link */}
+                <Link
+                  href="/usecase"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block text-gray-700 hover:text-gray-900 active:text-purple-600 font-medium text-base py-2.5 px-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                >
+                  Use Cases
+                </Link>
                 <a
                   href="https://www.continuousintelligence.ai/services"
                   target="_blank"

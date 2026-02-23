@@ -290,7 +290,7 @@ export function PopupModal({
               }
 
               .vid-popup-title {
-                font-size: 1.4rem;
+                font-size: 1.05rem;
                 margin-bottom: 8px;
                 line-height: 1.3;
                 animation: none;
@@ -384,10 +384,14 @@ export function PopupModal({
                         >
                           AI Agents in Life Sciences
                         </h1>
-                        <p className="vid-popup-desc">
+                        <p className="vid-popup-desc hidden md:block">
                           Our CEO, Nagesh Nama discusses AI innovation and
                           emerging trends on Microsoft Reactor&apos;s AI Agents
                           Podcast.
+                        </p>
+                        <p className="vid-popup-desc block md:hidden">
+                          Our CEO, Nagesh Nama, discusses AI innovation on
+                          Microsoft Reactor&apos;s AI Agents Podcast.
                         </p>
                       </div>
 
