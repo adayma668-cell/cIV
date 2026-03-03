@@ -31,18 +31,18 @@ export function AnnouncementBar({ isScrolled }: AnnouncementBarProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center py-2.5 sm:py-3 gap-1.5 sm:gap-3">
           {/* Announcement Content */}
           <span className="text-xs sm:text-sm font-medium text-white leading-tight text-center">
-            🎙️ Our CEO, Nagesh Nama discusses AI innovation and emerging trends
-            on Microsoft Reactor’s AI Agents Podcast.
+            🚀 Our CEO, Nagesh Nama featured in Fast Company on building a
+            centralized, AI-ready compliance ecosystem.
           </span>
 
           {/* Register Button */}
           <a
-            href="https://www.youtube.com/watch?v=27CmBBOGUnM"
+            href="https://www.fastcompany.com/91496067/the-real-first-step-to-ai-powered-pharma-compliance"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1 px-4 py-1.5 sm:py-1 bg-white/20 hover:bg-white/30 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-200 ease-out whitespace-nowrap"
           >
-            <span>Watch Now!</span>
+            <span>Read the Article</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
