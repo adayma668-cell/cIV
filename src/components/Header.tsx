@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ChevronDown, ChevronUp, Menu, X } from 'lucide-react';
 import { useGSAPHeader } from '@/hooks/useGSAPHeader';
 import { EbookDownloadForm } from '@/components/EbookDownloadForm';
@@ -155,6 +156,18 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 Partners
                 <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
               </a>
+
+              <Link
+                href="/usecase"
+                className={`font-medium transition-all duration-200 ease-out relative group ${
+                  isStickyState || isTransitioningState
+                    ? 'text-gray-800 hover:text-gray-900'
+                    : 'text-gray-800 hover:text-gray-900'
+                }`}
+              >
+                Use Cases
+                <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+              </Link>
 
               {/* Resources Dropdown */}
               <div className="relative group">
@@ -543,6 +556,14 @@ export function Header({ announcementBarHeight }: HeaderProps) {
                 >
                   Partners
                 </a>
+
+                <Link
+                  href="/usecase"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block text-gray-700 hover:text-gray-900 active:text-purple-600 font-medium text-base py-2.5 px-2 rounded-lg hover:bg-gray-50 active:bg-purple-50 transition-all duration-150 ease-out"
+                >
+                  Use Cases
+                </Link>
 
                 {/* Resources Mobile Section - Collapsible dropdown */}
                 <div className="pt-2 border-t border-gray-100">
